@@ -56,12 +56,12 @@ def build(src_path, out_path=OUT, blur=1.25, heavy=False):
         src = src.resize((W, H), Image.LANCZOS)
 
     # 1. base blur ? heavy mode blurs harder so the silhouette stays soft
-    base = src.filter(ImageFilter.GaussianBlur(3.0 if heavy else blur))
+    base = src.filter(ImageFilter.GaussianBlur(2.1 if heavy else blur))
 
     # 2. mist masks
     if heavy:
-        water = fog_layer(7, 34, (-160, 460, W + 160, 1150), 48, 215)
-        wisp = fog_layer(11, 30, (-200, 40, W + 200, 1050), 66, 175)
+        water = fog_layer(7, 30, (-160, 500, W + 160, 1150), 44, 172)
+        wisp = fog_layer(11, 26, (-200, 70, W + 200, 1050), 62, 122)
         sky = fog_layer(23, 12, (200, -100, W + 150, 520), 66, 110)
     else:
         water = fog_layer(7, 22, (-120, 760, W + 120, 1150), 38, 150)
@@ -83,7 +83,7 @@ def build(src_path, out_path=OUT, blur=1.25, heavy=False):
         # central frosted veil ? covers the figure with a soft steam sheet
         veil = Image.new("L", (W, H), 0)
         vd = ImageDraw.Draw(veil)
-        vd.ellipse([-80, 110, W + 80, H + 60], fill=188)
+        vd.ellipse([-80, 130, W + 80, H + 60], fill=146)
         veil = veil.filter(ImageFilter.GaussianBlur(90))
         mist = ImageChops.add(mist, veil)
 
