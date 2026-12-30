@@ -1,9 +1,10 @@
 """Monochrome terminal-window wordmark for the wakeupyow profile README.
 
 Static 7-row ASCII wordmark built from `$` fill + `-`/`+` drop shadow.
-The wordmark never moves; every 2 seconds a chrome sheen sweeps across the
-glyphs and a handful of four-point sparkles bling out along its path.
-Pure SVG + CSS, so it animates inside a GitHub <img>.
+The wordmark never moves; a thick chrome sheen sweeps left to right for
+3 seconds every 4-second cycle while sparkles bling out along its path.
+The prompt cursor blinks and the whole card runs a hover-speedup rule for
+standalone viewing. Pure SVG + CSS, so it animates inside a GitHub <img>.
 """
 import os
 from xml.sax.saxutils import escape
@@ -15,7 +16,8 @@ OUT = os.path.join(ROOT, "assets", "terminal.svg")
 NAME = "WAKEUPYOW"
 USER = "wakeupyow"
 CMD = "./wordmark.sh --name"
-BLING_T = 2.0  # seconds per bling cycle
+BLING_T = 4.0   # cycle length
+SWEEP_T = 3.0   # seconds the sheen stays visible, left to right
 
 # 7-row block font, 8 columns per glyph
 FONT = {
@@ -112,11 +114,14 @@ def build(out_path=OUT):
                 f'lengthAdjust="spacing" xml:space="preserve">{esc(v)}</text>')
 
     # sparkle positions: (art-fraction x, y, radius, peak offset in seconds)
+    # peaks are spread across the 3s sweep so each one fires as the sheen passes
     sparkle_specs = [
-        (0.115, 82.0, 7.2, 0.06),
-        (0.335, 190.0, 6.2, 0.22),
-        (0.655, 80.0, 8.0, 0.40),
-        (0.895, 118.0, 6.6, 0.56),
+        (0.095, 84.0, 8.0, 0.30),
+        (0.255, 176.0, 6.4, 0.82),
+        (0.430, 88.0, 8.6, 1.30),
+        (0.590, 158.0, 6.6, 1.78),
+        (0.755, 78.0, 7.4, 2.28),
+        (0.925, 132.0, 6.8, 2.72),
     ]
     sparkles = []
     for fx, sy, rad, peak in sparkle_specs:
@@ -125,9 +130,10 @@ def build(out_path=OUT):
         q = rad * 0.20
         path = (f"M 0 {-r:.2f} L {q:.2f} {-q:.2f} L {r:.2f} 0 L {q:.2f} {q:.2f} "
                 f"L 0 {r:.2f} L {-q:.2f} {q:.2f} L {-r:.2f} 0 L {-q:.2f} {-q:.2f} Z")
-        # twinkle peaks at ~0.22s into its own cycle; negative delay aligns it
+        # twinkle peaks at 0.28s into its own cycle; negative delay aligns it
         # with the sheen passing that point along the wordmark.
-        delay = (peak - 0.22) % BLING_T
+        peak_w = 0.28
+        delay = (peak - peak_w) % BLING_T
         if delay > 0:
             delay -= BLING_T
         sparkles.append(
@@ -144,27 +150,31 @@ def build(out_path=OUT):
     .cmd {{ fill: #e8e8e8; }}
     .front {{ fill: url(#g1); font-weight: 700; }}
     .shadow {{ fill: #4a4a4a; }}
-    .shine {{ animation: shine {BLING_T}s cubic-bezier(.45,.05,.55,.95) infinite; transform: translateX(-340px); }}
+    .shine {{ animation: shine {BLING_T}s linear infinite; transform: translateX(-560px); }}
     @keyframes shine {{
-      0% {{ transform: translateX(-340px); }}
-      55% {{ transform: translateX({art_w + 200:.0f}px); }}
-      100% {{ transform: translateX({art_w + 200:.0f}px); }}
+      0% {{ transform: translateX(-560px); }}
+      {SWEEP_T / BLING_T * 100:.1f}% {{ transform: translateX({art_w + 300:.0f}px); }}
+      100% {{ transform: translateX({art_w + 300:.0f}px); }}
     }}
     .spark {{ opacity: 0; transform-box: fill-box; transform-origin: center; animation: twinkle {BLING_T}s ease-in-out infinite; }}
     @keyframes twinkle {{
-      0%, 8% {{ opacity: 0; transform: scale(0.2) rotate(0deg); }}
-      12% {{ opacity: 1; transform: scale(1.18) rotate(18deg); }}
-      16% {{ opacity: 0.9; transform: scale(0.92) rotate(36deg); }}
-      21%, 100% {{ opacity: 0; transform: scale(0.2) rotate(48deg); }}
+      0%, 5% {{ opacity: 0; transform: scale(0.2) rotate(0deg); }}
+      7% {{ opacity: 1; transform: scale(1.22) rotate(14deg); }}
+      9.5% {{ opacity: 0.92; transform: scale(0.92) rotate(28deg); }}
+      13%, 100% {{ opacity: 0; transform: scale(0.2) rotate(42deg); }}
     }}
+    .cursor {{ animation: blink 1.06s steps(1, end) infinite; }}
+    @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+    .term:hover .shine {{ animation-duration: 1.4s; }}
+    .term:hover .spark {{ animation-duration: 1.4s; }}
     @media (prefers-reduced-motion: reduce) {{
-      .shine, .spark {{ animation: none; }}
+      .shine, .spark, .cursor {{ animation: none; }}
       .spark {{ opacity: 0; }}
     }}
     """
 
     art_join = "\n    ".join(art_lines)
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{USER} wordmark">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" class="term" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{USER} wordmark">
   <title>{USER} — ./wordmark.sh --name</title>
   <defs>
     <linearGradient id="g1" x1="0" y1="0" x2="{art_w:.0f}" y2="0" gradientUnits="userSpaceOnUse">
@@ -178,16 +188,16 @@ def build(out_path=OUT):
     </linearGradient>
     <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="0.26" stop-color="#ffffff" stop-opacity="0.10"/>
-      <stop offset="0.40" stop-color="#ffffff" stop-opacity="0.55"/>
-      <stop offset="0.47" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="0.53" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="0.60" stop-color="#ffffff" stop-opacity="0.55"/>
-      <stop offset="0.74" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="0.20" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="0.36" stop-color="#ffffff" stop-opacity="0.50"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.64" stop-color="#ffffff" stop-opacity="0.50"/>
+      <stop offset="0.80" stop-color="#ffffff" stop-opacity="0.08"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
     <filter id="sheenglow" x="-150%" y="-150%" width="400%" height="400%">
-      <feGaussianBlur stdDeviation="3.4" result="b"/>
+      <feGaussianBlur stdDeviation="5.2" result="b"/>
       <feMerge>
         <feMergeNode in="b"/>
         <feMergeNode in="SourceGraphic"/>
@@ -224,13 +234,13 @@ def build(out_path=OUT):
   <!-- static wordmark -->
   <g>
     {art_join}
-    <g class="shine"><g filter="url(#sheenglow)"><g mask="url(#sheenmask)"><rect x="{RAND - 170}" y="{art_y - ZH:.1f}" width="340" height="{art_h + 12:.1f}" fill="url(#sheen)"/></g><g mask="url(#sheenmask)"><rect x="{RAND - 17}" y="{art_y - ZH:.1f}" width="34" height="{art_h + 12:.1f}" fill="#ffffff" opacity="0.9"/></g></g></g>
+    <g class="shine"><g filter="url(#sheenglow)"><g mask="url(#sheenmask)"><rect x="{RAND - 280}" y="{art_y - ZH:.1f}" width="560" height="{art_h + 12:.1f}" fill="url(#sheen)"/></g><g mask="url(#sheenmask)"><rect x="{RAND - 48}" y="{art_y - ZH:.1f}" width="96" height="{art_h + 12:.1f}" fill="#ffffff" opacity="0.95"/></g></g></g>
     {sparkle_join}
   </g>
 
   <!-- idle prompt -->
   <text x="{RAND}" y="{line2_y}" textLength="{prompt_w:.1f}" lengthAdjust="spacing" xml:space="preserve"><tspan class="prompt">{USER}@github</tspan><tspan class="cmd">:</tspan><tspan class="path">~</tspan><tspan class="cmd">$ </tspan></text>
-  <rect x="{RAND + prompt_w + 2:.1f}" y="{line2_y - 12}" width="8" height="15" fill="#e8e8e8"/>
+  <rect class="cursor" x="{RAND + prompt_w + 2:.1f}" y="{line2_y - 12}" width="8" height="15" fill="#e8e8e8"/>
 </svg>
 '''
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
