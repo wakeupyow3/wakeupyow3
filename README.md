@@ -12,7 +12,7 @@
 ![followers](https://img.shields.io/github/followers/wakeupyow3?style=flat-square&color=333333&label=followers)
 ![stars](https://img.shields.io/github/stars/wakeupyow3?style=flat-square&color=333333&label=stars)
 
-<a href="#-whoami"><img src="https://img.shields.io/badge/samurai-303030?style=flat-square" alt="samurai"/></a> <a href="#-cat-focustxt"><img src="https://img.shields.io/badge/focus-303030?style=flat-square" alt="focus"/></a> <a href="#-ls-tech_stack"><img src="https://img.shields.io/badge/stack-303030?style=flat-square" alt="stack"/></a> <a href="#-git-log---stat"><img src="https://img.shields.io/badge/stats-303030?style=flat-square" alt="stats"/></a> <a href="#-achievements"><img src="https://img.shields.io/badge/achievements-303030?style=flat-square" alt="achievements"/></a>
+<a href="#-whoami"><img src="https://img.shields.io/badge/samurai-303030?style=flat-square" alt="samurai"/></a> <a href="#-cat-focustxt"><img src="https://img.shields.io/badge/focus-303030?style=flat-square" alt="focus"/></a> <a href="#-ls-tech_stack"><img src="https://img.shields.io/badge/stack-303030?style=flat-square" alt="stack"/></a> <a href="#-git-log---stat"><img src="https://img.shields.io/badge/stats-303030?style=flat-square" alt="stats"/></a> <a href="#-cat-achievementslog"><img src="https://img.shields.io/badge/achievements-303030?style=flat-square" alt="achievements"/></a>
 
 </div>
 
