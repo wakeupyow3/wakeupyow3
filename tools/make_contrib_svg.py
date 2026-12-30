@@ -46,11 +46,11 @@ SNAKE_T = 18.0
 SNAKE_STEPS = 72
 SNAKE_CYCLES = 2.25
 SNAKE_PHASE = -0.6
-SNAKE_BASE_Y = GRID_Y + 3 * PITCH + 6.0
-SNAKE_AMP = 28.0
+SNAKE_BASE_Y = GRID_Y + 3 * PITCH + 2.0
+SNAKE_AMP = 22.0
 SNAKE_X0 = -150.0
 SNAKE_X1 = W + 160.0
-SNAKE_SCALE = 0.86
+SNAKE_SCALE = 0.78
 BITE_RADIUS = 13.0
 EAT_FRAC = 0.013  # fraction of the cycle for a cell to vanish once hit
 
@@ -166,94 +166,117 @@ def slither_keyframes():
 
 
 COBRA_SVG = """    <!-- TAIL -->
-    <path d="M -100 -26 C -108 -10 -100 10 -78 20 C -64 25 -50 26 -40 24 L -43 14 C -56 17 -70 13 -82 2 C -90 -6 -93 -16 -90 -25 Z" fill="#343434" stroke="#050505" stroke-width="2.4" stroke-linejoin="round"/>
-    <path d="M -96 -20 C -96 -8 -88 4 -74 11" fill="none" stroke="#7c7c7c" stroke-width="1.8" opacity="0.7"/>
+    <path d="M -100 -16 C -108 -2 -100 14 -80 22 C -64 28 -46 27 -34 24 L -39 14 C -54 17 -70 14 -84 4 C -92 -2 -95 -9 -93 -16 Z" fill="#2f2f2f" stroke="#040404" stroke-width="2.4" stroke-linejoin="round"/>
+    <g fill="none" stroke="#0a0a0a" stroke-width="2">
+      <path d="M -92 0 L -82 6 M -84 10 L -72 16 M -70 18 L -58 22 M -56 20 L -46 23"/>
+    </g>
+    <path d="M -98 -8 C -95 4 -86 12 -72 17" fill="none" stroke="#6f6f6f" stroke-width="1.8"/>
 
     <!-- COIL RING -->
-    <path fill-rule="evenodd" d="M -48 27 a 48 15 0 1 0 96 0 a 48 15 0 1 0 -96 0 Z M -31 27 a 31 6.5 0 1 0 62 0 a 31 6.5 0 1 0 -62 0 Z" fill="#343434" stroke="#050505" stroke-width="2.4" stroke-linejoin="round"/>
-    <path d="M -46 22 C -34 12 34 12 46 22" fill="none" stroke="#8e8e8e" stroke-width="2.4" opacity="0.85"/>
-    <path d="M -44 34 C -30 41 30 41 44 34" fill="none" stroke="#5c5c5c" stroke-width="2"/>
-    <!-- coil scale ticks -->
-    <g fill="none" stroke="#191919" stroke-width="1.6">
-      <path d="M -30 16 q 3 4 0 8 M -18 14 q 3 4 0 8 M -6 13 q 3 4 0 8 M 6 13 q 3 4 0 8 M 18 14 q 3 4 0 8 M 30 16 q 3 4 0 8"/>
-      <path d="M -24 33 q 3 4 0 8 M -12 35 q 3 4 0 8 M 0 36 q 3 4 0 8 M 12 35 q 3 4 0 8 M 24 33 q 3 4 0 8"/>
+    <path fill-rule="evenodd" d="M -56 26 a 56 17 0 1 0 112 0 a 56 17 0 1 0 -112 0 Z M -35 26 a 35 8.5 0 1 0 70 0 a 35 8.5 0 1 0 -70 0 Z" fill="#2f2f2f" stroke="#040404" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 35.0 26.0 L 56.0 26.0 M 33.3 28.6 L 53.3 31.3 M 28.3 31.0 L 45.3 36.0 M 20.6 32.9 L 32.9 39.8 M 10.8 34.1 L 17.3 42.2 M 0.0 34.5 L 0.0 43.0 M -10.8 34.1 L -17.3 42.2 M -20.6 32.9 L -32.9 39.8 M -28.3 31.0 L -45.3 36.0 M -33.3 28.6 L -53.3 31.3 M -35.0 26.0 L -56.0 26.0 M -33.3 23.4 L -53.3 20.7 M -28.3 21.0 L -45.3 16.0 M -20.6 19.1 L -32.9 12.2 M -10.8 17.9 L -17.3 9.8 M -0.0 17.5 L -0.0 9.0 M 10.8 17.9 L 17.3 9.8 M 20.6 19.1 L 32.9 12.2 M 28.3 21.0 L 45.3 16.0 M 33.3 23.4 L 53.3 20.7" fill="none" stroke="#0a0a0a" stroke-width="2"/>
+    <path d="" fill="none" stroke="#e8e8e8" stroke-width="2"/>
+    <path d="M -53 21 C -38 10 38 10 53 21" fill="none" stroke="#838383" stroke-width="2.2" opacity="0.9"/>
+    <path d="M -52 34 C -36 43 36 43 52 34" fill="none" stroke="#575757" stroke-width="2"/>
+
+    <!-- COLLAR / MANTLE -->
+    <path d="M 18 -66 C 42 -64 56 -44 52 -18 C 48 0 36 10 20 10 C 4 12 -12 5 -18 -8 C -27 -26 -18 -54 0 -64 Z" fill="#262626" stroke="#040404" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 12 -58 C 32 -58 44 -42 41 -22 C 38 -8 29 1 17 2 C 5 4 -7 -1 -11 -11 C -17 -25 -10 -48 4 -56 Z" fill="none" stroke="#4e4e4e" stroke-width="1.8"/>
+    <g fill="none" stroke="#585858" stroke-width="1.6">
+      <path d="M 20 -58 C 8 -50 -4 -42 -16 -34"/>
+      <path d="M 22 -46 C 10 -40 -4 -32 -17 -22"/>
+      <path d="M 20 -32 C 10 -28 -2 -18 -14 -10"/>
+      <path d="M 16 -20 C 10 -16 2 -8 -6 -2"/>
+    </g>
+    <!-- collar spikes -->
+    <g fill="#d6d6d6" stroke="#040404" stroke-width="2" stroke-linejoin="round">
+      <path d="M 2 -64 L -34 -84 L 16 -56 Z"/>
+      <path d="M -8 -48 L -54 -56 L -6 -34 Z"/>
+      <path d="M -14 -30 L -60 -32 L -12 -16 Z"/>
+      <path d="M -10 -12 L -52 2 L -2 2 Z"/>
+      <path d="M 28 -66 L 30 -82 L 44 -60 Z"/>
     </g>
 
-    <!-- HOOD -->
-    <path d="M 22 -56 C 48 -56 62 -38 56 -16 C 52 -2 42 6 28 6 C 14 9 0 5 -10 -6 C -22 -20 -18 -44 2 -54 Z" fill="#2c2c2c" stroke="#050505" stroke-width="2.4" stroke-linejoin="round"/>
-    <path d="M 16 -50 C 38 -52 52 -36 48 -18 C 46 -6 38 3 26 3 C 14 5 2 1 -4 -8 C -12 -21 -6 -42 12 -48 Z" fill="none" stroke="#585858" stroke-width="1.8"/>
-    <g fill="none" stroke="#606060" stroke-width="1.7" opacity="0.95">
-      <path d="M 24 -48 C 12 -42 -2 -36 -14 -32"/>
-      <path d="M 26 -38 C 14 -34 0 -28 -18 -22"/>
-      <path d="M 26 -28 C 16 -24 4 -16 -14 -10"/>
-      <path d="M 22 -20 C 14 -16 4 -8 -6 -2"/>
+    <!-- NECK -->
+    <path d="M 24 26 C 40 22 42 8 32 -2 C 22 -12 16 -20 22 -30 C 26 -36 30 -40 34 -44" fill="none" stroke="#040404" stroke-width="26" stroke-linecap="round"/>
+    <path d="M 24 26 C 40 22 42 8 32 -2 C 22 -12 16 -20 22 -30 C 26 -36 30 -40 34 -44" fill="none" stroke="#373737" stroke-width="21" stroke-linecap="round"/>
+    <path d="M 24 26 C 40 22 42 8 32 -2 C 22 -12 16 -20 22 -30 C 26 -36 30 -40 34 -44" fill="none" stroke="#4d4d4d" stroke-width="9" stroke-linecap="round" opacity="0.75"/>
+    <path d="M 38.0 31.1 L 25.9 14.0 M 48.5 13.8 L 27.6 11.5 M 43.2 -5.0 L 26.1 7.2 M 34.5 -14.7 L 18.6 -0.9 M 30.4 -20.8 L 10.6 -13.9 M 30.4 -23.3 L 10.7 -30.8 M 32.8 -27.0 L 16.0 -39.7 M 36.4 -31.4 L 20.8 -45.5 M 40.2 -35.4 L 25.4 -50.2" fill="none" stroke="#0a0a0a" stroke-width="2.2"/>
+    <path d="" fill="none" stroke="#f0f0f0" stroke-width="2.2"/>
+    <!-- neck rivets + glow nodes -->
+    <g fill="#bdbdbd">
+      <circle cx="42" cy="17" r="1.4"/><circle cx="35" cy="0" r="1.4"/><circle cx="18" cy="-15" r="1.3"/>
+      <circle cx="21" cy="-31" r="1.3"/><circle cx="28" cy="20" r="1.4"/>
     </g>
-    <!-- hood edge spines -->
-    <path d="M 0 -52 L -12 -64 L 10 -57 Z M -12 -38 L -28 -42 L -15 -27 Z M -14 -20 L -30 -16 L -12 -8 Z" fill="#cfcfcf" stroke="#050505" stroke-width="1.6" stroke-linejoin="round"/>
-    <!-- hood runes (glowing) -->
-    <g class="rune" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M -5 -44 L -5 -34 M -5 -40 L 1 -45 M -5 -37 L 0 -33"/>
-      <path d="M -10 -30 L -4 -33 L 0 -27 L -6 -24 Z M -5 -33 L -5 -24"/>
-      <path d="M -11 -16 L -3 -14 M -7 -19 L -7 -9 M -11 -11 L -3 -13"/>
+    <g fill="#ffffff">
+      <circle cx="36" cy="14" r="1.5"/><circle cx="27" cy="-2" r="1.4"/><circle cx="20" cy="-24" r="1.5"/>
     </g>
 
-    <!-- NECK (outline, fill, belly ticks, dorsal spines) -->
-    <path d="M 14 26 C 30 22 36 12 28 2 C 20 -8 12 -16 18 -26 C 23 -34 28 -40 34 -44" fill="none" stroke="#050505" stroke-width="25" stroke-linecap="round"/>
-    <path d="M 14 26 C 30 22 36 12 28 2 C 20 -8 12 -16 18 -26 C 23 -34 28 -40 34 -44" fill="none" stroke="#3c3c3c" stroke-width="20" stroke-linecap="round"/>
-    <g fill="none" stroke="#a2a2a2" stroke-width="2" stroke-linecap="round">
-      <path d="M 19 22 L 25 21 M 26 16 L 32 14 M 30 9 L 36 6 M 29 2 L 35 -1 M 25 -4 L 31 -8 M 20 -10 L 26 -14 M 18 -17 L 24 -21 M 19 -24 L 25 -28 M 22 -31 L 28 -35 M 27 -38 L 32 -41"/>
-    </g>
-    <g fill="#cfcfcf" stroke="#050505" stroke-width="1.5" stroke-linejoin="round">
-      <path d="M 22 22 L 16 29 L 29 23 Z"/>
-      <path d="M 32 13 L 27 21 L 39 12 Z"/>
-      <path d="M 32 4 L 26 10 L 39 2 Z"/>
-      <path d="M 24 -6 L 17 -1 L 30 -8 Z"/>
-      <path d="M 16 -15 L 9 -11 L 22 -19 Z"/>
-      <path d="M 17 -25 L 10 -22 L 23 -30 Z"/>
+    <!-- LOWER JAW -->
+    <path d="M 30 -34 C 44 -25 62 -17 82 -7 L 74 2 C 56 -2 40 -12 24 -26 Z" fill="#c9c9c9" stroke="#040404" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M 34 -26 C 48 -18 62 -11 76 -3" fill="none" stroke="#5a5a5a" stroke-width="1.5"/>
+    <!-- lower teeth -->
+    <path d="M 42 -18 L 45 -27 L 49 -15 Z M 52 -14 L 55 -23 L 59 -11 Z M 68 -8 L 73 -22 L 76 -5 Z M 62 -10 L 65 -19 L 68 -8 Z" fill="#f2f2f2" stroke="#040404" stroke-width="1.4" stroke-linejoin="round"/>
+
+    <!-- MOUTH INTERIOR -->
+    <path d="M 32 -36 L 86 -40 L 82 -14 L 68 -6 L 46 -14 Z" fill="#080808" stroke="#040404" stroke-width="2" stroke-linejoin="round"/>
+    <!-- mouth lightning -->
+    <g class="bolt" filter="url(#sglow)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 46 -30 L 60 -24 L 54 -21 L 70 -14 L 64 -11 L 78 -8"/>
     </g>
 
-    <!-- HEAD -->
-    <!-- behind horn -->
-    <path d="M 32 -58 C 26 -72 18 -82 6 -90 C 14 -79 19 -68 21 -56 Z" fill="#8c8c8c" stroke="#050505" stroke-width="1.8" stroke-linejoin="round"/>
-    <!-- mouth interior -->
-    <path d="M 30 -38 L 72 -46 L 62 -12 L 34 -18 Z" fill="#080808" stroke="#050505" stroke-width="2" stroke-linejoin="round"/>
-    <!-- tongue -->
-    <g class="tongue">
-      <path d="M 46 -32 C 58 -28 70 -24 82 -20 M 82 -20 L 91 -27 M 82 -20 L 90 -14" fill="none" stroke="#eeeeee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- UPPER HEAD -->
+    <path d="M 14 -50 C 16 -64 30 -72 46 -68 L 62 -62 L 78 -56 L 90 -48 L 92 -39 L 80 -34 L 66 -37 L 52 -33 L 34 -34 C 22 -36 12 -42 14 -50 Z" fill="#dedede" stroke="#040404" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 22 -58 C 32 -66 46 -66 58 -60 L 72 -54 L 56 -56 L 36 -56 Z" fill="#f6f6f6"/>
+    <!-- armor plate seams on skull -->
+    <g fill="none" stroke="#565656" stroke-width="1.5" stroke-linecap="round">
+      <path d="M 30 -64 L 36 -46 L 26 -40"/>
+      <path d="M 52 -62 L 50 -48 L 42 -36"/>
+      <path d="M 66 -58 L 64 -44"/>
+      <path d="M 78 -54 L 74 -40"/>
+      <path d="M 40 -42 L 54 -42"/>
     </g>
-    <!-- lower jaw -->
-    <path d="M 26 -38 C 40 -30 54 -20 64 -9 L 53 -3 C 38 -9 24 -19 16 -30 Z" fill="#a8a8a8" stroke="#050505" stroke-width="2.2" stroke-linejoin="round"/>
-    <!-- lower fangs -->
-    <path d="M 46 -16 L 48 -29 L 52 -13 Z M 55 -10 L 57 -22 L 60 -8 Z" fill="#ffffff" stroke="#050505" stroke-width="1.4" stroke-linejoin="round"/>
-    <!-- upper head -->
-    <path d="M 20 -46 C 24 -60 36 -66 47 -62 L 64 -53 L 73 -46 L 64 -41 L 49 -43 L 36 -39 L 26 -37 C 20 -39 18 -42 20 -46 Z" fill="#c2c2c2" stroke="#050505" stroke-width="2.4" stroke-linejoin="round"/>
-    <path d="M 26 -52 C 33 -59 42 -60 50 -56 L 60 -50 L 49 -50 L 36 -46 Z" fill="#e4e4e4" opacity="0.9"/>
-    <!-- brow ridge -->
-    <path d="M 28 -56 L 43 -55 L 41 -50 L 27 -52 Z" fill="#333333"/>
-    <!-- upper fangs -->
-    <path d="M 53 -43 C 53 -33 55 -25 57 -18 C 60 -27 62 -37 62 -45 Z M 63 -45 C 64 -37 66 -31 67 -26 C 69 -33 71 -40 70 -46 Z" fill="#ffffff" stroke="#050505" stroke-width="1.5" stroke-linejoin="round"/>
-    <!-- teeth details -->
-    <path d="M 40 -42 L 42 -36 L 44 -42 Z M 34 -40 L 36 -35 L 38 -40 Z" fill="#f0f0f0"/>
+    <!-- upper teeth row + huge fangs -->
+    <path d="M 56 -37 L 59 -29 L 62 -37 Z M 64 -38 L 67 -31 L 70 -39 Z" fill="#f4f4f4" stroke="#040404" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M 70 -39 C 71 -28 72 -16 73 -7 C 77 -20 79 -32 79 -41 Z" fill="#ffffff" stroke="#040404" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M 79 -41 C 80 -34 81 -28 82 -23 C 85 -29 87 -36 87 -43 Z" fill="#f4f4f4" stroke="#040404" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- skull spikes -->
+    <g fill="#e0e0e0" stroke="#040404" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M 28 -66 L 34 -80 L 40 -66 Z"/>
+      <path d="M 46 -67 L 52 -80 L 56 -64 Z"/>
+      <path d="M 64 -60 L 70 -69 L 73 -57 Z"/>
+    </g>
     <!-- nostril -->
-    <path d="M 64 -48 L 68 -46" stroke="#050505" stroke-width="1.4" stroke-linecap="round"/>
-    <!-- eye -->
-    <ellipse cx="36" cy="-52" rx="6.4" ry="4.2" transform="rotate(-14 36 -52)" fill="#111111" stroke="#050505" stroke-width="1.6"/>
+    <path d="M 82 -47 L 86 -45" stroke="#040404" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- EYE -->
+    <path d="M 36 -56 L 50 -59 L 57 -51 L 50 -44 L 38 -46 Z" fill="#151515" stroke="#040404" stroke-width="1.8" stroke-linejoin="round"/>
     <g class="eye" filter="url(#eglow)">
-      <circle cx="37" cy="-52" r="2.6" fill="#ffffff"/>
-      <rect x="36.1" y="-55" width="1.7" height="6" rx="0.8" fill="#050505" transform="rotate(-14 37 -52)"/>
+      <circle cx="47" cy="-51" r="3.5" fill="#ffffff"/>
+      <circle cx="47" cy="-51" r="3.5" fill="none" stroke="#6a6a6a" stroke-width="0.9"/>
     </g>
-    <!-- front horn -->
-    <path d="M 23 -57 C 15 -70 4 -81 -11 -87 C 0 -76 8 -66 12 -53 Z" fill="#e0e0e0" stroke="#050505" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M 15 -66 C 10 -74 4 -80 -2 -83 M 11 -60 C 6 -67 1 -72 -5 -76" fill="none" stroke="#555555" stroke-width="1.4"/>
-    <!-- head ridge spikes -->
-    <path d="M 42 -61 L 46 -70 L 49 -59 Z M 53 -56 L 58 -63 L 60 -52 Z" fill="#d6d6d6" stroke="#050505" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M 32 -60 L 50 -63 L 56 -56 L 40 -57 Z" fill="#b8b8b8" stroke="#040404" stroke-width="1.6" stroke-linejoin="round"/>
+
+    <!-- HORNS -->
+    <path d="M 30 -64 C 20 -82 6 -94 -14 -100 C 0 -86 8 -72 14 -58 Z" fill="#9c9c9c" stroke="#040404" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M 14 -60 C -2 -78 -20 -90 -42 -94 C -24 -80 -12 -66 -4 -52 Z" fill="#e6e6e6" stroke="#040404" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 8 -68 C -4 -80 -18 -88 -28 -90 M 4 -62 C -6 -72 -16 -80 -24 -84 M 0 -56 C -8 -64 -16 -70 -22 -74" fill="none" stroke="#595959" stroke-width="1.5"/>
 
     <!-- lightning bolts -->
-    <g class="bolt" filter="url(#sglow)" fill="none" stroke="#f7f7f7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M 62 -64 L 70 -74 L 66 -76 L 78 -88"/>
+    <g class="bolt" filter="url(#sglow)" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 92 -46 L 100 -58 L 96 -60 L 108 -74"/>
+      <path d="M 88 -26 L 102 -30 L 98 -36 L 114 -44"/>
     </g>
-    <g class="bolt" style="animation-delay:-1.3s" filter="url(#sglow)" fill="none" stroke="#f7f7f7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M 60 -24 L 72 -30 L 68 -34 L 82 -40"/>
+    <g class="bolt" style="animation-delay:-1.3s" filter="url(#sglow)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M -22 -64 L -30 -74 L -26 -76 L -36 -88"/>
+      <path d="M 48 18 L 58 14 L 54 10 L 64 4"/>
+      <path d="M -42 -22 L -36 -30 L -40 -32 L -32 -42"/>
+    </g>
+    <!-- sparks -->
+    <g fill="#eeeeee">
+      <circle cx="104" cy="-62" r="1.1"/><circle cx="110" cy="-30" r="1"/><circle cx="-56" cy="-44" r="1"/>
+      <circle cx="-40" cy="-68" r="1.1"/><circle cx="74" cy="-72" r="1"/><circle cx="54" cy="26" r="1"/>
+      <circle cx="98" cy="-50" r="0.9"/>
     </g>"""
 
 
@@ -375,7 +398,7 @@ def build_svg(days):
     snake_svg = [
         '  <g class="snake" style="animation-delay:0s">',
         '    <g class="sway">',
-        f'      <g transform="scale({SNAKE_SCALE}) translate(0,-26)">',
+        f'      <g transform="scale({SNAKE_SCALE}) translate(0,-20)">',
         COBRA_SVG,
         '      </g>',
         '    </g>',
