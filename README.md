@@ -30,7 +30,7 @@ Security engineer and builder. I break systems to understand them then write the
 
 <div align="center">
 
-<img src="assets/yamato-dot.png?v=3" width="360" alt="yamato dot matrix"/>
+<img src="assets/yamato-onsen-dot.png?v=1" width="360" alt="yamato dot matrix"/>
 
 <sub><code>yamato.dot</code> onsen, spelled in light. 96×96 grid, duotone steel, heavy steam veil.</sub>
 
