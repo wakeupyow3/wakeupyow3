@@ -10,25 +10,6 @@
       <stop offset="0.83" stop-color="#7e7e7e"/>
       <stop offset="1" stop-color="#dedede"/>
     </linearGradient>
-    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="0.18" stop-color="#ffffff" stop-opacity="0.03"/>
-      <stop offset="0.34" stop-color="#ffffff" stop-opacity="0.16"/>
-      <stop offset="0.44" stop-color="#ffffff" stop-opacity="0.42"/>
-      <stop offset="0.495" stop-color="#ffffff" stop-opacity="0.82"/>
-      <stop offset="0.505" stop-color="#ffffff" stop-opacity="0.82"/>
-      <stop offset="0.56" stop-color="#ffffff" stop-opacity="0.42"/>
-      <stop offset="0.66" stop-color="#ffffff" stop-opacity="0.16"/>
-      <stop offset="0.82" stop-color="#ffffff" stop-opacity="0.03"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="sheenglow" x="-150%" y="-150%" width="400%" height="400%">
-      <feGaussianBlur stdDeviation="3.8" result="b"/>
-      <feMerge>
-        <feMergeNode in="b"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
     <linearGradient id="scanline" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
       <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.16"/>
@@ -37,14 +18,10 @@
     <clipPath id="typeclip">
       <rect class="typeclip" x="208.0" y="46" width="0" height="24"/>
     </clipPath>
-    <mask id="sheenmask">
-      <g fill="#fff" font-weight="700">
-        <text x="34" y="92.0"  textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$    $$   $$$$$$   $$    $$  $$$$$$$$  $$    $$  $$$$$$$   $$    $$   $$$$$$   $$    $$ </text><text x="34" y="107.5"  textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$    $$  $$    $$  $$   $$   $$        $$    $$  $$    $$  $$    $$  $$    $$  $$    $$ </text><text x="34" y="123.0"  textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$    $$  $$    $$  $$  $$    $$        $$    $$  $$    $$   $$  $$   $$    $$  $$    $$ </text><text x="34" y="138.5"  textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$ $$ $$  $$$$$$$$  $$$$$     $$$$$$    $$    $$  $$$$$$$     $$$$    $$    $$  $$ $$ $$ </text><text x="34" y="154.0"  textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$ $$ $$  $$    $$  $$  $$    $$        $$    $$  $$           $$     $$    $$  $$ $$ $$ </text><text x="34" y="169.5"  textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$$  $$$  $$    $$  $$   $$   $$        $$    $$  $$           $$     $$    $$  $$$  $$$ </text><text x="34" y="185.0"  textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$    $$  $$    $$  $$    $$  $$$$$$$$   $$$$$$   $$           $$      $$$$$$   $$    $$ </text>
-      </g>
-    </mask>
-    <filter id="sparkglow" x="-160%" y="-160%" width="420%" height="420%">
-      <feGaussianBlur stdDeviation="1.9" result="b"/>
+    <filter id="sparkglow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="2.8" result="b"/>
       <feMerge>
+        <feMergeNode in="b"/>
         <feMergeNode in="b"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
@@ -57,26 +34,21 @@
     .cmd { fill: #e8e8e8; }
     .front { fill: url(#g1); font-weight: 700; }
     .shadow { fill: #4a4a4a; }
-    .shine { animation: shine 4.0s cubic-bezier(.38,.02,.62,.98) infinite; transform: translateX(-420px); }
-    @keyframes shine {
-      0% { transform: translateX(-420px); }
-      75.0% { transform: translateX(1023px); }
-      100% { transform: translateX(1023px); }
-    }
     .spark { opacity: 0; transform-box: fill-box; transform-origin: center; animation: twinkle 4.0s ease-in-out infinite; }
     @keyframes twinkle {
-      0%, 5% { opacity: 0; transform: scale(0.2) rotate(0deg); }
-      7% { opacity: 1; transform: scale(1.2) rotate(14deg); }
-      9.5% { opacity: 0.9; transform: scale(0.9) rotate(28deg); }
-      13%, 100% { opacity: 0; transform: scale(0.2) rotate(42deg); }
+      0%, 4% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+      6.5% { opacity: 1; transform: scale(1.32) rotate(16deg); }
+      9% { opacity: 0.95; transform: scale(1.0) rotate(32deg); }
+      13%, 100% { opacity: 0; transform: scale(0.2) rotate(48deg); }
     }
-    .typeclip { animation: type 0.90s steps(20, end) 0.25s forwards; }
-    @keyframes type { to { width: 178.0px; } }
-    .typecursor { opacity: 0; animation: caretmove 0.90s steps(20, end) 0.25s forwards, caretblink 0.44s steps(1, end) 0.25s 2, caretout 0.18s linear 1.28s forwards; }
-    @keyframes caretmove { to { transform: translateX(176.0px); } }
-    @keyframes caretblink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-    @keyframes caretout { to { opacity: 0; } }
-    .cursor { opacity: 0; animation: blink 1.06s steps(1, end) 1.45s infinite; }
+    .typeclip { animation: type 9.0s steps(20, end) infinite; }
+    @keyframes type {
+      0%, 2% { width: 0; }
+      15% { width: 178.0px; }
+      88% { width: 178.0px; }
+      91%, 100% { width: 0; }
+    }
+    .cursor { animation: blink 1.06s steps(1, end) infinite; }
     @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
     .dot { animation: breathe 3.2s ease-in-out infinite; }
     .d2 { animation-delay: 0.35s; }
@@ -89,11 +61,10 @@
       90% { opacity: 0.35; }
       100% { transform: translateY(230px); opacity: 0; }
     }
-    .term:hover .shine { animation-duration: 1.4s; }
     .term:hover .spark { animation-duration: 1.4s; }
     @media (prefers-reduced-motion: reduce) {
-      .shine, .spark, .cursor, .typeclip, .typecursor, .dot, .scan { animation: none; }
-      .spark, .typecursor { opacity: 0; }
+      .spark, .cursor, .typeclip, .dot, .scan { animation: none; }
+      .spark { opacity: 0; }
       .typeclip { width: 178.0px; }
       .cursor { opacity: 1; }
       .scan { opacity: 0; }
@@ -113,9 +84,8 @@
   <!-- prompt + self-typing command -->
   <text x="34" y="62" textLength="176.0" lengthAdjust="spacing" xml:space="preserve"><tspan class="prompt">wakeupyow@github</tspan><tspan class="cmd">:</tspan><tspan class="path">~</tspan><tspan class="cmd">$ </tspan></text>
   <g clip-path="url(#typeclip)"><text x="210.0" y="62" class="cmd" textLength="176.0" lengthAdjust="spacing" xml:space="preserve">./wordmark.sh --name</text></g>
-  <rect class="typecursor" x="210.0" y="50" width="8" height="15" fill="#e8e8e8"/>
 
-  <!-- static wordmark -->
+  <!-- static wordmark + bright bling only, no sweep -->
   <g>
     <text x="34" y="92.0" class="front" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$    $$   $$$$$$   $$    $$  $$$$$$$$  $$    $$  $$$$$$$   $$    $$   $$$$$$   $$    $$ </text>
     <text x="34" y="107.5" class="shadow" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">  +     +   ++++      +    +-   ++++++-   +     +   ++++      +     +   ++++      +     +</text>
@@ -131,17 +101,13 @@
     <text x="34" y="185.0" class="shadow" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">  +-    +   +     +   +                        +-   +            +           +-   +-    +</text>
     <text x="34" y="185.0" class="front" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$    $$  $$    $$  $$    $$  $$$$$$$$   $$$$$$   $$           $$      $$$$$$   $$    $$ </text>
     <text x="34" y="200.5" class="shadow" textLength="783.2" lengthAdjust="spacing" xml:space="preserve"> +-    +-  +-    +-  +-    +-  +++++++-   +++++-   +-           +-      +++++-   +-    +-</text>
-    <g class="shine"><g filter="url(#sheenglow)">
-      <g mask="url(#sheenmask)"><rect x="-176" y="76.5" width="420" height="136.0" fill="url(#sheen)"/></g>
-      <g mask="url(#sheenmask)"><rect x="27" y="76.5" width="14" height="136.0" fill="#ffffff" opacity="0.95"/></g>
-      <g mask="url(#sheenmask)"><rect x="68" y="76.5" width="3" height="136.0" fill="#ffffff" opacity="0.5"/></g>
-    </g></g>
-    <g transform="translate(108.4 84.0)"><g class="spark" style="animation-delay:-3.98s" filter="url(#sparkglow)"><path d="M 0 -8.00 L 1.60 -1.60 L 8.00 0 L 1.60 1.60 L 0 8.00 L -1.60 1.60 L -8.00 0 L -1.60 -1.60 Z" fill="#ffffff"/></g></g>
-    <g transform="translate(233.7 176.0)"><g class="spark" style="animation-delay:-3.46s" filter="url(#sparkglow)"><path d="M 0 -6.40 L 1.28 -1.28 L 6.40 0 L 1.28 1.28 L 0 6.40 L -1.28 1.28 L -6.40 0 L -1.28 -1.28 Z" fill="#ffffff"/></g></g>
-    <g transform="translate(370.8 88.0)"><g class="spark" style="animation-delay:-2.98s" filter="url(#sparkglow)"><path d="M 0 -8.60 L 1.72 -1.72 L 8.60 0 L 1.72 1.72 L 0 8.60 L -1.72 1.72 L -8.60 0 L -1.72 -1.72 Z" fill="#ffffff"/></g></g>
-    <g transform="translate(496.1 158.0)"><g class="spark" style="animation-delay:-2.50s" filter="url(#sparkglow)"><path d="M 0 -6.60 L 1.32 -1.32 L 6.60 0 L 1.32 1.32 L 0 6.60 L -1.32 1.32 L -6.60 0 L -1.32 -1.32 Z" fill="#ffffff"/></g></g>
-    <g transform="translate(625.3 78.0)"><g class="spark" style="animation-delay:-2.00s" filter="url(#sparkglow)"><path d="M 0 -7.40 L 1.48 -1.48 L 7.40 0 L 1.48 1.48 L 0 7.40 L -1.48 1.48 L -7.40 0 L -1.48 -1.48 Z" fill="#ffffff"/></g></g>
-    <g transform="translate(758.5 132.0)"><g class="spark" style="animation-delay:-1.56s" filter="url(#sparkglow)"><path d="M 0 -6.80 L 1.36 -1.36 L 6.80 0 L 1.36 1.36 L 0 6.80 L -1.36 1.36 L -6.80 0 L -1.36 -1.36 Z" fill="#ffffff"/></g></g>
+    <g transform="translate(100.6 84.0)"><g class="spark" style="animation-delay:-3.94s" filter="url(#sparkglow)"><circle r="6.51" fill="#ffffff" opacity="0.45"/><path d="M 0 -10.50 L 1.79 -1.79 L 10.50 0 L 1.79 1.79 L 0 10.50 L -1.79 1.79 L -10.50 0 L -1.79 -1.79 Z" fill="#ffffff"/></g></g>
+    <g transform="translate(218.1 176.0)"><g class="spark" style="animation-delay:-3.38s" filter="url(#sparkglow)"><circle r="5.21" fill="#ffffff" opacity="0.45"/><path d="M 0 -8.40 L 1.43 -1.43 L 8.40 0 L 1.43 1.43 L 0 8.40 L -1.43 1.43 L -8.40 0 L -1.43 -1.43 Z" fill="#ffffff"/></g></g>
+    <g transform="translate(351.2 86.0)"><g class="spark" style="animation-delay:-2.84s" filter="url(#sparkglow)"><circle r="7.13" fill="#ffffff" opacity="0.45"/><path d="M 0 -11.50 L 1.96 -1.96 L 11.50 0 L 1.96 1.96 L 0 11.50 L -1.96 1.96 L -11.50 0 L -1.96 -1.96 Z" fill="#ffffff"/></g></g>
+    <g transform="translate(472.6 160.0)"><g class="spark" style="animation-delay:-2.32s" filter="url(#sparkglow)"><circle r="5.46" fill="#ffffff" opacity="0.45"/><path d="M 0 -8.80 L 1.50 -1.50 L 8.80 0 L 1.50 1.50 L 0 8.80 L -1.50 1.50 L -8.80 0 L -1.50 -1.50 Z" fill="#ffffff"/></g></g>
+    <g transform="translate(597.9 78.0)"><g class="spark" style="animation-delay:-1.78s" filter="url(#sparkglow)"><circle r="6.32" fill="#ffffff" opacity="0.45"/><path d="M 0 -10.20 L 1.73 -1.73 L 10.20 0 L 1.73 1.73 L 0 10.20 L -1.73 1.73 L -10.20 0 L -1.73 -1.73 Z" fill="#ffffff"/></g></g>
+    <g transform="translate(707.6 142.0)"><g class="spark" style="animation-delay:-1.26s" filter="url(#sparkglow)"><circle r="5.33" fill="#ffffff" opacity="0.45"/><path d="M 0 -8.60 L 1.46 -1.46 L 8.60 0 L 1.46 1.46 L 0 8.60 L -1.46 1.46 L -8.60 0 L -1.46 -1.46 Z" fill="#ffffff"/></g></g>
+    <g transform="translate(774.1 92.0)"><g class="spark" style="animation-delay:-0.80s" filter="url(#sparkglow)"><circle r="5.70" fill="#ffffff" opacity="0.45"/><path d="M 0 -9.20 L 1.56 -1.56 L 9.20 0 L 1.56 1.56 L 0 9.20 L -1.56 1.56 L -9.20 0 L -1.56 -1.56 Z" fill="#ffffff"/></g></g>
   </g>
 
   <!-- idle prompt -->

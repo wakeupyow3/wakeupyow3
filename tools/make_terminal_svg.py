@@ -1,10 +1,10 @@
 """Monochrome terminal-window wordmark for the wakeupyow profile README.
 
 Static 7-row ASCII wordmark built from `$` fill + `-`/`+` drop shadow.
-The wordmark never moves; a refined champagne sheen sweeps left to right for
-3 seconds every 4-second cycle with a slim specular core and soft glow while
-sparkles fire along its path. The terminal itself is animated: the command
-types itself out, the caret travels and hands over to the blinking idle
+No sweep, no shine band: the glyphs stay still while bright four-point
+sparkles bling across the wordmark on a 4-second cycle. The terminal itself
+is animated like a live typing session: the command types itself out,
+clears, and retypes in a 9-second loop, the cursor blinks on the idle
 prompt, title dots breathe, and a faint scanline drifts down the window.
 Pure SVG + CSS, so it animates inside a GitHub <img>.
 """
@@ -18,8 +18,8 @@ OUT = os.path.join(ROOT, "assets", "terminal.svg")
 NAME = "WAKEUPYOW"
 USER = "wakeupyow"
 CMD = "./wordmark.sh --name"
-BLING_T = 4.0   # cycle length
-SWEEP_T = 3.0   # seconds the sheen stays visible, left to right
+BLING_T = 4.0   # sparkle cycle length
+TYPE_T = 9.0    # command type / hold / clear cycle length
 
 # 7-row block font, 8 columns per glyph
 FONT = {
@@ -115,25 +115,26 @@ def build(out_path=OUT):
                 f'<text x="{RAND}" y="{y:.1f}" class="front" textLength="{art_w:.1f}" '
                 f'lengthAdjust="spacing" xml:space="preserve">{esc(v)}</text>')
 
-    # sparkle positions: (art-fraction x, y, radius, peak offset in seconds)
-    # peaks are spread across the 3s sweep so each one fires as the sheen passes
+    # bright sparkle positions: (art-fraction x, y, radius, peak offset in seconds)
+    # peaks spread evenly across the 4s cycle so the bling keeps moving
     sparkle_specs = [
-        (0.095, 84.0, 8.0, 0.30),
-        (0.255, 176.0, 6.4, 0.82),
-        (0.430, 88.0, 8.6, 1.30),
-        (0.590, 158.0, 6.6, 1.78),
-        (0.755, 78.0, 7.4, 2.28),
-        (0.925, 132.0, 6.8, 2.72),
+        (0.085, 84.0, 10.5, 0.34),
+        (0.235, 176.0, 8.4, 0.90),
+        (0.405, 86.0, 11.5, 1.44),
+        (0.560, 160.0, 8.8, 1.96),
+        (0.720, 78.0, 10.2, 2.50),
+        (0.860, 142.0, 8.6, 3.02),
+        (0.945, 92.0, 9.2, 3.48),
     ]
     sparkles = []
     for fx, sy, rad, peak in sparkle_specs:
         sx = RAND + fx * art_w
         r = rad
-        q = rad * 0.20
+        q = rad * 0.17
         path = (f"M 0 {-r:.2f} L {q:.2f} {-q:.2f} L {r:.2f} 0 L {q:.2f} {q:.2f} "
                 f"L 0 {r:.2f} L {-q:.2f} {q:.2f} L {-r:.2f} 0 L {-q:.2f} {-q:.2f} Z")
         # twinkle peaks at 0.28s into its own cycle; negative delay aligns it
-        # with the sheen passing that point along the wordmark.
+        # with its scheduled peak offset.
         peak_w = 0.28
         delay = (peak - peak_w) % BLING_T
         if delay > 0:
@@ -141,6 +142,7 @@ def build(out_path=OUT):
         sparkles.append(
             f'<g transform="translate({sx:.1f} {sy:.1f})">'
             f'<g class="spark" style="animation-delay:{delay:.2f}s" filter="url(#sparkglow)">'
+            f'<circle r="{rad * 0.62:.2f}" fill="#ffffff" opacity="0.45"/>'
             f'<path d="{path}" fill="#ffffff"/></g></g>')
     sparkle_join = "\n    ".join(sparkles)
 
@@ -152,26 +154,21 @@ def build(out_path=OUT):
     .cmd {{ fill: #e8e8e8; }}
     .front {{ fill: url(#g1); font-weight: 700; }}
     .shadow {{ fill: #4a4a4a; }}
-    .shine {{ animation: shine {BLING_T}s cubic-bezier(.38,.02,.62,.98) infinite; transform: translateX(-420px); }}
-    @keyframes shine {{
-      0% {{ transform: translateX(-420px); }}
-      {SWEEP_T / BLING_T * 100:.1f}% {{ transform: translateX({art_w + 240:.0f}px); }}
-      100% {{ transform: translateX({art_w + 240:.0f}px); }}
-    }}
     .spark {{ opacity: 0; transform-box: fill-box; transform-origin: center; animation: twinkle {BLING_T}s ease-in-out infinite; }}
     @keyframes twinkle {{
-      0%, 5% {{ opacity: 0; transform: scale(0.2) rotate(0deg); }}
-      7% {{ opacity: 1; transform: scale(1.2) rotate(14deg); }}
-      9.5% {{ opacity: 0.9; transform: scale(0.9) rotate(28deg); }}
-      13%, 100% {{ opacity: 0; transform: scale(0.2) rotate(42deg); }}
+      0%, 4% {{ opacity: 0; transform: scale(0.2) rotate(0deg); }}
+      6.5% {{ opacity: 1; transform: scale(1.32) rotate(16deg); }}
+      9% {{ opacity: 0.95; transform: scale(1.0) rotate(32deg); }}
+      13%, 100% {{ opacity: 0; transform: scale(0.2) rotate(48deg); }}
     }}
-    .typeclip {{ animation: type {len(CMD) * 0.045:.2f}s steps({len(CMD)}, end) 0.25s forwards; }}
-    @keyframes type {{ to {{ width: {cmd_w + 2:.1f}px; }} }}
-    .typecursor {{ opacity: 0; animation: caretmove {len(CMD) * 0.045:.2f}s steps({len(CMD)}, end) 0.25s forwards, caretblink 0.44s steps(1, end) 0.25s 2, caretout 0.18s linear 1.28s forwards; }}
-    @keyframes caretmove {{ to {{ transform: translateX({cmd_w:.1f}px); }} }}
-    @keyframes caretblink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
-    @keyframes caretout {{ to {{ opacity: 0; }} }}
-    .cursor {{ opacity: 0; animation: blink 1.06s steps(1, end) 1.45s infinite; }}
+    .typeclip {{ animation: type {TYPE_T}s steps({len(CMD)}, end) infinite; }}
+    @keyframes type {{
+      0%, 2% {{ width: 0; }}
+      15% {{ width: {cmd_w + 2:.1f}px; }}
+      88% {{ width: {cmd_w + 2:.1f}px; }}
+      91%, 100% {{ width: 0; }}
+    }}
+    .cursor {{ animation: blink 1.06s steps(1, end) infinite; }}
     @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
     .dot {{ animation: breathe 3.2s ease-in-out infinite; }}
     .d2 {{ animation-delay: 0.35s; }}
@@ -184,11 +181,10 @@ def build(out_path=OUT):
       90% {{ opacity: 0.35; }}
       100% {{ transform: translateY({height - 42}px); opacity: 0; }}
     }}
-    .term:hover .shine {{ animation-duration: 1.4s; }}
     .term:hover .spark {{ animation-duration: 1.4s; }}
     @media (prefers-reduced-motion: reduce) {{
-      .shine, .spark, .cursor, .typeclip, .typecursor, .dot, .scan {{ animation: none; }}
-      .spark, .typecursor {{ opacity: 0; }}
+      .spark, .cursor, .typeclip, .dot, .scan {{ animation: none; }}
+      .spark {{ opacity: 0; }}
       .typeclip {{ width: {cmd_w + 2:.1f}px; }}
       .cursor {{ opacity: 1; }}
       .scan {{ opacity: 0; }}
@@ -208,25 +204,6 @@ def build(out_path=OUT):
       <stop offset="0.83" stop-color="#7e7e7e"/>
       <stop offset="1" stop-color="#dedede"/>
     </linearGradient>
-    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="0.18" stop-color="#ffffff" stop-opacity="0.03"/>
-      <stop offset="0.34" stop-color="#ffffff" stop-opacity="0.16"/>
-      <stop offset="0.44" stop-color="#ffffff" stop-opacity="0.42"/>
-      <stop offset="0.495" stop-color="#ffffff" stop-opacity="0.82"/>
-      <stop offset="0.505" stop-color="#ffffff" stop-opacity="0.82"/>
-      <stop offset="0.56" stop-color="#ffffff" stop-opacity="0.42"/>
-      <stop offset="0.66" stop-color="#ffffff" stop-opacity="0.16"/>
-      <stop offset="0.82" stop-color="#ffffff" stop-opacity="0.03"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="sheenglow" x="-150%" y="-150%" width="400%" height="400%">
-      <feGaussianBlur stdDeviation="3.8" result="b"/>
-      <feMerge>
-        <feMergeNode in="b"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
     <linearGradient id="scanline" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
       <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.16"/>
@@ -235,14 +212,10 @@ def build(out_path=OUT):
     <clipPath id="typeclip">
       <rect class="typeclip" x="{cmd_x - 2:.1f}" y="{line1_y - 16}" width="0" height="24"/>
     </clipPath>
-    <mask id="sheenmask">
-      <g fill="#fff" font-weight="700">
-        {''.join(l.replace('class="front"', '') for l in art_lines if 'class="front"' in l)}
-      </g>
-    </mask>
-    <filter id="sparkglow" x="-160%" y="-160%" width="420%" height="420%">
-      <feGaussianBlur stdDeviation="1.9" result="b"/>
+    <filter id="sparkglow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="2.8" result="b"/>
       <feMerge>
+        <feMergeNode in="b"/>
         <feMergeNode in="b"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
@@ -262,16 +235,10 @@ def build(out_path=OUT):
   <!-- prompt + self-typing command -->
   <text x="{RAND}" y="{line1_y}" textLength="{prompt_w:.1f}" lengthAdjust="spacing" xml:space="preserve"><tspan class="prompt">{USER}@github</tspan><tspan class="cmd">:</tspan><tspan class="path">~</tspan><tspan class="cmd">$ </tspan></text>
   <g clip-path="url(#typeclip)"><text x="{cmd_x:.1f}" y="{line1_y}" class="cmd" textLength="{cmd_w:.1f}" lengthAdjust="spacing" xml:space="preserve">{esc(CMD)}</text></g>
-  <rect class="typecursor" x="{cmd_x:.1f}" y="{line1_y - 12}" width="8" height="15" fill="#e8e8e8"/>
 
-  <!-- static wordmark -->
+  <!-- static wordmark + bright bling only, no sweep -->
   <g>
     {art_join}
-    <g class="shine"><g filter="url(#sheenglow)">
-      <g mask="url(#sheenmask)"><rect x="{RAND - 210}" y="{art_y - ZH:.1f}" width="420" height="{art_h + 12:.1f}" fill="url(#sheen)"/></g>
-      <g mask="url(#sheenmask)"><rect x="{RAND - 7}" y="{art_y - ZH:.1f}" width="14" height="{art_h + 12:.1f}" fill="#ffffff" opacity="0.95"/></g>
-      <g mask="url(#sheenmask)"><rect x="{RAND + 34}" y="{art_y - ZH:.1f}" width="3" height="{art_h + 12:.1f}" fill="#ffffff" opacity="0.5"/></g>
-    </g></g>
     {sparkle_join}
   </g>
 
