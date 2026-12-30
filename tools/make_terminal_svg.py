@@ -144,11 +144,11 @@ def build(out_path=OUT):
     .cmd {{ fill: #e8e8e8; }}
     .front {{ fill: url(#g1); font-weight: 700; }}
     .shadow {{ fill: #4a4a4a; }}
-    .shine {{ animation: shine {BLING_T}s cubic-bezier(.25,.1,.25,1) infinite; transform: translateX(-260px); }}
+    .shine {{ animation: shine {BLING_T}s cubic-bezier(.45,.05,.55,.95) infinite; transform: translateX(-300px); }}
     @keyframes shine {{
-      0% {{ transform: translateX(-260px); }}
-      40% {{ transform: translateX({art_w + 200:.0f}px); }}
-      100% {{ transform: translateX({art_w + 200:.0f}px); }}
+      0% {{ transform: translateX(-300px); }}
+      55% {{ transform: translateX({art_w + 180:.0f}px); }}
+      100% {{ transform: translateX({art_w + 180:.0f}px); }}
     }}
     .spark {{ opacity: 0; transform-box: fill-box; transform-origin: center; animation: twinkle {BLING_T}s ease-in-out infinite; }}
     @keyframes twinkle {{
@@ -178,9 +178,11 @@ def build(out_path=OUT):
     </linearGradient>
     <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="0.42" stop-color="#ffffff" stop-opacity="0.35"/>
-      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="0.58" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="0.30" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="0.44" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.56" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="0.70" stop-color="#ffffff" stop-opacity="0.18"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
     <mask id="sheenmask">
@@ -214,7 +216,7 @@ def build(out_path=OUT):
   <!-- static wordmark -->
   <g>
     {art_join}
-    <g mask="url(#sheenmask)"><rect class="shine" x="{RAND - 70}" y="{art_y - ZH:.1f}" width="150" height="{art_h + 12:.1f}" fill="url(#sheen)"/></g>
+    <g mask="url(#sheenmask)"><rect class="shine" x="{RAND - 130}" y="{art_y - ZH:.1f}" width="260" height="{art_h + 12:.1f}" fill="url(#sheen)"/></g>
     {sparkle_join}
   </g>
 
