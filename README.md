@@ -1,10 +1,16 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=210&color=0:0d1117,35:1a1b27,70:00c2ff,100:7b2fff&text=wakeupyow&fontColor=ffffff&fontSize=68&fontAlignY=36&desc=Security%20Engineering%20%C2%B7%20AI%20Red%20Teaming%20%C2%B7%20Reverse%20Engineering&descSize=17&descAlignY=57&animation=fadeIn" width="100%" alt="wakeupyow"/>
+<img src="assets/terminal.svg" width="92%" alt="wakeupyow — ./wordmark.sh --name"/>
 
 <a href="https://github.com/wakeupyow3">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=19&duration=2800&pause=900&color=00C2FF&center=true&vCenter=true&width=780&lines=Offensive+security+%26+red+team+operations;LLM+red+teaming+%E2%80%94+jailbreak+%26+guardrail+research;Reverse+engineering+%E2%80%94+binaries%2C+firmware%2C+drivers;Systems+%26+kernel+internals+from+the+metal+up" alt="typing"/>
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2800&pause=900&color=2DD4BF&center=true&vCenter=true&width=780&lines=Security+Engineering+%C2%B7+AI+Red+Teaming+%C2%B7+Reverse+Engineering;break+things+%E2%86%92+understand+them+%E2%86%92+build+better;%E5%A4%9C+%E2%80%94+wakeupyow" alt="typing"/>
 </a>
+
+![profile views](https://komarev.com/ghpvc/?username=wakeupyow3&style=flat-square&color=2dd4bf&label=views)
+![followers](https://img.shields.io/github/followers/wakeupyow3?style=flat-square&color=e11d48&label=followers)
+![stars](https://img.shields.io/github/stars/wakeupyow3?style=flat-square&color=fbbf24&label=stars)
+
+[samurai](#-whoami) · [focus](#-cat-focustxt) · [stack](#-ls-tech_stack) · [stats](#-git-log---stat) · [achievements](#-achievements) · [yamato](#-yamato)
 
 </div>
 
@@ -13,6 +19,16 @@
 ## `$ whoami`
 
 Security engineer and builder. I break systems to understand them — then write the tooling that proves the point. Offensive security, LLM red teaming, reverse engineering, and the full modern stack underneath.
+
+```console
+wakeupyow@github:~$ neofetch --profile
+  user     wakeupyow · wakeupyow3
+  role     security engineer / red team / reverse engineer
+  stack    offensive sec · AI red team · systems · full-stack
+  shell    bash, powershell, luau, too much C++
+  weapon   calipers, a debugger, and a very fast keyboard
+  theme    夜 — yamato
+```
 
 > *Every limitation is just an undocumented behaviour.*
 
@@ -30,7 +46,8 @@ Security engineer and builder. I break systems to understand them — then write
 
 ## `$ ls tech_stack/`
 
-**Languages**
+<details open>
+<summary><b>Languages</b></summary>
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white)
@@ -41,11 +58,14 @@ Security engineer and builder. I break systems to understand them — then write
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Lua](https://img.shields.io/badge/Lua-2C2D72?style=flat-square&logo=lua&logoColor=white)
 ![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
-![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=flat-square&logoColor=white)
+![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=flat-square&logo=powershell&logoColor=white)
 ![x86-64](https://img.shields.io/badge/x86--64-6E4C13?style=flat-square&logoColor=white)
 ![ARM64](https://img.shields.io/badge/ARM64-0091BD?style=flat-square&logoColor=white)
 
-**AI / LLM**
+</details>
+
+<details>
+<summary><b>AI / LLM</b></summary>
 
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
 ![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFC107?style=flat-square&logo=huggingface&logoColor=black)
@@ -58,7 +78,10 @@ Security engineer and builder. I break systems to understand them — then write
 ![PyRIT](https://img.shields.io/badge/PyRIT-4B0082?style=flat-square&logoColor=white)
 ![Garak](https://img.shields.io/badge/Garak-7B2FFF?style=flat-square&logoColor=white)
 
-**Offensive Security**
+</details>
+
+<details>
+<summary><b>Offensive Security</b></summary>
 
 ![Burp Suite](https://img.shields.io/badge/Burp%20Suite-FF6633?style=flat-square&logo=burpsuite&logoColor=white)
 ![Metasploit](https://img.shields.io/badge/Metasploit-2596CD?style=flat-square&logo=metasploit&logoColor=white)
@@ -70,7 +93,10 @@ Security engineer and builder. I break systems to understand them — then write
 ![TryHackMe](https://img.shields.io/badge/TryHackMe-212C42?style=flat-square&logo=tryhackme&logoColor=white)
 ![Hack The Box](https://img.shields.io/badge/Hack%20The%20Box-9FEF00?style=flat-square&logo=hackthebox&logoColor=black)
 
-**Reverse Engineering**
+</details>
+
+<details>
+<summary><b>Reverse Engineering</b></summary>
 
 ![Ghidra](https://img.shields.io/badge/Ghidra-2E8B57?style=flat-square&logoColor=white)
 ![IDA Pro](https://img.shields.io/badge/IDA%20Pro-1E6EE8?style=flat-square&logoColor=white)
@@ -83,7 +109,10 @@ Security engineer and builder. I break systems to understand them — then write
 ![angr](https://img.shields.io/badge/angr-6EE7B7?style=flat-square&logoColor=black)
 ![LIEF](https://img.shields.io/badge/LIEF-4B5563?style=flat-square&logoColor=white)
 
-**Infrastructure & Tooling**
+</details>
+
+<details>
+<summary><b>Infrastructure, Tooling & Web</b></summary>
 
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
@@ -97,9 +126,6 @@ Security engineer and builder. I break systems to understand them — then write
 ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-
-**Web & App**
-
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
@@ -107,6 +133,8 @@ Security engineer and builder. I break systems to understand them — then write
 ![Node.js](https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+
+</details>
 
 ---
 
@@ -122,10 +150,43 @@ Security engineer and builder. I break systems to understand them — then write
 
 ---
 
+## `$ cat achievements.log`
+
+<p align="center">
+  <img src="https://github.githubassets.com/assets/pull-shark-default-498c279a747d.png" width="72" alt="Pull Shark" title="Pull Shark ×4 — gold"/>
+  <img src="https://github.githubassets.com/images/modules/profile/achievements/quickdraw-default.png" width="72" alt="Quickdraw" title="Quickdraw"/>
+  <img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" width="72" alt="YOLO" title="YOLO"/>
+  <img src="https://github.githubassets.com/assets/galaxy-brain-default-847262c21056.png" width="72" alt="Galaxy Brain" title="Galaxy Brain ×3 — silver"/>
+</p>
+
+---
+
+## `$ ls ~/yamato`
+
+> 夜 — yamato. dot-matrix archive + onsen plate. **18+**.
+
+<div align="center">
+
+<img src="assets/yamato-dot.png" width="520" alt="yamato dot matrix"/>
+
+<sub><code>yamato.dot</code> — spelled in light. 96×96 grid, duotone steel.</sub>
+
+<details>
+<summary><b>18+ · open the onsen plate</b></summary>
+<br/>
+<img src="assets/yamato-onsen.jpg" width="620" alt="yamato onsen — 18+"/>
+<br/>
+<sub><code>yamato.onsen</code> — night steam, Yamato. <b>NSFW</b>.</sub>
+</details>
+
+</div>
+
+---
+
 <div align="center">
 
 **break things · understand them · build better**
 
-`wakeupyow3`
+`wakeupyow3` · 夜
 
 </div>

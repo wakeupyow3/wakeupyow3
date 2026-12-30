@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="851" height="272" viewBox="0 0 851 272" role="img" aria-label="wakeupyow wordmark">
+  <title>wakeupyow — ./wordmark.sh --name</title>
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="783" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f0f6fc"/>
+      <stop offset="0.45" stop-color="#b9e6df"/>
+      <stop offset="0.75" stop-color="#f0f6fc"/>
+      <stop offset="1" stop-color="#e6edf3"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cmdclip">
+      <rect class="type" x="210.0" y="44" width="176.0" height="24"/>
+    </clipPath>
+    <clipPath id="artclip">
+      <rect class="scan" x="34" y="76.5" width="783.2" height="136.0"/>
+    </clipPath>
+    <mask id="sheenmask">
+      <g fill="#fff">
+        <text x="34" y="92.0"  textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$    $$   $$$$$$   $$    $$  $$$$$$$$  $$    $$  $$$$$$$   $$    $$   $$$$$$   $$    $$ </text><text x="34" y="107.5"  textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$    $$  $$    $$  $$   $$   $$        $$    $$  $$    $$  $$    $$  $$    $$  $$    $$ </text><text x="34" y="123.0"  textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$    $$  $$    $$  $$  $$    $$        $$    $$  $$    $$   $$  $$   $$    $$  $$    $$ </text><text x="34" y="138.5"  textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$ $$ $$  $$$$$$$$  $$$$$     $$$$$$    $$    $$  $$$$$$$     $$$$    $$    $$  $$ $$ $$ </text><text x="34" y="154.0"  textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$ $$ $$  $$    $$  $$  $$    $$        $$    $$  $$           $$     $$    $$  $$ $$ $$ </text><text x="34" y="169.5"  textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$$  $$$  $$    $$  $$   $$   $$        $$    $$  $$           $$     $$    $$  $$$  $$$ </text><text x="34" y="185.0"  textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$    $$  $$    $$  $$    $$  $$$$$$$$   $$$$$$   $$           $$      $$$$$$   $$    $$ </text>
+      </g>
+    </mask>
+    <style>
+    text { font-family: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .title { fill: #7d8590; font-size: 12px; }
+    .prompt { fill: #7ee787; }
+    .path { fill: #79c0ff; }
+    .cmd { fill: #e6edf3; }
+    .front { fill: url(#g1); font-weight: 700; }
+    .shadow { fill: #26324d; }
+    .type { transform-box: fill-box; transform-origin: left; transform: scaleX(0);
+      animation: type 10s steps(20) infinite; }
+    .scan { transform-box: fill-box; transform-origin: top; transform: scaleY(0);
+      animation: scan 10s steps(8) infinite; }
+    .cur1 { animation: cur1 10s step-end infinite; }
+    .cur2 { opacity: 0; animation: cur2 10s step-end infinite, blink 1s step-end infinite; }
+    .line2 { opacity: 0; animation: line2 10s step-end infinite; }
+    .shine { animation: shine 10s ease-in-out infinite; transform: translateX(-220px); }
+    @keyframes type { 0%, 4% { transform: scaleX(0); } 14%, 100% { transform: scaleX(1); } }
+    @keyframes scan { 0%, 18% { transform: scaleY(0); } 40%, 100% { transform: scaleY(1); } }
+    @keyframes cur1 { 0%, 15% { opacity: 1; } 16%, 100% { opacity: 0; } }
+    @keyframes line2 { 0%, 40% { opacity: 0; } 41%, 100% { opacity: 1; } }
+    @keyframes cur2 { 0%, 40% { opacity: 0; } 41%, 100% { opacity: 1; } }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes shine { 0%, 44% { transform: translateX(-220px); } 62%, 100% { transform: translateX(1003px); } }
+    </style>
+  </defs>
+
+  <!-- window -->
+  <rect x="0.5" y="0.5" width="850" height="271" rx="12" fill="#0d1117" stroke="#30363d"/>
+  <path d="M0.5 12.5a12 12 0 0 1 12-12h826a12 12 0 0 1 12 12v19.5h-850z" fill="#161b22"/>
+  <line x1="0.5" y1="32.5" x2="850.5" y2="32.5" stroke="#30363d"/>
+  <circle cx="20" cy="16.5" r="6" fill="#ff5f57"/>
+  <circle cx="40" cy="16.5" r="6" fill="#febc2e"/>
+  <circle cx="60" cy="16.5" r="6" fill="#28c840"/>
+  <text x="425.5" y="21" text-anchor="middle" class="title">wakeupyow@github: ~/wordmark.sh --name</text>
+
+  <!-- prompt + typed command -->
+  <text x="34" y="62" textLength="176.0" lengthAdjust="spacing" xml:space="preserve"><tspan class="prompt">wakeupyow@github</tspan><tspan class="cmd">:</tspan><tspan class="path">~</tspan><tspan class="cmd">$ </tspan></text>
+  <g clip-path="url(#cmdclip)">
+    <text x="210.0" y="62" class="cmd" textLength="176.0" lengthAdjust="spacing" xml:space="preserve">./wordmark.sh --name</text>
+  </g>
+  <rect class="cur1" x="389.0" y="50" width="8" height="15" fill="#e6edf3"/>
+
+  <!-- scanline print -->
+  <g clip-path="url(#artclip)">
+    <text x="34" y="92.0" class="front" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$    $$   $$$$$$   $$    $$  $$$$$$$$  $$    $$  $$$$$$$   $$    $$   $$$$$$   $$    $$ </text>
+    <text x="34" y="107.5" class="shadow" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">  +     +   ++++      +    +-   ++++++-   +     +   ++++      +     +   ++++      +     +</text>
+    <text x="34" y="107.5" class="front" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$    $$  $$    $$  $$   $$   $$        $$    $$  $$    $$  $$    $$  $$    $$  $$    $$ </text>
+    <text x="34" y="123.0" class="shadow" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">  +     +   +     +   +   +-    +         +     +   +     +        +-   +     +   +     +</text>
+    <text x="34" y="123.0" class="front" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$    $$  $$    $$  $$  $$    $$        $$    $$  $$    $$   $$  $$   $$    $$  $$    $$ </text>
+    <text x="34" y="138.5" class="shadow" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">  +     +         +      +-               +     +        +-       +-    +     +   +     +</text>
+    <text x="34" y="138.5" class="front" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$ $$ $$  $$$$$$$$  $$$$$     $$$$$$    $$    $$  $$$$$$$     $$$$    $$    $$  $$ $$ $$ </text>
+    <text x="34" y="154.0" class="shadow" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">  +  +  +   ++++  +   ++        ++++-     +     +   +++++-       +-     +     +   +  +  +</text>
+    <text x="34" y="154.0" class="front" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$ $$ $$  $$    $$  $$  $$    $$        $$    $$  $$           $$     $$    $$  $$ $$ $$ </text>
+    <text x="34" y="169.5" class="shadow" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">    +   +   +     +   +         +         +     +   +            +      +     +     +   +</text>
+    <text x="34" y="169.5" class="front" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$$  $$$  $$    $$  $$   $$   $$        $$    $$  $$           $$     $$    $$  $$$  $$$ </text>
+    <text x="34" y="185.0" class="shadow" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">  +-    +   +     +   +                        +-   +            +           +-   +-    +</text>
+    <text x="34" y="185.0" class="front" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$    $$  $$    $$  $$    $$  $$$$$$$$   $$$$$$   $$           $$      $$$$$$   $$    $$ </text>
+    <text x="34" y="200.5" class="shadow" textLength="783.2" lengthAdjust="spacing" xml:space="preserve"> +-    +-  +-    +-  +-    +-  +++++++-   +++++-   +-           +-      +++++-   +-    +-</text>
+    <g mask="url(#sheenmask)"><rect class="shine" x="-46" y="76.5" width="160" height="136.0" fill="url(#sheen)"/></g>
+  </g>
+
+  <!-- idle prompt -->
+  <text x="34" y="246.0" class="line2" textLength="176.0" lengthAdjust="spacing" xml:space="preserve"><tspan class="prompt">wakeupyow@github</tspan><tspan class="cmd">:</tspan><tspan class="path">~</tspan><tspan class="cmd">$ </tspan></text>
+  <rect class="cur2" x="212.0" y="234.0" width="8" height="15" fill="#e6edf3"/>
+</svg>
