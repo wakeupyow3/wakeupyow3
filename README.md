@@ -2,7 +2,7 @@
 
 <img src="assets/yamato-dot-sample.png" width="250" alt="yamato dot matrix portrait"/>
 
-<img src="assets/terminal.svg" width="92%" alt="wakeupyow — ./wordmark.sh --name"/>
+<img src="assets/terminal.svg" width="92%" alt="wakeupyow ./wordmark.sh --name"/>
 
 <a href="https://github.com/wakeupyow3">
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2800&pause=900&color=6E7681&center=true&vCenter=true&width=780&lines=Security+Engineering+%C2%B7+AI+Red+Teaming+%C2%B7+Reverse+Engineering;break+things+%E2%86%92+understand+them+%E2%86%92+build+better;%E5%A4%9C+%E2%80%94+wakeupyow" alt="typing"/>
@@ -20,7 +20,7 @@
 
 ## $ whoami
 
-Security engineer and builder. I break systems to understand them — then write the tooling that proves the point. Offensive security, LLM red teaming, reverse engineering, and the full modern stack underneath.
+Security engineer and builder. I break systems to understand them then write the tooling that proves the point. Offensive security, LLM red teaming, reverse engineering, and the full modern stack underneath.
 
 <p align="center">
   <img src="assets/whoami.svg" width="100%" alt="wakeupyow@github neofetch --profile: user wakeupyow / wakeupyow3; role security engineer / red team / reverse engineer; stack offensive sec / AI red team / systems / full-stack; shell bash, powershell, luau, too much C++; weapon calipers, a debugger, and a very fast keyboard; theme yamato"/>
@@ -32,7 +32,7 @@ Security engineer and builder. I break systems to understand them — then write
 
 <img src="assets/yamato-dot.png?v=2" width="360" alt="yamato dot matrix"/>
 
-<sub><code>yamato.dot</code> — onsen, spelled in light. 96×96 grid, duotone steel, heavy steam veil.</sub>
+<sub><code>yamato.dot</code> onsen, spelled in light. 96×96 grid, duotone steel, heavy steam veil.</sub>
 
 </div>
 
@@ -40,11 +40,11 @@ Security engineer and builder. I break systems to understand them — then write
 
 ## $ cat focus.txt
 
-- **Offensive Security** — red team operations, exploit development, post-exploitation, Active Directory attack paths, evasion and payload engineering, web/API penetration testing.
-- **AI Red Teaming** — jailbreak and guardrail research, prompt injection, agent and tool-call abuse, alignment stress-testing, model extraction, evaluation pipelines.
-- **Reverse Engineering** — native and managed binaries, firmware, drivers, protocol reversing, unpacking and deobfuscation, dynamic instrumentation.
-- **Systems & Kernel** — Windows internals, drivers, memory and process manipulation, game security and anti-cheat research, low-level tooling.
-- **Full-Stack Engineering** — production web apps and APIs, automation, bots, cloud-native infrastructure.
+- **Offensive Security** red team operations, exploit development, post-exploitation, Active Directory attack paths, evasion and payload engineering, web/API penetration testing.
+- **AI Red Teaming** jailbreak and guardrail research, prompt injection, agent and tool-call abuse, alignment stress-testing, model extraction, evaluation pipelines.
+- **Reverse Engineering** native and managed binaries, firmware, drivers, protocol reversing, unpacking and deobfuscation, dynamic instrumentation.
+- **Systems & Kernel** Windows internals, drivers, memory and process manipulation, game security and anti-cheat research, low-level tooling.
+- **Full-Stack Engineering** production web apps and APIs, automation, bots, cloud-native infrastructure.
 
 ---
 
@@ -145,7 +145,7 @@ Security engineer and builder. I break systems to understand them — then write
 ## $ git log --stat
 
 <p align="center">
-  <img src="assets/contrib-graph.svg" width="100%" alt="wakeupyow3 contribution graph — 3,715 contributions, 365 day streak"/>
+  <img src="assets/contrib-graph.svg" width="100%" alt="wakeupyow3 contribution graph 3,715 contributions, 365 day streak"/>
 </p>
 
 ---
@@ -153,10 +153,10 @@ Security engineer and builder. I break systems to understand them — then write
 ## $ cat achievements.log
 
 <p align="center">
-  <a href="https://github.com/wakeupyow3?achievement=pull-shark&tab=achievements"><img src="assets/achievement-pull-shark.png" width="72" alt="Pull Shark — gold ×4" title="Pull Shark — gold ×4"/></a>
-  <a href="https://github.com/wakeupyow3?achievement=galaxy-brain&tab=achievements"><img src="assets/achievement-galaxy-brain.png" width="72" alt="Galaxy Brain — silver ×3" title="Galaxy Brain — silver ×3"/></a>
-  <a href="https://github.com/wakeupyow3?achievement=quickdraw&tab=achievements"><img src="assets/achievement-quickdraw.png" width="72" alt="Quickdraw" title="Quickdraw — default"/></a>
-  <a href="https://github.com/wakeupyow3?achievement=yolo&tab=achievements"><img src="assets/achievement-yolo.png" width="72" alt="YOLO" title="YOLO — default"/></a>
+  <a href="https://github.com/wakeupyow3?achievement=pull-shark&tab=achievements"><img src="assets/achievement-pull-shark.png" width="72" alt="Pull Shark gold ×4" title="Pull Shark gold ×4"/></a>
+  <a href="https://github.com/wakeupyow3?achievement=galaxy-brain&tab=achievements"><img src="assets/achievement-galaxy-brain.png" width="72" alt="Galaxy Brain silver ×3" title="Galaxy Brain silver ×3"/></a>
+  <a href="https://github.com/wakeupyow3?achievement=quickdraw&tab=achievements"><img src="assets/achievement-quickdraw.png" width="72" alt="Quickdraw" title="Quickdraw default"/></a>
+  <a href="https://github.com/wakeupyow3?achievement=yolo&tab=achievements"><img src="assets/achievement-yolo.png" width="72" alt="YOLO" title="YOLO default"/></a>
 </p>
 
 ---
