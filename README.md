@@ -12,7 +12,7 @@
 ![followers](https://img.shields.io/github/followers/wakeupyow3?style=flat-square&color=e11d48&label=followers)
 ![stars](https://img.shields.io/github/stars/wakeupyow3?style=flat-square&color=fbbf24&label=stars)
 
-[samurai](#-whoami) · [focus](#-cat-focustxt) · [stack](#-ls-tech_stack) · [stats](#-git-log---stat) · [achievements](#-achievements) · [yamato](#-yamato)
+[samurai](#-whoami) · [focus](#-cat-focustxt) · [stack](#-ls-tech_stack) · [stats](#-git-log---stat) · [achievements](#-achievements)
 
 </div>
 
@@ -33,6 +33,14 @@ wakeupyow@github:~$ neofetch --profile
 ```
 
 > *Every limitation is just an undocumented behaviour.*
+
+<div align="center">
+
+<img src="assets/yamato-dot.png" width="360" alt="yamato dot matrix"/>
+
+<sub><code>yamato.dot</code> — onsen, spelled in light. 96×96 grid, duotone steel, heavy steam veil.</sub>
+
+</div>
 
 ---
 
@@ -143,11 +151,7 @@ wakeupyow@github:~$ neofetch --profile
 ## `$ git log --stat`
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=wakeupyow3&theme=tokyonight&hide_border=true" alt="streak stats"/>
-</p>
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=wakeupyow3&theme=tokyo-night&hide_border=true&days=365&area=true" width="100%" alt="activity graph"/>
+  <img src="assets/contrib-graph.svg" width="100%" alt="wakeupyow3 contribution graph — 3,715 contributions, 365 day streak"/>
 </p>
 
 ---
@@ -160,25 +164,6 @@ wakeupyow@github:~$ neofetch --profile
   <img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" width="72" alt="YOLO" title="YOLO"/>
   <img src="https://github.githubassets.com/assets/galaxy-brain-default-847262c21056.png" width="72" alt="Galaxy Brain" title="Galaxy Brain ×3 — silver"/>
 </p>
-
----
-
-## `$ ls ~/yamato`
-
-> 夜 — yamato. adult archive, fogged and dot-abstracted. **18+ only.**
-
-<details>
-<summary><b>18+ · open yamato archive</b></summary>
-<br/>
-
-<div align="center">
-
-<img src="assets/yamato-dot.png" width="520" alt="yamato dot matrix — 18+"/>
-
-<sub><code>yamato.dot</code> — onsen, spelled in light. 96×96 grid, duotone steel, heavy steam veil.</sub>
-
-</div>
-</details>
 
 ---
 
