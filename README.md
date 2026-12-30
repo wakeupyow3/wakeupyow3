@@ -74,7 +74,7 @@ wakeupyow@github:~$ neofetch --profile
 
 </details>
 
-<details>
+<details open>
 <summary><b>AI / LLM</b></summary>
 
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
@@ -90,7 +90,7 @@ wakeupyow@github:~$ neofetch --profile
 
 </details>
 
-<details>
+<details open>
 <summary><b>Offensive Security</b></summary>
 
 ![Burp Suite](https://img.shields.io/badge/Burp%20Suite-FF6633?style=flat-square&logo=burpsuite&logoColor=white)
@@ -105,7 +105,7 @@ wakeupyow@github:~$ neofetch --profile
 
 </details>
 
-<details>
+<details open>
 <summary><b>Reverse Engineering</b></summary>
 
 ![Ghidra](https://img.shields.io/badge/Ghidra-2E8B57?style=flat-square&logoColor=white)
@@ -121,7 +121,7 @@ wakeupyow@github:~$ neofetch --profile
 
 </details>
 
-<details>
+<details open>
 <summary><b>Infrastructure, Tooling & Web</b></summary>
 
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
