@@ -46,12 +46,12 @@ SNAKE_T = 18.0
 SNAKE_STEPS = 72
 SNAKE_CYCLES = 2.25
 SNAKE_PHASE = -0.6
-SNAKE_BASE_Y = GRID_Y + 3 * PITCH + CELL / 2
-SNAKE_AMP = 42.0
-SNAKE_X0 = -170.0
-SNAKE_X1 = W + 190.0
-SNAKE_SEGMENTS = 22
-SEG_DELAY = 0.105
+SNAKE_BASE_Y = GRID_Y + 3 * PITCH + 6.0
+SNAKE_AMP = 28.0
+SNAKE_X0 = -150.0
+SNAKE_X1 = W + 160.0
+SNAKE_SCALE = 0.86
+BITE_RADIUS = 13.0
 EAT_FRAC = 0.013  # fraction of the cycle for a cell to vanish once hit
 
 
@@ -165,22 +165,96 @@ def slither_keyframes():
     return "\n".join(lines)
 
 
-HEAD_SVG = """      <g filter="url(#sglow)">
-        <path d="M -6 -11 C -16 -24 -30 -33 -46 -32 C -32 -26 -20 -16 -12 -6 Z" fill="#cfcfcf" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/>
-        <path d="M -8 -6 C -20 -16 -34 -22 -48 -20 C -34 -16 -22 -9 -12 -2 Z" fill="#8f8f8f" stroke="#0a0a0a" stroke-width="1.1" stroke-linejoin="round"/>
-        <path d="M -10 -4 L -27 -9 L -18 -1 L -30 4 L -16 5 L -25 13 L -7 8 Z" fill="#b5b5b5" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/>
-        <path d="M -8 8 L 10 9 L 28 12 L 37 9 L 29 16 L 9 17 L -8 13 Z" fill="#bdbdbd" stroke="#0a0a0a" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M 2 4 L 34 5 L 34 10 L 10 9 Z" fill="#0a0a0a"/>
-        <path d="M -13 -2 L -9 -13 L 4 -15 L 18 -12 L 30 -6 L 39 -1 L 30 2 L 16 4 L 2 5 L -12 5 Z" fill="#f0f0f0" stroke="#0a0a0a" stroke-width="1.4" stroke-linejoin="round"/>
-        <path d="M 2 -12 L 15 -8 L 13 -5 L 1 -9 Z" fill="#3a3a3a"/>
-        <path d="M 18 4 L 20 9 L 22 4 Z M 26 4 L 28 8 L 30 4 Z M 10 10 L 12 5 L 14 10 Z M 20 11 L 22 6 L 24 11 Z" fill="#ffffff"/>
-        <path d="M 33 -2 L 36 -1" stroke="#0a0a0a" stroke-width="1"/>
-        <circle cx="11" cy="-5" r="3" fill="#ffffff" filter="url(#eglow)"/>
-        <rect x="10.2" y="-8" width="1.6" height="6" rx="0.8" fill="#0a0a0a" transform="rotate(8 11 -5)"/>
-        <g class="tongue">
-          <path d="M 30 7 L 44 7 M 44 7 L 56 2 M 44 7 L 56 12" fill="none" stroke="#efefef" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-      </g>"""
+COBRA_SVG = """    <!-- TAIL -->
+    <path d="M -100 -26 C -108 -10 -100 10 -78 20 C -64 25 -50 26 -40 24 L -43 14 C -56 17 -70 13 -82 2 C -90 -6 -93 -16 -90 -25 Z" fill="#343434" stroke="#050505" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M -96 -20 C -96 -8 -88 4 -74 11" fill="none" stroke="#7c7c7c" stroke-width="1.8" opacity="0.7"/>
+
+    <!-- COIL RING -->
+    <path fill-rule="evenodd" d="M -48 27 a 48 15 0 1 0 96 0 a 48 15 0 1 0 -96 0 Z M -31 27 a 31 6.5 0 1 0 62 0 a 31 6.5 0 1 0 -62 0 Z" fill="#343434" stroke="#050505" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M -46 22 C -34 12 34 12 46 22" fill="none" stroke="#8e8e8e" stroke-width="2.4" opacity="0.85"/>
+    <path d="M -44 34 C -30 41 30 41 44 34" fill="none" stroke="#5c5c5c" stroke-width="2"/>
+    <!-- coil scale ticks -->
+    <g fill="none" stroke="#191919" stroke-width="1.6">
+      <path d="M -30 16 q 3 4 0 8 M -18 14 q 3 4 0 8 M -6 13 q 3 4 0 8 M 6 13 q 3 4 0 8 M 18 14 q 3 4 0 8 M 30 16 q 3 4 0 8"/>
+      <path d="M -24 33 q 3 4 0 8 M -12 35 q 3 4 0 8 M 0 36 q 3 4 0 8 M 12 35 q 3 4 0 8 M 24 33 q 3 4 0 8"/>
+    </g>
+
+    <!-- HOOD -->
+    <path d="M 22 -56 C 48 -56 62 -38 56 -16 C 52 -2 42 6 28 6 C 14 9 0 5 -10 -6 C -22 -20 -18 -44 2 -54 Z" fill="#2c2c2c" stroke="#050505" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 16 -50 C 38 -52 52 -36 48 -18 C 46 -6 38 3 26 3 C 14 5 2 1 -4 -8 C -12 -21 -6 -42 12 -48 Z" fill="none" stroke="#585858" stroke-width="1.8"/>
+    <g fill="none" stroke="#606060" stroke-width="1.7" opacity="0.95">
+      <path d="M 24 -48 C 12 -42 -2 -36 -14 -32"/>
+      <path d="M 26 -38 C 14 -34 0 -28 -18 -22"/>
+      <path d="M 26 -28 C 16 -24 4 -16 -14 -10"/>
+      <path d="M 22 -20 C 14 -16 4 -8 -6 -2"/>
+    </g>
+    <!-- hood edge spines -->
+    <path d="M 0 -52 L -12 -64 L 10 -57 Z M -12 -38 L -28 -42 L -15 -27 Z M -14 -20 L -30 -16 L -12 -8 Z" fill="#cfcfcf" stroke="#050505" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- hood runes (glowing) -->
+    <g class="rune" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M -5 -44 L -5 -34 M -5 -40 L 1 -45 M -5 -37 L 0 -33"/>
+      <path d="M -10 -30 L -4 -33 L 0 -27 L -6 -24 Z M -5 -33 L -5 -24"/>
+      <path d="M -11 -16 L -3 -14 M -7 -19 L -7 -9 M -11 -11 L -3 -13"/>
+    </g>
+
+    <!-- NECK (outline, fill, belly ticks, dorsal spines) -->
+    <path d="M 14 26 C 30 22 36 12 28 2 C 20 -8 12 -16 18 -26 C 23 -34 28 -40 34 -44" fill="none" stroke="#050505" stroke-width="25" stroke-linecap="round"/>
+    <path d="M 14 26 C 30 22 36 12 28 2 C 20 -8 12 -16 18 -26 C 23 -34 28 -40 34 -44" fill="none" stroke="#3c3c3c" stroke-width="20" stroke-linecap="round"/>
+    <g fill="none" stroke="#a2a2a2" stroke-width="2" stroke-linecap="round">
+      <path d="M 19 22 L 25 21 M 26 16 L 32 14 M 30 9 L 36 6 M 29 2 L 35 -1 M 25 -4 L 31 -8 M 20 -10 L 26 -14 M 18 -17 L 24 -21 M 19 -24 L 25 -28 M 22 -31 L 28 -35 M 27 -38 L 32 -41"/>
+    </g>
+    <g fill="#cfcfcf" stroke="#050505" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M 22 22 L 16 29 L 29 23 Z"/>
+      <path d="M 32 13 L 27 21 L 39 12 Z"/>
+      <path d="M 32 4 L 26 10 L 39 2 Z"/>
+      <path d="M 24 -6 L 17 -1 L 30 -8 Z"/>
+      <path d="M 16 -15 L 9 -11 L 22 -19 Z"/>
+      <path d="M 17 -25 L 10 -22 L 23 -30 Z"/>
+    </g>
+
+    <!-- HEAD -->
+    <!-- behind horn -->
+    <path d="M 32 -58 C 26 -72 18 -82 6 -90 C 14 -79 19 -68 21 -56 Z" fill="#8c8c8c" stroke="#050505" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- mouth interior -->
+    <path d="M 30 -38 L 72 -46 L 62 -12 L 34 -18 Z" fill="#080808" stroke="#050505" stroke-width="2" stroke-linejoin="round"/>
+    <!-- tongue -->
+    <g class="tongue">
+      <path d="M 46 -32 C 58 -28 70 -24 82 -20 M 82 -20 L 91 -27 M 82 -20 L 90 -14" fill="none" stroke="#eeeeee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <!-- lower jaw -->
+    <path d="M 26 -38 C 40 -30 54 -20 64 -9 L 53 -3 C 38 -9 24 -19 16 -30 Z" fill="#a8a8a8" stroke="#050505" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- lower fangs -->
+    <path d="M 46 -16 L 48 -29 L 52 -13 Z M 55 -10 L 57 -22 L 60 -8 Z" fill="#ffffff" stroke="#050505" stroke-width="1.4" stroke-linejoin="round"/>
+    <!-- upper head -->
+    <path d="M 20 -46 C 24 -60 36 -66 47 -62 L 64 -53 L 73 -46 L 64 -41 L 49 -43 L 36 -39 L 26 -37 C 20 -39 18 -42 20 -46 Z" fill="#c2c2c2" stroke="#050505" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 26 -52 C 33 -59 42 -60 50 -56 L 60 -50 L 49 -50 L 36 -46 Z" fill="#e4e4e4" opacity="0.9"/>
+    <!-- brow ridge -->
+    <path d="M 28 -56 L 43 -55 L 41 -50 L 27 -52 Z" fill="#333333"/>
+    <!-- upper fangs -->
+    <path d="M 53 -43 C 53 -33 55 -25 57 -18 C 60 -27 62 -37 62 -45 Z M 63 -45 C 64 -37 66 -31 67 -26 C 69 -33 71 -40 70 -46 Z" fill="#ffffff" stroke="#050505" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- teeth details -->
+    <path d="M 40 -42 L 42 -36 L 44 -42 Z M 34 -40 L 36 -35 L 38 -40 Z" fill="#f0f0f0"/>
+    <!-- nostril -->
+    <path d="M 64 -48 L 68 -46" stroke="#050505" stroke-width="1.4" stroke-linecap="round"/>
+    <!-- eye -->
+    <ellipse cx="36" cy="-52" rx="6.4" ry="4.2" transform="rotate(-14 36 -52)" fill="#111111" stroke="#050505" stroke-width="1.6"/>
+    <g class="eye" filter="url(#eglow)">
+      <circle cx="37" cy="-52" r="2.6" fill="#ffffff"/>
+      <rect x="36.1" y="-55" width="1.7" height="6" rx="0.8" fill="#050505" transform="rotate(-14 37 -52)"/>
+    </g>
+    <!-- front horn -->
+    <path d="M 23 -57 C 15 -70 4 -81 -11 -87 C 0 -76 8 -66 12 -53 Z" fill="#e0e0e0" stroke="#050505" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M 15 -66 C 10 -74 4 -80 -2 -83 M 11 -60 C 6 -67 1 -72 -5 -76" fill="none" stroke="#555555" stroke-width="1.4"/>
+    <!-- head ridge spikes -->
+    <path d="M 42 -61 L 46 -70 L 49 -59 Z M 53 -56 L 58 -63 L 60 -52 Z" fill="#d6d6d6" stroke="#050505" stroke-width="1.6" stroke-linejoin="round"/>
+
+    <!-- lightning bolts -->
+    <g class="bolt" filter="url(#sglow)" fill="none" stroke="#f7f7f7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 62 -64 L 70 -74 L 66 -76 L 78 -88"/>
+    </g>
+    <g class="bolt" style="animation-delay:-1.3s" filter="url(#sglow)" fill="none" stroke="#f7f7f7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 60 -24 L 72 -30 L 68 -34 L 82 -40"/>
+    </g>"""
 
 
 def build_svg(days):
@@ -230,7 +304,7 @@ def build_svg(days):
         tc = (cx - SNAKE_X0) / (SNAKE_X1 - SNAKE_X0)
         phase = 2 * math.pi * SNAKE_CYCLES * tc + SNAKE_PHASE
         y_serpent = SNAKE_BASE_Y + SNAKE_AMP * math.sin(phase)
-        bite = abs(cy - y_serpent) <= 9.0
+        bite = abs(cy - y_serpent) <= BITE_RADIUS
         cls = ""
         style = ""
         if bite:
@@ -297,36 +371,16 @@ def build_svg(days):
             f'class="star" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s"/>'
         )
 
-    # --- wyrm serpent: tapered body segments following the path, head drawn last (on top) ---
-    snake_svg = []
-    for i in range(1, SNAKE_SEGMENTS + 1):
-        f = (1.0 - i / (SNAKE_SEGMENTS + 1)) ** 0.8
-        shade = int(round(235 - (i - 1) / max(1, SNAKE_SEGMENTS - 1) * 150))
-        shade = max(70, min(235, shade))
-        col = f"#{shade:02x}{shade:02x}{shade:02x}"
-        parts = [
-            f'      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="{col}" stroke="#0a0a0a" stroke-width="1.5"/>',
-            f'      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>',
-        ]
-        if i % 2 == 0:
-            parts.append(
-                '      <path d="M -3.4 -7.6 L 0 -15.5 L 3.4 -7.6 Z" fill="#d8d8d8" stroke="#0a0a0a" stroke-width="1" stroke-linejoin="round"/>'
-            )
-        delay = i * SEG_DELAY
-        snake_svg.append(
-            f'  <g class="snake" style="animation-delay:{delay:.3f}s">\n'
-            f'    <g transform="scale({f:.2f})">\n'
-            + "\n".join(parts) + "\n"
-            f'    </g>\n'
-            f'  </g>'
-        )
-    snake_svg.append(
-        f'  <g class="snake" style="animation-delay:0s">\n'
-        f'    <g transform="scale(1.1)">\n'
-        f"{HEAD_SVG}\n"
-        f'    </g>\n'
-        f'  </g>'
-    )
+    # --- horned cobra: hooded serpent, mouth open, runes and bolts, swaying as it glides ---
+    snake_svg = [
+        '  <g class="snake" style="animation-delay:0s">',
+        '    <g class="sway">',
+        f'      <g transform="scale({SNAKE_SCALE}) translate(0,-26)">',
+        COBRA_SVG,
+        '      </g>',
+        '    </g>',
+        '  </g>',
+    ]
 
     foot_left = (
         f"{st['avg']:.1f} contributions/day · {st['active']} active days · "
@@ -352,6 +406,11 @@ def build_svg(days):
     .star {{ animation: twinkle 3.6s ease-in-out infinite; }}
     @keyframes twinkle {{ 0%, 100% {{ opacity: 0.12; }} 50% {{ opacity: 0.6; }} }}
     .snake {{ animation: slither {SNAKE_T}s linear infinite; animation-fill-mode: backwards; transform-box: view-box; transform-origin: 0 0; }}
+    .sway {{ animation: sway 1.3s ease-in-out infinite alternate; transform-box: view-box; transform-origin: 0 0; }}
+    @keyframes sway {{
+      from {{ transform: translateY(-1.6px); }}
+      to {{ transform: translateY(1.6px); }}
+    }}
     .bite {{ animation: devour {SNAKE_T}s linear infinite; }}
     @keyframes devour {{
       0% {{ opacity: 1; fill: #ffffff; }}
@@ -360,11 +419,23 @@ def build_svg(days):
       96% {{ opacity: 0; }}
       100% {{ opacity: 1; }}
     }}
-    .tongue {{ animation: flick 1.5s steps(1, end) infinite; }}
+    .tongue {{ animation: flick 1.6s steps(1, end) infinite; }}
     @keyframes flick {{
-      0%, 55% {{ opacity: 0; transform: translateX(-10px); }}
-      56%, 72% {{ opacity: 1; transform: translateX(4px); }}
-      73%, 100% {{ opacity: 0; transform: translateX(-10px); }}
+      0%, 52% {{ opacity: 0; transform: translateX(-14px); }}
+      53%, 70% {{ opacity: 1; transform: translateX(6px); }}
+      71%, 100% {{ opacity: 0; transform: translateX(-14px); }}
+    }}
+    .eye {{ animation: eyepulse 2.2s ease-in-out infinite; }}
+    @keyframes eyepulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.62; }} }}
+    .rune {{ animation: runepulse 3.2s ease-in-out infinite; }}
+    @keyframes runepulse {{ 0%, 100% {{ opacity: 0.95; }} 50% {{ opacity: 0.45; }} }}
+    .bolt {{ animation: bolt 2.6s steps(1, end) infinite; }}
+    @keyframes bolt {{
+      0%, 38% {{ opacity: 0; }}
+      39%, 47% {{ opacity: 1; }}
+      48%, 55% {{ opacity: 0; }}
+      56%, 63% {{ opacity: 0.85; }}
+      64%, 100% {{ opacity: 0; }}
     }}
 {slither_keyframes()}
     </style>

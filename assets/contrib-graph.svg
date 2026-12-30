@@ -16,6 +16,11 @@
     .star { animation: twinkle 3.6s ease-in-out infinite; }
     @keyframes twinkle { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.6; } }
     .snake { animation: slither 18.0s linear infinite; animation-fill-mode: backwards; transform-box: view-box; transform-origin: 0 0; }
+    .sway { animation: sway 1.3s ease-in-out infinite alternate; transform-box: view-box; transform-origin: 0 0; }
+    @keyframes sway {
+      from { transform: translateY(-1.6px); }
+      to { transform: translateY(1.6px); }
+    }
     .bite { animation: devour 18.0s linear infinite; }
     @keyframes devour {
       0% { opacity: 1; fill: #ffffff; }
@@ -24,86 +29,98 @@
       96% { opacity: 0; }
       100% { opacity: 1; }
     }
-    .tongue { animation: flick 1.5s steps(1, end) infinite; }
+    .tongue { animation: flick 1.6s steps(1, end) infinite; }
     @keyframes flick {
-      0%, 55% { opacity: 0; transform: translateX(-10px); }
-      56%, 72% { opacity: 1; transform: translateX(4px); }
-      73%, 100% { opacity: 0; transform: translateX(-10px); }
+      0%, 52% { opacity: 0; transform: translateX(-14px); }
+      53%, 70% { opacity: 1; transform: translateX(6px); }
+      71%, 100% { opacity: 0; transform: translateX(-14px); }
+    }
+    .eye { animation: eyepulse 2.2s ease-in-out infinite; }
+    @keyframes eyepulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.62; } }
+    .rune { animation: runepulse 3.2s ease-in-out infinite; }
+    @keyframes runepulse { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.45; } }
+    .bolt { animation: bolt 2.6s steps(1, end) infinite; }
+    @keyframes bolt {
+      0%, 38% { opacity: 0; }
+      39%, 47% { opacity: 1; }
+      48%, 55% { opacity: 0; }
+      56%, 63% { opacity: 0.85; }
+      64%, 100% { opacity: 0; }
     }
     @keyframes slither {
-      0% { transform: translate(-170.0px, 240.8px) rotate(19.8deg); }
-      1.39% { transform: translate(-151.1px, 248.0px) rotate(21.9deg); }
-      2.78% { transform: translate(-132.2px, 255.9px) rotate(23.1deg); }
-      4.17% { transform: translate(-113.3px, 264.0px) rotate(23.6deg); }
-      5.56% { transform: translate(-94.4px, 272.2px) rotate(23.2deg); }
-      6.94% { transform: translate(-75.6px, 280.1px) rotate(22.1deg); }
-      8.33% { transform: translate(-56.7px, 287.5px) rotate(20.1deg); }
-      9.72% { transform: translate(-37.8px, 293.9px) rotate(17.3deg); }
-      11.11% { transform: translate(-18.9px, 299.2px) rotate(13.8deg); }
-      12.5% { transform: translate(0.0px, 303.1px) rotate(9.7deg); }
-      13.89% { transform: translate(18.9px, 305.6px) rotate(5.1deg); }
-      15.28% { transform: translate(37.8px, 306.5px) rotate(0.3deg); }
-      16.67% { transform: translate(56.7px, 305.8px) rotate(-4.6deg); }
-      18.06% { transform: translate(75.6px, 303.5px) rotate(-9.2deg); }
-      19.44% { transform: translate(94.4px, 299.7px) rotate(-13.4deg); }
-      20.83% { transform: translate(113.3px, 294.5px) rotate(-17.0deg); }
-      22.22% { transform: translate(132.2px, 288.2px) rotate(-19.8deg); }
-      23.61% { transform: translate(151.1px, 281.0px) rotate(-21.9deg); }
-      25% { transform: translate(170.0px, 273.1px) rotate(-23.1deg); }
-      26.39% { transform: translate(188.9px, 265.0px) rotate(-23.6deg); }
-      27.78% { transform: translate(207.8px, 256.8px) rotate(-23.2deg); }
-      29.17% { transform: translate(226.7px, 248.9px) rotate(-22.1deg); }
-      30.56% { transform: translate(245.6px, 241.5px) rotate(-20.1deg); }
-      31.94% { transform: translate(264.4px, 235.1px) rotate(-17.3deg); }
-      33.33% { transform: translate(283.3px, 229.8px) rotate(-13.8deg); }
-      34.72% { transform: translate(302.2px, 225.9px) rotate(-9.7deg); }
-      36.11% { transform: translate(321.1px, 223.4px) rotate(-5.1deg); }
-      37.5% { transform: translate(340.0px, 222.5px) rotate(-0.3deg); }
-      38.89% { transform: translate(358.9px, 223.2px) rotate(4.6deg); }
-      40.28% { transform: translate(377.8px, 225.5px) rotate(9.2deg); }
-      41.67% { transform: translate(396.7px, 229.3px) rotate(13.4deg); }
-      43.06% { transform: translate(415.6px, 234.5px) rotate(17.0deg); }
-      44.44% { transform: translate(434.4px, 240.8px) rotate(19.8deg); }
-      45.83% { transform: translate(453.3px, 248.0px) rotate(21.9deg); }
-      47.22% { transform: translate(472.2px, 255.9px) rotate(23.1deg); }
-      48.61% { transform: translate(491.1px, 264.0px) rotate(23.6deg); }
-      50% { transform: translate(510.0px, 272.2px) rotate(23.2deg); }
-      51.39% { transform: translate(528.9px, 280.1px) rotate(22.1deg); }
-      52.78% { transform: translate(547.8px, 287.5px) rotate(20.1deg); }
-      54.17% { transform: translate(566.7px, 293.9px) rotate(17.3deg); }
-      55.56% { transform: translate(585.6px, 299.2px) rotate(13.8deg); }
-      56.94% { transform: translate(604.4px, 303.1px) rotate(9.7deg); }
-      58.33% { transform: translate(623.3px, 305.6px) rotate(5.1deg); }
-      59.72% { transform: translate(642.2px, 306.5px) rotate(0.3deg); }
-      61.11% { transform: translate(661.1px, 305.8px) rotate(-4.6deg); }
-      62.5% { transform: translate(680.0px, 303.5px) rotate(-9.2deg); }
-      63.89% { transform: translate(698.9px, 299.7px) rotate(-13.4deg); }
-      65.28% { transform: translate(717.8px, 294.5px) rotate(-17.0deg); }
-      66.67% { transform: translate(736.7px, 288.2px) rotate(-19.8deg); }
-      68.06% { transform: translate(755.6px, 281.0px) rotate(-21.9deg); }
-      69.44% { transform: translate(774.4px, 273.1px) rotate(-23.1deg); }
-      70.83% { transform: translate(793.3px, 265.0px) rotate(-23.6deg); }
-      72.22% { transform: translate(812.2px, 256.8px) rotate(-23.2deg); }
-      73.61% { transform: translate(831.1px, 248.9px) rotate(-22.1deg); }
-      75% { transform: translate(850.0px, 241.5px) rotate(-20.1deg); }
-      76.39% { transform: translate(868.9px, 235.1px) rotate(-17.3deg); }
-      77.78% { transform: translate(887.8px, 229.8px) rotate(-13.8deg); }
-      79.17% { transform: translate(906.7px, 225.9px) rotate(-9.7deg); }
-      80.56% { transform: translate(925.6px, 223.4px) rotate(-5.1deg); }
-      81.94% { transform: translate(944.4px, 222.5px) rotate(-0.3deg); }
-      83.33% { transform: translate(963.3px, 223.2px) rotate(4.6deg); }
-      84.72% { transform: translate(982.2px, 225.5px) rotate(9.2deg); }
-      86.11% { transform: translate(1001.1px, 229.3px) rotate(13.4deg); }
-      87.5% { transform: translate(1020.0px, 234.5px) rotate(17.0deg); }
-      88.89% { transform: translate(1038.9px, 240.8px) rotate(19.8deg); }
-      90.28% { transform: translate(1057.8px, 248.0px) rotate(21.9deg); }
-      91.67% { transform: translate(1076.7px, 255.9px) rotate(23.1deg); }
-      93.06% { transform: translate(1095.6px, 264.0px) rotate(23.6deg); }
-      94.44% { transform: translate(1114.4px, 272.2px) rotate(23.2deg); }
-      95.83% { transform: translate(1133.3px, 280.1px) rotate(22.1deg); }
-      97.22% { transform: translate(1152.2px, 287.5px) rotate(20.1deg); }
-      98.61% { transform: translate(1171.1px, 293.9px) rotate(17.3deg); }
-      100% { transform: translate(1190.0px, 299.2px) rotate(13.8deg); }
+      0% { transform: translate(-150.0px, 248.7px) rotate(14.0deg); }
+      1.39% { transform: translate(-131.8px, 253.5px) rotate(15.5deg); }
+      2.78% { transform: translate(-113.6px, 258.7px) rotate(16.5deg); }
+      4.17% { transform: translate(-95.4px, 264.2px) rotate(16.8deg); }
+      5.56% { transform: translate(-77.2px, 269.7px) rotate(16.5deg); }
+      6.94% { transform: translate(-59.0px, 274.9px) rotate(15.7deg); }
+      8.33% { transform: translate(-40.8px, 279.8px) rotate(14.2deg); }
+      9.72% { transform: translate(-22.6px, 284.1px) rotate(12.2deg); }
+      11.11% { transform: translate(-4.4px, 287.6px) rotate(9.7deg); }
+      12.5% { transform: translate(13.8px, 290.2px) rotate(6.8deg); }
+      13.89% { transform: translate(31.9px, 291.9px) rotate(3.6deg); }
+      15.28% { transform: translate(50.1px, 292.5px) rotate(0.2deg); }
+      16.67% { transform: translate(68.3px, 292.0px) rotate(-3.2deg); }
+      18.06% { transform: translate(86.5px, 290.5px) rotate(-6.4deg); }
+      19.44% { transform: translate(104.7px, 288.0px) rotate(-9.4deg); }
+      20.83% { transform: translate(122.9px, 284.5px) rotate(-11.9deg); }
+      22.22% { transform: translate(141.1px, 280.3px) rotate(-14.0deg); }
+      23.61% { transform: translate(159.3px, 275.5px) rotate(-15.5deg); }
+      25% { transform: translate(177.5px, 270.3px) rotate(-16.5deg); }
+      26.39% { transform: translate(195.7px, 264.8px) rotate(-16.8deg); }
+      27.78% { transform: translate(213.9px, 259.3px) rotate(-16.5deg); }
+      29.17% { transform: translate(232.1px, 254.1px) rotate(-15.7deg); }
+      30.56% { transform: translate(250.3px, 249.2px) rotate(-14.2deg); }
+      31.94% { transform: translate(268.5px, 244.9px) rotate(-12.2deg); }
+      33.33% { transform: translate(286.7px, 241.4px) rotate(-9.7deg); }
+      34.72% { transform: translate(304.9px, 238.8px) rotate(-6.8deg); }
+      36.11% { transform: translate(323.1px, 237.1px) rotate(-3.6deg); }
+      37.5% { transform: translate(341.2px, 236.5px) rotate(-0.2deg); }
+      38.89% { transform: translate(359.4px, 237.0px) rotate(3.2deg); }
+      40.28% { transform: translate(377.6px, 238.5px) rotate(6.4deg); }
+      41.67% { transform: translate(395.8px, 241.0px) rotate(9.4deg); }
+      43.06% { transform: translate(414.0px, 244.5px) rotate(11.9deg); }
+      44.44% { transform: translate(432.2px, 248.7px) rotate(14.0deg); }
+      45.83% { transform: translate(450.4px, 253.5px) rotate(15.5deg); }
+      47.22% { transform: translate(468.6px, 258.7px) rotate(16.5deg); }
+      48.61% { transform: translate(486.8px, 264.2px) rotate(16.8deg); }
+      50% { transform: translate(505.0px, 269.7px) rotate(16.5deg); }
+      51.39% { transform: translate(523.2px, 274.9px) rotate(15.7deg); }
+      52.78% { transform: translate(541.4px, 279.8px) rotate(14.2deg); }
+      54.17% { transform: translate(559.6px, 284.1px) rotate(12.2deg); }
+      55.56% { transform: translate(577.8px, 287.6px) rotate(9.7deg); }
+      56.94% { transform: translate(596.0px, 290.2px) rotate(6.8deg); }
+      58.33% { transform: translate(614.2px, 291.9px) rotate(3.6deg); }
+      59.72% { transform: translate(632.4px, 292.5px) rotate(0.2deg); }
+      61.11% { transform: translate(650.6px, 292.0px) rotate(-3.2deg); }
+      62.5% { transform: translate(668.8px, 290.5px) rotate(-6.4deg); }
+      63.89% { transform: translate(686.9px, 288.0px) rotate(-9.4deg); }
+      65.28% { transform: translate(705.1px, 284.5px) rotate(-11.9deg); }
+      66.67% { transform: translate(723.3px, 280.3px) rotate(-14.0deg); }
+      68.06% { transform: translate(741.5px, 275.5px) rotate(-15.5deg); }
+      69.44% { transform: translate(759.7px, 270.3px) rotate(-16.5deg); }
+      70.83% { transform: translate(777.9px, 264.8px) rotate(-16.8deg); }
+      72.22% { transform: translate(796.1px, 259.3px) rotate(-16.5deg); }
+      73.61% { transform: translate(814.3px, 254.1px) rotate(-15.7deg); }
+      75% { transform: translate(832.5px, 249.2px) rotate(-14.2deg); }
+      76.39% { transform: translate(850.7px, 244.9px) rotate(-12.2deg); }
+      77.78% { transform: translate(868.9px, 241.4px) rotate(-9.7deg); }
+      79.17% { transform: translate(887.1px, 238.8px) rotate(-6.8deg); }
+      80.56% { transform: translate(905.3px, 237.1px) rotate(-3.6deg); }
+      81.94% { transform: translate(923.5px, 236.5px) rotate(-0.2deg); }
+      83.33% { transform: translate(941.7px, 237.0px) rotate(3.2deg); }
+      84.72% { transform: translate(959.9px, 238.5px) rotate(6.4deg); }
+      86.11% { transform: translate(978.1px, 241.0px) rotate(9.4deg); }
+      87.5% { transform: translate(996.2px, 244.5px) rotate(11.9deg); }
+      88.89% { transform: translate(1014.4px, 248.7px) rotate(14.0deg); }
+      90.28% { transform: translate(1032.6px, 253.5px) rotate(15.5deg); }
+      91.67% { transform: translate(1050.8px, 258.7px) rotate(16.5deg); }
+      93.06% { transform: translate(1069.0px, 264.2px) rotate(16.8deg); }
+      94.44% { transform: translate(1087.2px, 269.7px) rotate(16.5deg); }
+      95.83% { transform: translate(1105.4px, 274.9px) rotate(15.7deg); }
+      97.22% { transform: translate(1123.6px, 279.8px) rotate(14.2deg); }
+      98.61% { transform: translate(1141.8px, 284.1px) rotate(12.2deg); }
+      100% { transform: translate(1160.0px, 287.6px) rotate(9.7deg); }
     }
     </style>
     <filter id="sglow" x="-60%" y="-60%" width="220%" height="220%">
@@ -193,533 +210,466 @@
   <rect x="91.0" y="227.5" width="12" height="12" rx="2.5" fill="#161616"><title>Dec 29, 2025 — 0 contributions</title></rect>
   <rect x="91.0" y="243.0" width="12" height="12" rx="2.5" fill="#161616"><title>Dec 30, 2025 — 0 contributions</title></rect>
   <rect x="91.0" y="258.5" width="12" height="12" rx="2.5" fill="#2a2a2a"><title>Dec 31, 2025 — 1 contribution</title></rect>
-  <rect x="91.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 1, 2026 — 10 contributions</title></rect>
-  <rect x="91.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:3.30s"><title>Jan 2, 2026 — 10 contributions</title></rect>
+  <rect x="91.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:3.16s"><title>Jan 1, 2026 — 10 contributions</title></rect>
+  <rect x="91.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:3.16s"><title>Jan 2, 2026 — 10 contributions</title></rect>
   <rect x="91.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 3, 2026 — 10 contributions</title></rect>
   <rect x="106.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 4, 2026 — 10 contributions</title></rect>
   <rect x="106.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 5, 2026 — 10 contributions</title></rect>
   <rect x="106.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 6, 2026 — 10 contributions</title></rect>
   <rect x="106.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 7, 2026 — 10 contributions</title></rect>
-  <rect x="106.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 8, 2026 — 10 contributions</title></rect>
-  <rect x="106.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:3.50s"><title>Jan 9, 2026 — 10 contributions</title></rect>
+  <rect x="106.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:3.37s"><title>Jan 8, 2026 — 10 contributions</title></rect>
+  <rect x="106.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:3.37s"><title>Jan 9, 2026 — 10 contributions</title></rect>
   <rect x="106.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 10, 2026 — 10 contributions</title></rect>
   <rect x="122.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 11, 2026 — 10 contributions</title></rect>
   <rect x="122.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 12, 2026 — 10 contributions</title></rect>
   <rect x="122.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 13, 2026 — 10 contributions</title></rect>
   <rect x="122.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 14, 2026 — 10 contributions</title></rect>
-  <rect x="122.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 15, 2026 — 10 contributions</title></rect>
-  <rect x="122.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:3.71s"><title>Jan 16, 2026 — 10 contributions</title></rect>
+  <rect x="122.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:3.59s"><title>Jan 15, 2026 — 10 contributions</title></rect>
+  <rect x="122.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:3.59s"><title>Jan 16, 2026 — 10 contributions</title></rect>
   <rect x="122.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 17, 2026 — 10 contributions</title></rect>
   <rect x="137.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 18, 2026 — 10 contributions</title></rect>
   <rect x="137.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 19, 2026 — 10 contributions</title></rect>
   <rect x="137.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 20, 2026 — 10 contributions</title></rect>
   <rect x="137.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 21, 2026 — 10 contributions</title></rect>
-  <rect x="137.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:3.92s"><title>Jan 22, 2026 — 10 contributions</title></rect>
+  <rect x="137.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:3.80s"><title>Jan 22, 2026 — 10 contributions</title></rect>
   <rect x="137.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 23, 2026 — 10 contributions</title></rect>
   <rect x="137.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 24, 2026 — 10 contributions</title></rect>
   <rect x="153.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 25, 2026 — 10 contributions</title></rect>
   <rect x="153.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 26, 2026 — 10 contributions</title></rect>
   <rect x="153.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 27, 2026 — 10 contributions</title></rect>
-  <rect x="153.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 28, 2026 — 10 contributions</title></rect>
-  <rect x="153.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:4.12s"><title>Jan 29, 2026 — 10 contributions</title></rect>
+  <rect x="153.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:4.01s"><title>Jan 28, 2026 — 10 contributions</title></rect>
+  <rect x="153.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:4.01s"><title>Jan 29, 2026 — 10 contributions</title></rect>
   <rect x="153.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 30, 2026 — 10 contributions</title></rect>
   <rect x="153.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jan 31, 2026 — 10 contributions</title></rect>
   <rect x="168.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 1, 2026 — 10 contributions</title></rect>
   <rect x="168.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 2, 2026 — 10 contributions</title></rect>
   <rect x="168.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 3, 2026 — 10 contributions</title></rect>
-  <rect x="168.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:4.33s"><title>Feb 4, 2026 — 10 contributions</title></rect>
-  <rect x="168.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:4.33s"><title>Feb 5, 2026 — 10 contributions</title></rect>
+  <rect x="168.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:4.22s"><title>Feb 4, 2026 — 10 contributions</title></rect>
+  <rect x="168.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:4.22s"><title>Feb 5, 2026 — 10 contributions</title></rect>
   <rect x="168.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 6, 2026 — 10 contributions</title></rect>
   <rect x="168.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 7, 2026 — 10 contributions</title></rect>
   <rect x="184.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 8, 2026 — 10 contributions</title></rect>
   <rect x="184.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 9, 2026 — 10 contributions</title></rect>
   <rect x="184.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 10, 2026 — 10 contributions</title></rect>
-  <rect x="184.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:4.53s"><title>Feb 11, 2026 — 10 contributions</title></rect>
+  <rect x="184.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:4.44s"><title>Feb 11, 2026 — 10 contributions</title></rect>
   <rect x="184.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 12, 2026 — 10 contributions</title></rect>
   <rect x="184.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 13, 2026 — 10 contributions</title></rect>
   <rect x="184.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 14, 2026 — 10 contributions</title></rect>
   <rect x="199.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 15, 2026 — 10 contributions</title></rect>
   <rect x="199.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 16, 2026 — 10 contributions</title></rect>
-  <rect x="199.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:4.74s"><title>Feb 17, 2026 — 10 contributions</title></rect>
-  <rect x="199.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:4.74s"><title>Feb 18, 2026 — 10 contributions</title></rect>
+  <rect x="199.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:4.65s"><title>Feb 17, 2026 — 10 contributions</title></rect>
+  <rect x="199.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:4.65s"><title>Feb 18, 2026 — 10 contributions</title></rect>
   <rect x="199.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 19, 2026 — 10 contributions</title></rect>
   <rect x="199.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 20, 2026 — 10 contributions</title></rect>
   <rect x="199.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 21, 2026 — 10 contributions</title></rect>
   <rect x="215.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 22, 2026 — 10 contributions</title></rect>
   <rect x="215.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 23, 2026 — 10 contributions</title></rect>
-  <rect x="215.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:4.94s"><title>Feb 24, 2026 — 10 contributions</title></rect>
-  <rect x="215.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 25, 2026 — 10 contributions</title></rect>
+  <rect x="215.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:4.86s"><title>Feb 24, 2026 — 10 contributions</title></rect>
+  <rect x="215.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:4.86s"><title>Feb 25, 2026 — 10 contributions</title></rect>
   <rect x="215.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 26, 2026 — 10 contributions</title></rect>
   <rect x="215.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 27, 2026 — 10 contributions</title></rect>
   <rect x="215.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Feb 28, 2026 — 10 contributions</title></rect>
   <rect x="230.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 1, 2026 — 10 contributions</title></rect>
   <rect x="230.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 2, 2026 — 10 contributions</title></rect>
-  <rect x="230.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:5.15s"><title>Mar 3, 2026 — 10 contributions</title></rect>
-  <rect x="230.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 4, 2026 — 10 contributions</title></rect>
+  <rect x="230.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:5.08s"><title>Mar 3, 2026 — 10 contributions</title></rect>
+  <rect x="230.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:5.08s"><title>Mar 4, 2026 — 10 contributions</title></rect>
   <rect x="230.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 5, 2026 — 10 contributions</title></rect>
   <rect x="230.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 6, 2026 — 10 contributions</title></rect>
   <rect x="230.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 7, 2026 — 10 contributions</title></rect>
   <rect x="246.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 8, 2026 — 10 contributions</title></rect>
-  <rect x="246.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:5.35s"><title>Mar 9, 2026 — 10 contributions</title></rect>
-  <rect x="246.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 10, 2026 — 10 contributions</title></rect>
+  <rect x="246.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 9, 2026 — 10 contributions</title></rect>
+  <rect x="246.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:5.29s"><title>Mar 10, 2026 — 10 contributions</title></rect>
   <rect x="246.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 11, 2026 — 10 contributions</title></rect>
   <rect x="246.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 12, 2026 — 10 contributions</title></rect>
   <rect x="246.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 13, 2026 — 10 contributions</title></rect>
   <rect x="246.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 14, 2026 — 10 contributions</title></rect>
   <rect x="261.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 15, 2026 — 10 contributions</title></rect>
-  <rect x="261.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:5.56s"><title>Mar 16, 2026 — 10 contributions</title></rect>
-  <rect x="261.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 17, 2026 — 10 contributions</title></rect>
+  <rect x="261.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:5.50s"><title>Mar 16, 2026 — 10 contributions</title></rect>
+  <rect x="261.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:5.50s"><title>Mar 17, 2026 — 10 contributions</title></rect>
   <rect x="261.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 18, 2026 — 10 contributions</title></rect>
   <rect x="261.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 19, 2026 — 10 contributions</title></rect>
   <rect x="261.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 20, 2026 — 10 contributions</title></rect>
   <rect x="261.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 21, 2026 — 10 contributions</title></rect>
   <rect x="277.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 22, 2026 — 10 contributions</title></rect>
-  <rect x="277.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:5.76s"><title>Mar 23, 2026 — 10 contributions</title></rect>
-  <rect x="277.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 24, 2026 — 10 contributions</title></rect>
+  <rect x="277.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:5.72s"><title>Mar 23, 2026 — 10 contributions</title></rect>
+  <rect x="277.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:5.72s"><title>Mar 24, 2026 — 10 contributions</title></rect>
   <rect x="277.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 25, 2026 — 10 contributions</title></rect>
   <rect x="277.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 26, 2026 — 10 contributions</title></rect>
   <rect x="277.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 27, 2026 — 10 contributions</title></rect>
   <rect x="277.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 28, 2026 — 10 contributions</title></rect>
-  <rect x="292.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:5.97s"><title>Mar 29, 2026 — 10 contributions</title></rect>
-  <rect x="292.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:5.97s"><title>Mar 30, 2026 — 10 contributions</title></rect>
-  <rect x="292.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 31, 2026 — 10 contributions</title></rect>
+  <rect x="292.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Mar 29, 2026 — 10 contributions</title></rect>
+  <rect x="292.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:5.93s"><title>Mar 30, 2026 — 10 contributions</title></rect>
+  <rect x="292.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:5.93s"><title>Mar 31, 2026 — 10 contributions</title></rect>
   <rect x="292.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 1, 2026 — 10 contributions</title></rect>
   <rect x="292.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 2, 2026 — 10 contributions</title></rect>
   <rect x="292.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 3, 2026 — 10 contributions</title></rect>
   <rect x="292.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 4, 2026 — 10 contributions</title></rect>
-  <rect x="308.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:6.17s"><title>Apr 5, 2026 — 10 contributions</title></rect>
-  <rect x="308.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 6, 2026 — 10 contributions</title></rect>
-  <rect x="308.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 7, 2026 — 10 contributions</title></rect>
+  <rect x="308.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 5, 2026 — 10 contributions</title></rect>
+  <rect x="308.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:6.14s"><title>Apr 6, 2026 — 10 contributions</title></rect>
+  <rect x="308.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:6.14s"><title>Apr 7, 2026 — 10 contributions</title></rect>
   <rect x="308.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 8, 2026 — 10 contributions</title></rect>
   <rect x="308.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 9, 2026 — 10 contributions</title></rect>
   <rect x="308.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 10, 2026 — 10 contributions</title></rect>
   <rect x="308.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 11, 2026 — 10 contributions</title></rect>
-  <rect x="323.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:6.38s"><title>Apr 12, 2026 — 10 contributions</title></rect>
-  <rect x="323.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 13, 2026 — 10 contributions</title></rect>
-  <rect x="323.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 14, 2026 — 10 contributions</title></rect>
+  <rect x="323.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 12, 2026 — 10 contributions</title></rect>
+  <rect x="323.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:6.35s"><title>Apr 13, 2026 — 10 contributions</title></rect>
+  <rect x="323.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:6.35s"><title>Apr 14, 2026 — 10 contributions</title></rect>
   <rect x="323.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 15, 2026 — 10 contributions</title></rect>
   <rect x="323.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 16, 2026 — 10 contributions</title></rect>
   <rect x="323.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 17, 2026 — 10 contributions</title></rect>
   <rect x="323.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 18, 2026 — 10 contributions</title></rect>
-  <rect x="339.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:6.58s"><title>Apr 19, 2026 — 10 contributions</title></rect>
-  <rect x="339.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 20, 2026 — 10 contributions</title></rect>
-  <rect x="339.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 21, 2026 — 10 contributions</title></rect>
+  <rect x="339.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 19, 2026 — 10 contributions</title></rect>
+  <rect x="339.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:6.57s"><title>Apr 20, 2026 — 10 contributions</title></rect>
+  <rect x="339.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:6.57s"><title>Apr 21, 2026 — 10 contributions</title></rect>
   <rect x="339.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 22, 2026 — 10 contributions</title></rect>
   <rect x="339.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 23, 2026 — 10 contributions</title></rect>
   <rect x="339.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 24, 2026 — 10 contributions</title></rect>
   <rect x="339.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 25, 2026 — 10 contributions</title></rect>
-  <rect x="354.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:6.79s"><title>Apr 26, 2026 — 10 contributions</title></rect>
-  <rect x="354.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 27, 2026 — 10 contributions</title></rect>
-  <rect x="354.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 28, 2026 — 10 contributions</title></rect>
+  <rect x="354.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 26, 2026 — 10 contributions</title></rect>
+  <rect x="354.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:6.78s"><title>Apr 27, 2026 — 10 contributions</title></rect>
+  <rect x="354.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:6.78s"><title>Apr 28, 2026 — 10 contributions</title></rect>
   <rect x="354.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 29, 2026 — 10 contributions</title></rect>
   <rect x="354.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Apr 30, 2026 — 10 contributions</title></rect>
   <rect x="354.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>May 1, 2026 — 10 contributions</title></rect>
   <rect x="354.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>May 2, 2026 — 10 contributions</title></rect>
-  <rect x="370.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:6.99s"><title>May 3, 2026 — 10 contributions</title></rect>
+  <rect x="370.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>May 3, 2026 — 10 contributions</title></rect>
   <rect x="370.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:6.99s"><title>May 4, 2026 — 10 contributions</title></rect>
-  <rect x="370.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>May 5, 2026 — 10 contributions</title></rect>
+  <rect x="370.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:6.99s"><title>May 5, 2026 — 10 contributions</title></rect>
   <rect x="370.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>May 6, 2026 — 10 contributions</title></rect>
   <rect x="370.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>May 7, 2026 — 10 contributions</title></rect>
   <rect x="370.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>May 8, 2026 — 10 contributions</title></rect>
   <rect x="370.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>May 9, 2026 — 10 contributions</title></rect>
   <rect x="385.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>May 10, 2026 — 10 contributions</title></rect>
-  <rect x="385.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:7.20s"><title>May 11, 2026 — 10 contributions</title></rect>
-  <rect x="385.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>May 12, 2026 — 10 contributions</title></rect>
+  <rect x="385.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:7.21s"><title>May 11, 2026 — 10 contributions</title></rect>
+  <rect x="385.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:7.21s"><title>May 12, 2026 — 10 contributions</title></rect>
   <rect x="385.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>May 13, 2026 — 10 contributions</title></rect>
   <rect x="385.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>May 14, 2026 — 10 contributions</title></rect>
   <rect x="385.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>May 15, 2026 — 10 contributions</title></rect>
   <rect x="385.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>May 16, 2026 — 10 contributions</title></rect>
   <rect x="401.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>May 17, 2026 — 10 contributions</title></rect>
-  <rect x="401.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:7.40s"><title>May 18, 2026 — 10 contributions</title></rect>
-  <rect x="401.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>May 19, 2026 — 10 contributions</title></rect>
+  <rect x="401.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:7.42s"><title>May 18, 2026 — 10 contributions</title></rect>
+  <rect x="401.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:7.42s"><title>May 19, 2026 — 10 contributions</title></rect>
   <rect x="401.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>May 20, 2026 — 10 contributions</title></rect>
   <rect x="401.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>May 21, 2026 — 10 contributions</title></rect>
   <rect x="401.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>May 22, 2026 — 10 contributions</title></rect>
   <rect x="401.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>May 23, 2026 — 10 contributions</title></rect>
   <rect x="416.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>May 24, 2026 — 10 contributions</title></rect>
-  <rect x="416.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:7.61s"><title>May 25, 2026 — 10 contributions</title></rect>
-  <rect x="416.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>May 26, 2026 — 10 contributions</title></rect>
+  <rect x="416.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:7.63s"><title>May 25, 2026 — 10 contributions</title></rect>
+  <rect x="416.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:7.63s"><title>May 26, 2026 — 10 contributions</title></rect>
   <rect x="416.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>May 27, 2026 — 10 contributions</title></rect>
   <rect x="416.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>May 28, 2026 — 10 contributions</title></rect>
   <rect x="416.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>May 29, 2026 — 10 contributions</title></rect>
   <rect x="416.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>May 30, 2026 — 10 contributions</title></rect>
   <rect x="432.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>May 31, 2026 — 10 contributions</title></rect>
-  <rect x="432.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:7.81s"><title>Jun 1, 2026 — 10 contributions</title></rect>
-  <rect x="432.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:7.81s"><title>Jun 2, 2026 — 10 contributions</title></rect>
+  <rect x="432.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 1, 2026 — 10 contributions</title></rect>
+  <rect x="432.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:7.85s"><title>Jun 2, 2026 — 10 contributions</title></rect>
   <rect x="432.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 3, 2026 — 10 contributions</title></rect>
   <rect x="432.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 4, 2026 — 10 contributions</title></rect>
   <rect x="432.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 5, 2026 — 10 contributions</title></rect>
   <rect x="432.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 6, 2026 — 10 contributions</title></rect>
   <rect x="447.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 7, 2026 — 10 contributions</title></rect>
   <rect x="447.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 8, 2026 — 10 contributions</title></rect>
-  <rect x="447.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:8.02s"><title>Jun 9, 2026 — 10 contributions</title></rect>
-  <rect x="447.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 10, 2026 — 10 contributions</title></rect>
+  <rect x="447.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:8.06s"><title>Jun 9, 2026 — 10 contributions</title></rect>
+  <rect x="447.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:8.06s"><title>Jun 10, 2026 — 10 contributions</title></rect>
   <rect x="447.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 11, 2026 — 10 contributions</title></rect>
   <rect x="447.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 12, 2026 — 10 contributions</title></rect>
   <rect x="447.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 13, 2026 — 10 contributions</title></rect>
   <rect x="463.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 14, 2026 — 10 contributions</title></rect>
   <rect x="463.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 15, 2026 — 10 contributions</title></rect>
-  <rect x="463.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:8.22s"><title>Jun 16, 2026 — 10 contributions</title></rect>
-  <rect x="463.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 17, 2026 — 10 contributions</title></rect>
+  <rect x="463.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:8.27s"><title>Jun 16, 2026 — 10 contributions</title></rect>
+  <rect x="463.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:8.27s"><title>Jun 17, 2026 — 10 contributions</title></rect>
   <rect x="463.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 18, 2026 — 10 contributions</title></rect>
   <rect x="463.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 19, 2026 — 10 contributions</title></rect>
   <rect x="463.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 20, 2026 — 10 contributions</title></rect>
   <rect x="478.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 21, 2026 — 10 contributions</title></rect>
   <rect x="478.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 22, 2026 — 10 contributions</title></rect>
   <rect x="478.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 23, 2026 — 10 contributions</title></rect>
-  <rect x="478.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:8.43s"><title>Jun 24, 2026 — 10 contributions</title></rect>
+  <rect x="478.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:8.48s"><title>Jun 24, 2026 — 10 contributions</title></rect>
   <rect x="478.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 25, 2026 — 10 contributions</title></rect>
   <rect x="478.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 26, 2026 — 10 contributions</title></rect>
   <rect x="478.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 27, 2026 — 10 contributions</title></rect>
   <rect x="494.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 28, 2026 — 10 contributions</title></rect>
   <rect x="494.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 29, 2026 — 10 contributions</title></rect>
   <rect x="494.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jun 30, 2026 — 10 contributions</title></rect>
-  <rect x="494.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:8.63s"><title>Jul 1, 2026 — 10 contributions</title></rect>
-  <rect x="494.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 2, 2026 — 10 contributions</title></rect>
+  <rect x="494.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:8.70s"><title>Jul 1, 2026 — 10 contributions</title></rect>
+  <rect x="494.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:8.70s"><title>Jul 2, 2026 — 10 contributions</title></rect>
   <rect x="494.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 3, 2026 — 10 contributions</title></rect>
   <rect x="494.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 4, 2026 — 10 contributions</title></rect>
   <rect x="509.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 5, 2026 — 10 contributions</title></rect>
   <rect x="509.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 6, 2026 — 10 contributions</title></rect>
   <rect x="509.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 7, 2026 — 10 contributions</title></rect>
-  <rect x="509.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 8, 2026 — 10 contributions</title></rect>
-  <rect x="509.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:8.84s"><title>Jul 9, 2026 — 10 contributions</title></rect>
+  <rect x="509.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:8.91s"><title>Jul 8, 2026 — 10 contributions</title></rect>
+  <rect x="509.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:8.91s"><title>Jul 9, 2026 — 10 contributions</title></rect>
   <rect x="509.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 10, 2026 — 10 contributions</title></rect>
   <rect x="509.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 11, 2026 — 10 contributions</title></rect>
   <rect x="525.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 12, 2026 — 10 contributions</title></rect>
   <rect x="525.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 13, 2026 — 10 contributions</title></rect>
   <rect x="525.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 14, 2026 — 10 contributions</title></rect>
-  <rect x="525.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 15, 2026 — 10 contributions</title></rect>
-  <rect x="525.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:9.04s"><title>Jul 16, 2026 — 10 contributions</title></rect>
+  <rect x="525.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:9.12s"><title>Jul 15, 2026 — 10 contributions</title></rect>
+  <rect x="525.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:9.12s"><title>Jul 16, 2026 — 10 contributions</title></rect>
   <rect x="525.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 17, 2026 — 10 contributions</title></rect>
   <rect x="525.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 18, 2026 — 10 contributions</title></rect>
   <rect x="540.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 19, 2026 — 10 contributions</title></rect>
   <rect x="540.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 20, 2026 — 10 contributions</title></rect>
   <rect x="540.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 21, 2026 — 10 contributions</title></rect>
   <rect x="540.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 22, 2026 — 10 contributions</title></rect>
-  <rect x="540.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:9.25s"><title>Jul 23, 2026 — 10 contributions</title></rect>
-  <rect x="540.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:9.25s"><title>Jul 24, 2026 — 10 contributions</title></rect>
+  <rect x="540.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:9.34s"><title>Jul 23, 2026 — 10 contributions</title></rect>
+  <rect x="540.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 24, 2026 — 10 contributions</title></rect>
   <rect x="540.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 25, 2026 — 10 contributions</title></rect>
   <rect x="556.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 26, 2026 — 10 contributions</title></rect>
   <rect x="556.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 27, 2026 — 10 contributions</title></rect>
   <rect x="556.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 28, 2026 — 10 contributions</title></rect>
   <rect x="556.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 29, 2026 — 10 contributions</title></rect>
-  <rect x="556.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Jul 30, 2026 — 10 contributions</title></rect>
-  <rect x="556.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:9.45s"><title>Jul 31, 2026 — 10 contributions</title></rect>
+  <rect x="556.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:9.55s"><title>Jul 30, 2026 — 10 contributions</title></rect>
+  <rect x="556.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:9.55s"><title>Jul 31, 2026 — 10 contributions</title></rect>
   <rect x="556.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 1, 2026 — 10 contributions</title></rect>
   <rect x="571.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 2, 2026 — 10 contributions</title></rect>
   <rect x="571.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 3, 2026 — 10 contributions</title></rect>
   <rect x="571.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 4, 2026 — 10 contributions</title></rect>
   <rect x="571.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 5, 2026 — 10 contributions</title></rect>
-  <rect x="571.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 6, 2026 — 10 contributions</title></rect>
-  <rect x="571.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:9.66s"><title>Aug 7, 2026 — 10 contributions</title></rect>
+  <rect x="571.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:9.76s"><title>Aug 6, 2026 — 10 contributions</title></rect>
+  <rect x="571.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:9.76s"><title>Aug 7, 2026 — 10 contributions</title></rect>
   <rect x="571.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 8, 2026 — 10 contributions</title></rect>
   <rect x="587.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 9, 2026 — 10 contributions</title></rect>
   <rect x="587.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 10, 2026 — 10 contributions</title></rect>
   <rect x="587.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 11, 2026 — 10 contributions</title></rect>
   <rect x="587.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 12, 2026 — 10 contributions</title></rect>
-  <rect x="587.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 13, 2026 — 10 contributions</title></rect>
-  <rect x="587.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:9.86s"><title>Aug 14, 2026 — 10 contributions</title></rect>
+  <rect x="587.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:9.98s"><title>Aug 13, 2026 — 10 contributions</title></rect>
+  <rect x="587.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:9.98s"><title>Aug 14, 2026 — 10 contributions</title></rect>
   <rect x="587.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 15, 2026 — 10 contributions</title></rect>
   <rect x="602.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 16, 2026 — 10 contributions</title></rect>
   <rect x="602.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 17, 2026 — 10 contributions</title></rect>
   <rect x="602.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 18, 2026 — 10 contributions</title></rect>
   <rect x="602.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 19, 2026 — 10 contributions</title></rect>
-  <rect x="602.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 20, 2026 — 10 contributions</title></rect>
-  <rect x="602.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:10.07s"><title>Aug 21, 2026 — 10 contributions</title></rect>
-  <rect x="602.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:10.07s"><title>Aug 22, 2026 — 10 contributions</title></rect>
+  <rect x="602.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:10.19s"><title>Aug 20, 2026 — 10 contributions</title></rect>
+  <rect x="602.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:10.19s"><title>Aug 21, 2026 — 10 contributions</title></rect>
+  <rect x="602.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 22, 2026 — 10 contributions</title></rect>
   <rect x="618.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 23, 2026 — 10 contributions</title></rect>
   <rect x="618.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 24, 2026 — 10 contributions</title></rect>
   <rect x="618.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 25, 2026 — 10 contributions</title></rect>
   <rect x="618.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 26, 2026 — 10 contributions</title></rect>
-  <rect x="618.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 27, 2026 — 10 contributions</title></rect>
-  <rect x="618.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 28, 2026 — 10 contributions</title></rect>
-  <rect x="618.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:10.27s"><title>Aug 29, 2026 — 10 contributions</title></rect>
+  <rect x="618.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:10.40s"><title>Aug 27, 2026 — 10 contributions</title></rect>
+  <rect x="618.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:10.40s"><title>Aug 28, 2026 — 10 contributions</title></rect>
+  <rect x="618.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 29, 2026 — 10 contributions</title></rect>
   <rect x="633.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 30, 2026 — 10 contributions</title></rect>
   <rect x="633.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Aug 31, 2026 — 10 contributions</title></rect>
   <rect x="633.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 1, 2026 — 10 contributions</title></rect>
   <rect x="633.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 2, 2026 — 10 contributions</title></rect>
-  <rect x="633.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 3, 2026 — 10 contributions</title></rect>
-  <rect x="633.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 4, 2026 — 10 contributions</title></rect>
-  <rect x="633.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:10.48s"><title>Sep 5, 2026 — 10 contributions</title></rect>
+  <rect x="633.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:10.61s"><title>Sep 3, 2026 — 10 contributions</title></rect>
+  <rect x="633.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:10.61s"><title>Sep 4, 2026 — 10 contributions</title></rect>
+  <rect x="633.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 5, 2026 — 10 contributions</title></rect>
   <rect x="649.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 6, 2026 — 10 contributions</title></rect>
   <rect x="649.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 7, 2026 — 10 contributions</title></rect>
   <rect x="649.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 8, 2026 — 10 contributions</title></rect>
   <rect x="649.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 9, 2026 — 10 contributions</title></rect>
-  <rect x="649.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 10, 2026 — 10 contributions</title></rect>
-  <rect x="649.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 11, 2026 — 10 contributions</title></rect>
-  <rect x="649.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:10.69s"><title>Sep 12, 2026 — 10 contributions</title></rect>
+  <rect x="649.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:10.83s"><title>Sep 10, 2026 — 10 contributions</title></rect>
+  <rect x="649.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:10.83s"><title>Sep 11, 2026 — 10 contributions</title></rect>
+  <rect x="649.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 12, 2026 — 10 contributions</title></rect>
   <rect x="664.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 13, 2026 — 10 contributions</title></rect>
   <rect x="664.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 14, 2026 — 10 contributions</title></rect>
   <rect x="664.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 15, 2026 — 10 contributions</title></rect>
   <rect x="664.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 16, 2026 — 10 contributions</title></rect>
-  <rect x="664.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 17, 2026 — 10 contributions</title></rect>
-  <rect x="664.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 18, 2026 — 10 contributions</title></rect>
-  <rect x="664.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:10.89s"><title>Sep 19, 2026 — 10 contributions</title></rect>
+  <rect x="664.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:11.04s"><title>Sep 17, 2026 — 10 contributions</title></rect>
+  <rect x="664.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:11.04s"><title>Sep 18, 2026 — 10 contributions</title></rect>
+  <rect x="664.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 19, 2026 — 10 contributions</title></rect>
   <rect x="680.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 20, 2026 — 10 contributions</title></rect>
   <rect x="680.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 21, 2026 — 10 contributions</title></rect>
   <rect x="680.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 22, 2026 — 10 contributions</title></rect>
   <rect x="680.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 23, 2026 — 10 contributions</title></rect>
-  <rect x="680.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 24, 2026 — 10 contributions</title></rect>
-  <rect x="680.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:11.10s"><title>Sep 25, 2026 — 10 contributions</title></rect>
-  <rect x="680.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:11.10s"><title>Sep 26, 2026 — 10 contributions</title></rect>
+  <rect x="680.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:11.25s"><title>Sep 24, 2026 — 10 contributions</title></rect>
+  <rect x="680.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:11.25s"><title>Sep 25, 2026 — 10 contributions</title></rect>
+  <rect x="680.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 26, 2026 — 10 contributions</title></rect>
   <rect x="695.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 27, 2026 — 10 contributions</title></rect>
   <rect x="695.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 28, 2026 — 10 contributions</title></rect>
   <rect x="695.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 29, 2026 — 10 contributions</title></rect>
   <rect x="695.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Sep 30, 2026 — 10 contributions</title></rect>
-  <rect x="695.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 1, 2026 — 10 contributions</title></rect>
-  <rect x="695.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:11.30s"><title>Oct 2, 2026 — 10 contributions</title></rect>
+  <rect x="695.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:11.47s"><title>Oct 1, 2026 — 10 contributions</title></rect>
+  <rect x="695.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:11.47s"><title>Oct 2, 2026 — 10 contributions</title></rect>
   <rect x="695.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 3, 2026 — 10 contributions</title></rect>
   <rect x="711.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 4, 2026 — 10 contributions</title></rect>
   <rect x="711.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 5, 2026 — 10 contributions</title></rect>
   <rect x="711.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 6, 2026 — 10 contributions</title></rect>
   <rect x="711.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 7, 2026 — 10 contributions</title></rect>
-  <rect x="711.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 8, 2026 — 10 contributions</title></rect>
-  <rect x="711.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:11.51s"><title>Oct 9, 2026 — 10 contributions</title></rect>
+  <rect x="711.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:11.68s"><title>Oct 8, 2026 — 10 contributions</title></rect>
+  <rect x="711.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 9, 2026 — 10 contributions</title></rect>
   <rect x="711.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 10, 2026 — 10 contributions</title></rect>
   <rect x="726.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 11, 2026 — 10 contributions</title></rect>
   <rect x="726.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 12, 2026 — 10 contributions</title></rect>
   <rect x="726.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 13, 2026 — 10 contributions</title></rect>
   <rect x="726.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 14, 2026 — 10 contributions</title></rect>
-  <rect x="726.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 15, 2026 — 10 contributions</title></rect>
-  <rect x="726.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:11.71s"><title>Oct 16, 2026 — 10 contributions</title></rect>
+  <rect x="726.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:11.89s"><title>Oct 15, 2026 — 10 contributions</title></rect>
+  <rect x="726.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 16, 2026 — 10 contributions</title></rect>
   <rect x="726.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 17, 2026 — 10 contributions</title></rect>
   <rect x="742.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 18, 2026 — 10 contributions</title></rect>
   <rect x="742.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 19, 2026 — 10 contributions</title></rect>
   <rect x="742.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 20, 2026 — 10 contributions</title></rect>
-  <rect x="742.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 21, 2026 — 10 contributions</title></rect>
-  <rect x="742.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:11.92s"><title>Oct 22, 2026 — 10 contributions</title></rect>
+  <rect x="742.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:12.10s"><title>Oct 21, 2026 — 10 contributions</title></rect>
+  <rect x="742.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:12.10s"><title>Oct 22, 2026 — 10 contributions</title></rect>
   <rect x="742.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 23, 2026 — 10 contributions</title></rect>
   <rect x="742.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 24, 2026 — 10 contributions</title></rect>
   <rect x="757.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 25, 2026 — 10 contributions</title></rect>
   <rect x="757.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 26, 2026 — 10 contributions</title></rect>
   <rect x="757.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 27, 2026 — 10 contributions</title></rect>
-  <rect x="757.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 28, 2026 — 10 contributions</title></rect>
-  <rect x="757.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:12.12s"><title>Oct 29, 2026 — 10 contributions</title></rect>
+  <rect x="757.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:12.32s"><title>Oct 28, 2026 — 10 contributions</title></rect>
+  <rect x="757.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:12.32s"><title>Oct 29, 2026 — 10 contributions</title></rect>
   <rect x="757.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 30, 2026 — 11 contributions</title></rect>
   <rect x="757.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Oct 31, 2026 — 10 contributions</title></rect>
   <rect x="773.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 1, 2026 — 12 contributions</title></rect>
   <rect x="773.0" y="227.5" width="12" height="12" rx="2.5" fill="#787878"><title>Nov 2, 2026 — 22 contributions</title></rect>
   <rect x="773.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 3, 2026 — 10 contributions</title></rect>
-  <rect x="773.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:12.33s"><title>Nov 4, 2026 — 10 contributions</title></rect>
-  <rect x="773.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:12.33s"><title>Nov 5, 2026 — 10 contributions</title></rect>
+  <rect x="773.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:12.53s"><title>Nov 4, 2026 — 10 contributions</title></rect>
+  <rect x="773.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 5, 2026 — 10 contributions</title></rect>
   <rect x="773.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 6, 2026 — 10 contributions</title></rect>
   <rect x="773.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 7, 2026 — 10 contributions</title></rect>
   <rect x="788.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 8, 2026 — 10 contributions</title></rect>
   <rect x="788.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 9, 2026 — 10 contributions</title></rect>
-  <rect x="788.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 10, 2026 — 10 contributions</title></rect>
-  <rect x="788.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:12.53s"><title>Nov 11, 2026 — 10 contributions</title></rect>
+  <rect x="788.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:12.74s"><title>Nov 10, 2026 — 10 contributions</title></rect>
+  <rect x="788.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:12.74s"><title>Nov 11, 2026 — 10 contributions</title></rect>
   <rect x="788.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 12, 2026 — 10 contributions</title></rect>
   <rect x="788.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 13, 2026 — 10 contributions</title></rect>
   <rect x="788.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 14, 2026 — 10 contributions</title></rect>
   <rect x="804.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 15, 2026 — 10 contributions</title></rect>
   <rect x="804.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 16, 2026 — 14 contributions</title></rect>
-  <rect x="804.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:12.74s"><title>Nov 17, 2026 — 10 contributions</title></rect>
-  <rect x="804.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:12.74s"><title>Nov 18, 2026 — 10 contributions</title></rect>
+  <rect x="804.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:12.96s"><title>Nov 17, 2026 — 10 contributions</title></rect>
+  <rect x="804.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:12.96s"><title>Nov 18, 2026 — 10 contributions</title></rect>
   <rect x="804.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 19, 2026 — 10 contributions</title></rect>
   <rect x="804.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 20, 2026 — 10 contributions</title></rect>
   <rect x="804.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 21, 2026 — 10 contributions</title></rect>
   <rect x="819.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 22, 2026 — 10 contributions</title></rect>
   <rect x="819.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 23, 2026 — 10 contributions</title></rect>
-  <rect x="819.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:12.94s"><title>Nov 24, 2026 — 10 contributions</title></rect>
+  <rect x="819.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:13.17s"><title>Nov 24, 2026 — 10 contributions</title></rect>
   <rect x="819.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 25, 2026 — 10 contributions</title></rect>
   <rect x="819.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 26, 2026 — 10 contributions</title></rect>
   <rect x="819.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 27, 2026 — 10 contributions</title></rect>
   <rect x="819.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 28, 2026 — 10 contributions</title></rect>
   <rect x="835.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 29, 2026 — 10 contributions</title></rect>
   <rect x="835.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444"><title>Nov 30, 2026 — 10 contributions</title></rect>
-  <rect x="835.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:13.15s"><title>Dec 1, 2026 — 10 contributions</title></rect>
+  <rect x="835.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:13.38s"><title>Dec 1, 2026 — 10 contributions</title></rect>
   <rect x="835.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 2, 2026 — 10 contributions</title></rect>
   <rect x="835.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 3, 2026 — 10 contributions</title></rect>
   <rect x="835.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 4, 2026 — 10 contributions</title></rect>
   <rect x="835.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 5, 2026 — 10 contributions</title></rect>
   <rect x="850.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 6, 2026 — 10 contributions</title></rect>
-  <rect x="850.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:13.35s"><title>Dec 7, 2026 — 10 contributions</title></rect>
-  <rect x="850.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 8, 2026 — 10 contributions</title></rect>
+  <rect x="850.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:13.60s"><title>Dec 7, 2026 — 10 contributions</title></rect>
+  <rect x="850.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:13.60s"><title>Dec 8, 2026 — 10 contributions</title></rect>
   <rect x="850.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 9, 2026 — 10 contributions</title></rect>
   <rect x="850.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 10, 2026 — 10 contributions</title></rect>
   <rect x="850.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 11, 2026 — 10 contributions</title></rect>
   <rect x="850.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 12, 2026 — 10 contributions</title></rect>
   <rect x="866.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 13, 2026 — 10 contributions</title></rect>
-  <rect x="866.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:13.56s"><title>Dec 14, 2026 — 10 contributions</title></rect>
-  <rect x="866.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 15, 2026 — 10 contributions</title></rect>
+  <rect x="866.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:13.81s"><title>Dec 14, 2026 — 10 contributions</title></rect>
+  <rect x="866.0" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:13.81s"><title>Dec 15, 2026 — 10 contributions</title></rect>
   <rect x="866.0" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 16, 2026 — 10 contributions</title></rect>
   <rect x="866.0" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 17, 2026 — 10 contributions</title></rect>
   <rect x="866.0" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 18, 2026 — 10 contributions</title></rect>
   <rect x="866.0" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 19, 2026 — 10 contributions</title></rect>
   <rect x="881.5" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 20, 2026 — 10 contributions</title></rect>
-  <rect x="881.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:13.76s"><title>Dec 21, 2026 — 10 contributions</title></rect>
-  <rect x="881.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 22, 2026 — 10 contributions</title></rect>
+  <rect x="881.5" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:14.02s"><title>Dec 21, 2026 — 10 contributions</title></rect>
+  <rect x="881.5" y="243.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:14.02s"><title>Dec 22, 2026 — 10 contributions</title></rect>
   <rect x="881.5" y="258.5" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 23, 2026 — 10 contributions</title></rect>
   <rect x="881.5" y="274.0" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 24, 2026 — 10 contributions</title></rect>
   <rect x="881.5" y="289.5" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 25, 2026 — 10 contributions</title></rect>
   <rect x="881.5" y="305.0" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 26, 2026 — 10 contributions</title></rect>
-  <rect x="897.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:13.97s"><title>Dec 27, 2026 — 10 contributions</title></rect>
-  <rect x="897.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:13.97s"><title>Dec 28, 2026 — 10 contributions</title></rect>
-  <rect x="897.0" y="243.0" width="12" height="12" rx="2.5" fill="#787878"><title>Dec 29, 2026 — 16 contributions</title></rect>
+  <rect x="897.0" y="212.0" width="12" height="12" rx="2.5" fill="#444444"><title>Dec 27, 2026 — 10 contributions</title></rect>
+  <rect x="897.0" y="227.5" width="12" height="12" rx="2.5" fill="#444444" class="bite" style="animation-delay:14.23s"><title>Dec 28, 2026 — 10 contributions</title></rect>
+  <rect x="897.0" y="243.0" width="12" height="12" rx="2.5" fill="#787878" class="bite" style="animation-delay:14.23s"><title>Dec 29, 2026 — 16 contributions</title></rect>
   <rect x="897.0" y="258.5" width="12" height="12" rx="2.5" fill="#d4d4d4"><title>Dec 30, 2026 — 59 contributions</title></rect>
   <rect x="897.0" y="258.5" width="12" height="12" rx="2.5" fill="#fafafa" class="hot"><title>Dec 30, 2026 — 59 contributions</title></rect>
 
   <!-- wyrm serpent -->
-  <g class="snake" style="animation-delay:0.105s">
-    <g transform="scale(0.97)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#ebebeb" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-    </g>
-  </g>
-  <g class="snake" style="animation-delay:0.210s">
-    <g transform="scale(0.93)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#e4e4e4" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-      <path d="M -3.4 -7.6 L 0 -15.5 L 3.4 -7.6 Z" fill="#d8d8d8" stroke="#0a0a0a" stroke-width="1" stroke-linejoin="round"/>
-    </g>
-  </g>
-  <g class="snake" style="animation-delay:0.315s">
-    <g transform="scale(0.89)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#dddddd" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-    </g>
-  </g>
-  <g class="snake" style="animation-delay:0.420s">
-    <g transform="scale(0.86)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#d6d6d6" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-      <path d="M -3.4 -7.6 L 0 -15.5 L 3.4 -7.6 Z" fill="#d8d8d8" stroke="#0a0a0a" stroke-width="1" stroke-linejoin="round"/>
-    </g>
-  </g>
-  <g class="snake" style="animation-delay:0.525s">
-    <g transform="scale(0.82)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#cecece" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-    </g>
-  </g>
-  <g class="snake" style="animation-delay:0.630s">
-    <g transform="scale(0.79)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#c7c7c7" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-      <path d="M -3.4 -7.6 L 0 -15.5 L 3.4 -7.6 Z" fill="#d8d8d8" stroke="#0a0a0a" stroke-width="1" stroke-linejoin="round"/>
-    </g>
-  </g>
-  <g class="snake" style="animation-delay:0.735s">
-    <g transform="scale(0.75)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#c0c0c0" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-    </g>
-  </g>
-  <g class="snake" style="animation-delay:0.840s">
-    <g transform="scale(0.71)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#b9b9b9" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-      <path d="M -3.4 -7.6 L 0 -15.5 L 3.4 -7.6 Z" fill="#d8d8d8" stroke="#0a0a0a" stroke-width="1" stroke-linejoin="round"/>
-    </g>
-  </g>
-  <g class="snake" style="animation-delay:0.945s">
-    <g transform="scale(0.67)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#b2b2b2" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-    </g>
-  </g>
-  <g class="snake" style="animation-delay:1.050s">
-    <g transform="scale(0.63)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#ababab" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-      <path d="M -3.4 -7.6 L 0 -15.5 L 3.4 -7.6 Z" fill="#d8d8d8" stroke="#0a0a0a" stroke-width="1" stroke-linejoin="round"/>
-    </g>
-  </g>
-  <g class="snake" style="animation-delay:1.155s">
-    <g transform="scale(0.59)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#a4a4a4" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-    </g>
-  </g>
-  <g class="snake" style="animation-delay:1.260s">
-    <g transform="scale(0.55)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#9c9c9c" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-      <path d="M -3.4 -7.6 L 0 -15.5 L 3.4 -7.6 Z" fill="#d8d8d8" stroke="#0a0a0a" stroke-width="1" stroke-linejoin="round"/>
-    </g>
-  </g>
-  <g class="snake" style="animation-delay:1.365s">
-    <g transform="scale(0.51)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#959595" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-    </g>
-  </g>
-  <g class="snake" style="animation-delay:1.470s">
-    <g transform="scale(0.47)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#8e8e8e" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-      <path d="M -3.4 -7.6 L 0 -15.5 L 3.4 -7.6 Z" fill="#d8d8d8" stroke="#0a0a0a" stroke-width="1" stroke-linejoin="round"/>
-    </g>
-  </g>
-  <g class="snake" style="animation-delay:1.575s">
-    <g transform="scale(0.43)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#878787" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-    </g>
-  </g>
-  <g class="snake" style="animation-delay:1.680s">
-    <g transform="scale(0.39)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#808080" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-      <path d="M -3.4 -7.6 L 0 -15.5 L 3.4 -7.6 Z" fill="#d8d8d8" stroke="#0a0a0a" stroke-width="1" stroke-linejoin="round"/>
-    </g>
-  </g>
-  <g class="snake" style="animation-delay:1.785s">
-    <g transform="scale(0.34)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#797979" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-    </g>
-  </g>
-  <g class="snake" style="animation-delay:1.890s">
-    <g transform="scale(0.29)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#727272" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-      <path d="M -3.4 -7.6 L 0 -15.5 L 3.4 -7.6 Z" fill="#d8d8d8" stroke="#0a0a0a" stroke-width="1" stroke-linejoin="round"/>
-    </g>
-  </g>
-  <g class="snake" style="animation-delay:1.995s">
-    <g transform="scale(0.25)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#6a6a6a" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-    </g>
-  </g>
-  <g class="snake" style="animation-delay:2.100s">
-    <g transform="scale(0.20)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#636363" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-      <path d="M -3.4 -7.6 L 0 -15.5 L 3.4 -7.6 Z" fill="#d8d8d8" stroke="#0a0a0a" stroke-width="1" stroke-linejoin="round"/>
-    </g>
-  </g>
-  <g class="snake" style="animation-delay:2.205s">
-    <g transform="scale(0.14)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#5c5c5c" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-    </g>
-  </g>
-  <g class="snake" style="animation-delay:2.310s">
-    <g transform="scale(0.08)">
-      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="#555555" stroke="#0a0a0a" stroke-width="1.5"/>
-      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>
-      <path d="M -3.4 -7.6 L 0 -15.5 L 3.4 -7.6 Z" fill="#d8d8d8" stroke="#0a0a0a" stroke-width="1" stroke-linejoin="round"/>
-    </g>
-  </g>
   <g class="snake" style="animation-delay:0s">
-    <g transform="scale(1.1)">
-      <g filter="url(#sglow)">
-        <path d="M -6 -11 C -16 -24 -30 -33 -46 -32 C -32 -26 -20 -16 -12 -6 Z" fill="#cfcfcf" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/>
-        <path d="M -8 -6 C -20 -16 -34 -22 -48 -20 C -34 -16 -22 -9 -12 -2 Z" fill="#8f8f8f" stroke="#0a0a0a" stroke-width="1.1" stroke-linejoin="round"/>
-        <path d="M -10 -4 L -27 -9 L -18 -1 L -30 4 L -16 5 L -25 13 L -7 8 Z" fill="#b5b5b5" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/>
-        <path d="M -8 8 L 10 9 L 28 12 L 37 9 L 29 16 L 9 17 L -8 13 Z" fill="#bdbdbd" stroke="#0a0a0a" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M 2 4 L 34 5 L 34 10 L 10 9 Z" fill="#0a0a0a"/>
-        <path d="M -13 -2 L -9 -13 L 4 -15 L 18 -12 L 30 -6 L 39 -1 L 30 2 L 16 4 L 2 5 L -12 5 Z" fill="#f0f0f0" stroke="#0a0a0a" stroke-width="1.4" stroke-linejoin="round"/>
-        <path d="M 2 -12 L 15 -8 L 13 -5 L 1 -9 Z" fill="#3a3a3a"/>
-        <path d="M 18 4 L 20 9 L 22 4 Z M 26 4 L 28 8 L 30 4 Z M 10 10 L 12 5 L 14 10 Z M 20 11 L 22 6 L 24 11 Z" fill="#ffffff"/>
-        <path d="M 33 -2 L 36 -1" stroke="#0a0a0a" stroke-width="1"/>
-        <circle cx="11" cy="-5" r="3" fill="#ffffff" filter="url(#eglow)"/>
-        <rect x="10.2" y="-8" width="1.6" height="6" rx="0.8" fill="#0a0a0a" transform="rotate(8 11 -5)"/>
-        <g class="tongue">
-          <path d="M 30 7 L 44 7 M 44 7 L 56 2 M 44 7 L 56 12" fill="none" stroke="#efefef" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
+    <g class="sway">
+      <g transform="scale(0.86) translate(0,-26)">
+    <!-- TAIL -->
+    <path d="M -100 -26 C -108 -10 -100 10 -78 20 C -64 25 -50 26 -40 24 L -43 14 C -56 17 -70 13 -82 2 C -90 -6 -93 -16 -90 -25 Z" fill="#343434" stroke="#050505" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M -96 -20 C -96 -8 -88 4 -74 11" fill="none" stroke="#7c7c7c" stroke-width="1.8" opacity="0.7"/>
+
+    <!-- COIL RING -->
+    <path fill-rule="evenodd" d="M -48 27 a 48 15 0 1 0 96 0 a 48 15 0 1 0 -96 0 Z M -31 27 a 31 6.5 0 1 0 62 0 a 31 6.5 0 1 0 -62 0 Z" fill="#343434" stroke="#050505" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M -46 22 C -34 12 34 12 46 22" fill="none" stroke="#8e8e8e" stroke-width="2.4" opacity="0.85"/>
+    <path d="M -44 34 C -30 41 30 41 44 34" fill="none" stroke="#5c5c5c" stroke-width="2"/>
+    <!-- coil scale ticks -->
+    <g fill="none" stroke="#191919" stroke-width="1.6">
+      <path d="M -30 16 q 3 4 0 8 M -18 14 q 3 4 0 8 M -6 13 q 3 4 0 8 M 6 13 q 3 4 0 8 M 18 14 q 3 4 0 8 M 30 16 q 3 4 0 8"/>
+      <path d="M -24 33 q 3 4 0 8 M -12 35 q 3 4 0 8 M 0 36 q 3 4 0 8 M 12 35 q 3 4 0 8 M 24 33 q 3 4 0 8"/>
+    </g>
+
+    <!-- HOOD -->
+    <path d="M 22 -56 C 48 -56 62 -38 56 -16 C 52 -2 42 6 28 6 C 14 9 0 5 -10 -6 C -22 -20 -18 -44 2 -54 Z" fill="#2c2c2c" stroke="#050505" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 16 -50 C 38 -52 52 -36 48 -18 C 46 -6 38 3 26 3 C 14 5 2 1 -4 -8 C -12 -21 -6 -42 12 -48 Z" fill="none" stroke="#585858" stroke-width="1.8"/>
+    <g fill="none" stroke="#606060" stroke-width="1.7" opacity="0.95">
+      <path d="M 24 -48 C 12 -42 -2 -36 -14 -32"/>
+      <path d="M 26 -38 C 14 -34 0 -28 -18 -22"/>
+      <path d="M 26 -28 C 16 -24 4 -16 -14 -10"/>
+      <path d="M 22 -20 C 14 -16 4 -8 -6 -2"/>
+    </g>
+    <!-- hood edge spines -->
+    <path d="M 0 -52 L -12 -64 L 10 -57 Z M -12 -38 L -28 -42 L -15 -27 Z M -14 -20 L -30 -16 L -12 -8 Z" fill="#cfcfcf" stroke="#050505" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- hood runes (glowing) -->
+    <g class="rune" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M -5 -44 L -5 -34 M -5 -40 L 1 -45 M -5 -37 L 0 -33"/>
+      <path d="M -10 -30 L -4 -33 L 0 -27 L -6 -24 Z M -5 -33 L -5 -24"/>
+      <path d="M -11 -16 L -3 -14 M -7 -19 L -7 -9 M -11 -11 L -3 -13"/>
+    </g>
+
+    <!-- NECK (outline, fill, belly ticks, dorsal spines) -->
+    <path d="M 14 26 C 30 22 36 12 28 2 C 20 -8 12 -16 18 -26 C 23 -34 28 -40 34 -44" fill="none" stroke="#050505" stroke-width="25" stroke-linecap="round"/>
+    <path d="M 14 26 C 30 22 36 12 28 2 C 20 -8 12 -16 18 -26 C 23 -34 28 -40 34 -44" fill="none" stroke="#3c3c3c" stroke-width="20" stroke-linecap="round"/>
+    <g fill="none" stroke="#a2a2a2" stroke-width="2" stroke-linecap="round">
+      <path d="M 19 22 L 25 21 M 26 16 L 32 14 M 30 9 L 36 6 M 29 2 L 35 -1 M 25 -4 L 31 -8 M 20 -10 L 26 -14 M 18 -17 L 24 -21 M 19 -24 L 25 -28 M 22 -31 L 28 -35 M 27 -38 L 32 -41"/>
+    </g>
+    <g fill="#cfcfcf" stroke="#050505" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M 22 22 L 16 29 L 29 23 Z"/>
+      <path d="M 32 13 L 27 21 L 39 12 Z"/>
+      <path d="M 32 4 L 26 10 L 39 2 Z"/>
+      <path d="M 24 -6 L 17 -1 L 30 -8 Z"/>
+      <path d="M 16 -15 L 9 -11 L 22 -19 Z"/>
+      <path d="M 17 -25 L 10 -22 L 23 -30 Z"/>
+    </g>
+
+    <!-- HEAD -->
+    <!-- behind horn -->
+    <path d="M 32 -58 C 26 -72 18 -82 6 -90 C 14 -79 19 -68 21 -56 Z" fill="#8c8c8c" stroke="#050505" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- mouth interior -->
+    <path d="M 30 -38 L 72 -46 L 62 -12 L 34 -18 Z" fill="#080808" stroke="#050505" stroke-width="2" stroke-linejoin="round"/>
+    <!-- tongue -->
+    <g class="tongue">
+      <path d="M 46 -32 C 58 -28 70 -24 82 -20 M 82 -20 L 91 -27 M 82 -20 L 90 -14" fill="none" stroke="#eeeeee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <!-- lower jaw -->
+    <path d="M 26 -38 C 40 -30 54 -20 64 -9 L 53 -3 C 38 -9 24 -19 16 -30 Z" fill="#a8a8a8" stroke="#050505" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- lower fangs -->
+    <path d="M 46 -16 L 48 -29 L 52 -13 Z M 55 -10 L 57 -22 L 60 -8 Z" fill="#ffffff" stroke="#050505" stroke-width="1.4" stroke-linejoin="round"/>
+    <!-- upper head -->
+    <path d="M 20 -46 C 24 -60 36 -66 47 -62 L 64 -53 L 73 -46 L 64 -41 L 49 -43 L 36 -39 L 26 -37 C 20 -39 18 -42 20 -46 Z" fill="#c2c2c2" stroke="#050505" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 26 -52 C 33 -59 42 -60 50 -56 L 60 -50 L 49 -50 L 36 -46 Z" fill="#e4e4e4" opacity="0.9"/>
+    <!-- brow ridge -->
+    <path d="M 28 -56 L 43 -55 L 41 -50 L 27 -52 Z" fill="#333333"/>
+    <!-- upper fangs -->
+    <path d="M 53 -43 C 53 -33 55 -25 57 -18 C 60 -27 62 -37 62 -45 Z M 63 -45 C 64 -37 66 -31 67 -26 C 69 -33 71 -40 70 -46 Z" fill="#ffffff" stroke="#050505" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- teeth details -->
+    <path d="M 40 -42 L 42 -36 L 44 -42 Z M 34 -40 L 36 -35 L 38 -40 Z" fill="#f0f0f0"/>
+    <!-- nostril -->
+    <path d="M 64 -48 L 68 -46" stroke="#050505" stroke-width="1.4" stroke-linecap="round"/>
+    <!-- eye -->
+    <ellipse cx="36" cy="-52" rx="6.4" ry="4.2" transform="rotate(-14 36 -52)" fill="#111111" stroke="#050505" stroke-width="1.6"/>
+    <g class="eye" filter="url(#eglow)">
+      <circle cx="37" cy="-52" r="2.6" fill="#ffffff"/>
+      <rect x="36.1" y="-55" width="1.7" height="6" rx="0.8" fill="#050505" transform="rotate(-14 37 -52)"/>
+    </g>
+    <!-- front horn -->
+    <path d="M 23 -57 C 15 -70 4 -81 -11 -87 C 0 -76 8 -66 12 -53 Z" fill="#e0e0e0" stroke="#050505" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M 15 -66 C 10 -74 4 -80 -2 -83 M 11 -60 C 6 -67 1 -72 -5 -76" fill="none" stroke="#555555" stroke-width="1.4"/>
+    <!-- head ridge spikes -->
+    <path d="M 42 -61 L 46 -70 L 49 -59 Z M 53 -56 L 58 -63 L 60 -52 Z" fill="#d6d6d6" stroke="#050505" stroke-width="1.6" stroke-linejoin="round"/>
+
+    <!-- lightning bolts -->
+    <g class="bolt" filter="url(#sglow)" fill="none" stroke="#f7f7f7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 62 -64 L 70 -74 L 66 -76 L 78 -88"/>
+    </g>
+    <g class="bolt" style="animation-delay:-1.3s" filter="url(#sglow)" fill="none" stroke="#f7f7f7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 60 -24 L 72 -30 L 68 -34 L 82 -40"/>
+    </g>
       </g>
     </g>
   </g>
