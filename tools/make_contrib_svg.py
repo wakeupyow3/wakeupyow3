@@ -165,12 +165,70 @@ def slither_keyframes():
     return "\n".join(lines)
 
 
-COBRA_SVG = """    <!-- TAIL -->
-    <path d="M -100 -16 C -108 -2 -100 14 -80 22 C -64 28 -46 27 -34 24 L -39 14 C -54 17 -70 14 -84 4 C -92 -2 -95 -9 -93 -16 Z" fill="#2f2f2f" stroke="#040404" stroke-width="2.4" stroke-linejoin="round"/>
-    <g fill="none" stroke="#0a0a0a" stroke-width="2">
-      <path d="M -92 0 L -82 6 M -84 10 L -72 16 M -70 18 L -58 22 M -56 20 L -46 23"/>
+
+def _bez(p0, p1, p2, p3, t):
+    mt = 1 - t
+    x = mt**3*p0[0] + 3*mt*mt*t*p1[0] + 3*mt*t*t*p2[0] + t**3*p3[0]
+    y = mt**3*p0[1] + 3*mt*mt*t*p1[1] + 3*mt*t*t*p2[1] + t**3*p3[1]
+    return x, y
+
+
+def build_tail_svg():
+    """Tapered armored tail with a curled tip, generated from a Bezier chain."""
+    segs = [
+        ((-48, 24), (-62, 31), (-80, 32), (-95, 21)),
+        ((-95, 21), (-107, 11), (-111, -7), (-106, -21)),
+        ((-106, -21), (-103, -31), (-97, -38), (-87, -38)),
+    ]
+    pts = []
+    for si, sg in enumerate(segs):
+        for i in range(10):
+            if si > 0 and i == 0:
+                continue
+            pts.append(_bez(*sg, i / 9.0))
+    n = len(pts)
+    dist = [0.0]
+    for i in range(1, n):
+        dx = pts[i][0] - pts[i-1][0]
+        dy = pts[i][1] - pts[i-1][1]
+        dist.append(dist[-1] + math.hypot(dx, dy))
+    total = dist[-1]
+    top, bot, mid = [], [], []
+    for i, (x, y) in enumerate(pts):
+        j0, j1 = max(0, i - 1), min(n - 1, i + 1)
+        tx = pts[j1][0] - pts[j0][0]
+        ty = pts[j1][1] - pts[j0][1]
+        L = math.hypot(tx, ty) or 1.0
+        nx, ny = -ty / L, tx / L
+        u = dist[i] / total
+        w = 15.5 * (1 - u ** 1.75) + 1.0
+        top.append((x + nx * w / 2, y + ny * w / 2))
+        bot.append((x - nx * w / 2, y - ny * w / 2))
+        mid.append((x, y, nx, ny, w, u))
+    d = ("M " + " L ".join(f"{x:.1f} {y:.1f}" for x, y in top)
+         + " L " + " L ".join(f"{x:.1f} {y:.1f}" for x, y in reversed(bot)) + " Z")
+    seam_paths, glow_dots = [], []
+    for mark in (0.11, 0.25, 0.39, 0.53, 0.66, 0.78, 0.88):
+        idx = min(n - 2, max(1, int(round(mark * (n - 1)))))
+        x, y, nx, ny, w, u = mid[idx]
+        ax, ay = x + nx * (w / 2 - 0.5), y + ny * (w / 2 - 0.5)
+        bx, by = x - nx * (w / 2 - 0.5), y - ny * (w / 2 - 0.5)
+        seam_paths.append(f"M {ax:.1f} {ay:.1f} L {bx:.1f} {by:.1f}")
+        if mark in (0.39, 0.78):
+            glow_dots.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.35" fill="#f2f2f2"/>')
+    spine = " ".join(f"{x + nx*w*0.16:.1f} {y + ny*w*0.16:.1f}" for x, y, nx, ny, w, u in mid[1:-1])
+    dots = "".join(glow_dots)
+    return f"""    <!-- TAIL (S-curved armored tail, tapered to a curled tip) -->
+    <g class="tail">
+      <path d="{d}" fill="#2f2f2f" stroke="#040404" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="{" ".join(seam_paths)}" fill="none" stroke="#0a0a0a" stroke-width="2.2" stroke-linecap="round"/>
+      <polyline points="{spine}" fill="none" stroke="#6f6f6f" stroke-width="1.5" opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      {dots}
     </g>
-    <path d="M -98 -8 C -95 4 -86 12 -72 17" fill="none" stroke="#6f6f6f" stroke-width="1.8"/>
+"""
+
+
+COBRA_SVG = f"""{build_tail_svg()}
 
     <!-- COIL RING -->
     <path fill-rule="evenodd" d="M -56 26 a 56 17 0 1 0 112 0 a 56 17 0 1 0 -112 0 Z M -35 26 a 35 8.5 0 1 0 70 0 a 35 8.5 0 1 0 -70 0 Z" fill="#2f2f2f" stroke="#040404" stroke-width="2.4" stroke-linejoin="round"/>
@@ -430,6 +488,11 @@ def build_svg(days):
     @keyframes twinkle {{ 0%, 100% {{ opacity: 0.12; }} 50% {{ opacity: 0.6; }} }}
     .snake {{ animation: slither {SNAKE_T}s linear infinite; animation-fill-mode: backwards; transform-box: view-box; transform-origin: 0 0; }}
     .sway {{ animation: sway 1.3s ease-in-out infinite alternate; transform-box: view-box; transform-origin: 0 0; }}
+    .tail {{ animation: tailsway 2.3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 96% 86%; }}
+    @keyframes tailsway {{
+      from {{ transform: rotate(-2.4deg); }}
+      to {{ transform: rotate(2.6deg); }}
+    }}
     @keyframes sway {{
       from {{ transform: translateY(-1.6px); }}
       to {{ transform: translateY(1.6px); }}
