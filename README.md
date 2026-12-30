@@ -12,25 +12,19 @@
 ![followers](https://img.shields.io/github/followers/wakeupyow3?style=flat-square&color=333333&label=followers)
 ![stars](https://img.shields.io/github/stars/wakeupyow3?style=flat-square&color=333333&label=stars)
 
-[samurai](#-whoami) · [focus](#-cat-focustxt) · [stack](#-ls-tech_stack) · [stats](#-git-log---stat) · [achievements](#-achievements)
+<a href="#-whoami"><img src="https://img.shields.io/badge/samurai-303030?style=flat-square" alt="samurai"/></a> <a href="#-cat-focustxt"><img src="https://img.shields.io/badge/focus-303030?style=flat-square" alt="focus"/></a> <a href="#-ls-tech_stack"><img src="https://img.shields.io/badge/stack-303030?style=flat-square" alt="stack"/></a> <a href="#-git-log---stat"><img src="https://img.shields.io/badge/stats-303030?style=flat-square" alt="stats"/></a> <a href="#-achievements"><img src="https://img.shields.io/badge/achievements-303030?style=flat-square" alt="achievements"/></a>
 
 </div>
 
 ---
 
-## `$ whoami`
+## $ whoami
 
 Security engineer and builder. I break systems to understand them — then write the tooling that proves the point. Offensive security, LLM red teaming, reverse engineering, and the full modern stack underneath.
 
-```console
-wakeupyow@github:~$ neofetch --profile
-  user     wakeupyow · wakeupyow3
-  role     security engineer / red team / reverse engineer
-  stack    offensive sec · AI red team · systems · full-stack
-  shell    bash, powershell, luau, too much C++
-  weapon   calipers, a debugger, and a very fast keyboard
-  theme    夜 — yamato
-```
+<p align="center">
+  <img src="assets/whoami.svg" width="100%" alt="wakeupyow@github neofetch --profile: user wakeupyow / wakeupyow3; role security engineer / red team / reverse engineer; stack offensive sec / AI red team / systems / full-stack; shell bash, powershell, luau, too much C++; weapon calipers, a debugger, and a very fast keyboard; theme yamato"/>
+</p>
 
 > *Every limitation is just an undocumented behaviour.*
 
@@ -44,7 +38,7 @@ wakeupyow@github:~$ neofetch --profile
 
 ---
 
-## `$ cat focus.txt`
+## $ cat focus.txt
 
 - **Offensive Security** — red team operations, exploit development, post-exploitation, Active Directory attack paths, evasion and payload engineering, web/API penetration testing.
 - **AI Red Teaming** — jailbreak and guardrail research, prompt injection, agent and tool-call abuse, alignment stress-testing, model extraction, evaluation pipelines.
@@ -54,7 +48,7 @@ wakeupyow@github:~$ neofetch --profile
 
 ---
 
-## `$ ls tech_stack/`
+## $ ls tech_stack/
 
 <details open>
 <summary><b>Languages</b></summary>
@@ -148,7 +142,7 @@ wakeupyow@github:~$ neofetch --profile
 
 ---
 
-## `$ git log --stat`
+## $ git log --stat
 
 <p align="center">
   <img src="assets/contrib-graph.svg" width="100%" alt="wakeupyow3 contribution graph — 3,715 contributions, 365 day streak"/>
@@ -156,7 +150,7 @@ wakeupyow@github:~$ neofetch --profile
 
 ---
 
-## `$ cat achievements.log`
+## $ cat achievements.log
 
 <p align="center">
   <a href="https://github.com/wakeupyow3?achievement=pull-shark&tab=achievements"><img src="assets/achievement-pull-shark.png" width="72" alt="Pull Shark — gold ×4" title="Pull Shark — gold ×4"/></a>
