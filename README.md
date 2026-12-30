@@ -153,10 +153,10 @@ Security engineer and builder. I break systems to understand them then write the
 ## $ cat achievements.log
 
 <p align="center">
-  <a href="https://github.com/wakeupyow3?achievement=pull-shark&tab=achievements"><img src="assets/achievement-pull-shark.png" width="72" alt="Pull Shark gold ×4" title="Pull Shark gold ×4"/></a>
-  <a href="https://github.com/wakeupyow3?achievement=galaxy-brain&tab=achievements"><img src="assets/achievement-galaxy-brain.png" width="72" alt="Galaxy Brain silver ×3" title="Galaxy Brain silver ×3"/></a>
-  <a href="https://github.com/wakeupyow3?achievement=quickdraw&tab=achievements"><img src="assets/achievement-quickdraw.png" width="72" alt="Quickdraw" title="Quickdraw default"/></a>
-  <a href="https://github.com/wakeupyow3?achievement=yolo&tab=achievements"><img src="assets/achievement-yolo.png" width="72" alt="YOLO" title="YOLO default"/></a>
+  <a href="https://github.com/wakeupyow3?achievement=pull-shark&tab=achievements"><img src="assets/achievement-pull-shark.png?v=2" width="72" alt="Pull Shark gold ×4" title="Pull Shark gold ×4"/></a>
+  <a href="https://github.com/wakeupyow3?achievement=galaxy-brain&tab=achievements"><img src="assets/achievement-galaxy-brain.png?v=2" width="72" alt="Galaxy Brain silver ×3" title="Galaxy Brain silver ×3"/></a>
+  <a href="https://github.com/wakeupyow3?achievement=quickdraw&tab=achievements"><img src="assets/achievement-quickdraw.png?v=2" width="72" alt="Quickdraw" title="Quickdraw default"/></a>
+  <a href="https://github.com/wakeupyow3?achievement=yolo&tab=achievements"><img src="assets/achievement-yolo.png?v=2" width="72" alt="YOLO" title="YOLO default"/></a>
 </p>
 
 ---
