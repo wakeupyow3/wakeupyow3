@@ -177,6 +177,12 @@ wakeupyow@github:~$ neofetch --profile
 
 <br/><br/>
 
+<img src="assets/yamato-dot-sample.png" width="520" alt="yamato dot matrix sample — 18+"/>
+
+<sub><code>yamato.dot.sample</code> — the portrait plate, same grid and steam veil.</sub>
+
+<br/><br/>
+
 <img src="assets/yamato-onsen.jpg" width="620" alt="yamato onsen — 18+"/>
 
 <sub><code>yamato.onsen</code> — night steam, Yamato. <b>NSFW · 18+</b>.</sub>
