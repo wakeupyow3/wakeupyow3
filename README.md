@@ -159,10 +159,10 @@ wakeupyow@github:~$ neofetch --profile
 ## `$ cat achievements.log`
 
 <p align="center">
-  <img src="https://github.githubassets.com/assets/pull-shark-default-498c279a747d.png" width="72" alt="Pull Shark" title="Pull Shark ×4 — gold"/>
-  <img src="https://github.githubassets.com/images/modules/profile/achievements/quickdraw-default.png" width="72" alt="Quickdraw" title="Quickdraw"/>
-  <img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" width="72" alt="YOLO" title="YOLO"/>
-  <img src="https://github.githubassets.com/assets/galaxy-brain-default-847262c21056.png" width="72" alt="Galaxy Brain" title="Galaxy Brain ×3 — silver"/>
+  <a href="https://github.com/wakeupyow3?achievement=pull-shark&tab=achievements"><img src="https://github.githubassets.com/assets/pull-shark-gold-90985540b385.png" width="72" alt="Pull Shark — gold ×4" title="Pull Shark — gold ×4"/></a>
+  <a href="https://github.com/wakeupyow3?achievement=galaxy-brain&tab=achievements"><img src="https://github.githubassets.com/assets/galaxy-brain-silver-2ce8da282a85.png" width="72" alt="Galaxy Brain — silver ×3" title="Galaxy Brain — silver ×3"/></a>
+  <a href="https://github.com/wakeupyow3?achievement=quickdraw&tab=achievements"><img src="https://github.githubassets.com/assets/quickdraw-default-39c6aec8ff89.png" width="72" alt="Quickdraw" title="Quickdraw — default"/></a>
+  <a href="https://github.com/wakeupyow3?achievement=yolo&tab=achievements"><img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" width="72" alt="YOLO" title="YOLO — default"/></a>
 </p>
 
 ---

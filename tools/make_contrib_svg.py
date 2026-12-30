@@ -243,14 +243,58 @@ def build_svg(days):
 
     # --- planes ---
     planes = [
-        # y, color, dur, delay, scale, reverse
-        (146, "#5eead4", 26, -6, 1.0, False),
-        (163, "#79c0ff", 33, -21, 0.9, True),
-        (176, "#fbbf24", 30, -17, 0.72, False),
+        # y, color, dur, delay, scale, reverse, gun base delay
+        (146, "#5eead4", 26, -6, 1.0, False, -0.05),
+        (163, "#79c0ff", 33, -21, 0.9, True, -0.55),
+        (176, "#fbbf24", 30, -17, 0.72, False, -1.05),
     ]
     plane_svg = []
-    for i, (py, color, dur, delay, sc, rev) in enumerate(planes, 1):
+    gun_css = []
+    shot_durs = 2.2
+    for i, (py, color, dur, delay, sc, rev, base) in enumerate(planes, 1):
         cls = "rev" if rev else "fwd"
+        dy = GRID_Y + 6 - py
+        gun_css.append(
+            f'    @keyframes bolt{i} {{\n'
+            f'      0% {{ transform: translateY(4px); opacity: 0; }}\n'
+            f'      1% {{ opacity: 1; }}\n'
+            f'      20% {{ transform: translateY({dy - 20}px); opacity: 1; }}\n'
+            f'      22%, 100% {{ transform: translateY({dy - 20}px); opacity: 0; }}\n'
+            f'    }}\n'
+            f'    @keyframes spark{i} {{\n'
+            f'      0%, 18% {{ opacity: 0; transform: scale(0.2); }}\n'
+            f'      22% {{ opacity: 1; transform: scale(1.05); }}\n'
+            f'      36% {{ opacity: 0; transform: scale(2.4); }}\n'
+            f'      100% {{ opacity: 0; transform: scale(2.4); }}\n'
+            f'    }}\n'
+            f'    @keyframes flash{i} {{\n'
+            f'      0%, 19% {{ opacity: 0; }}\n'
+            f'      22% {{ opacity: 0.95; }}\n'
+            f'      40%, 100% {{ opacity: 0; }}\n'
+            f'    }}\n'
+            f'    @keyframes muzzle{i} {{\n'
+            f'      0% {{ opacity: 0; }}\n'
+            f'      1.5% {{ opacity: 1; }}\n'
+            f'      5%, 100% {{ opacity: 0; }}\n'
+            f'    }}'
+        )
+        shots = []
+        for j, dx in enumerate([0, 5, -4, 7, -7]):
+            sdelay = base - j * 0.13
+            shots.append(
+                f'      <g transform="translate({dx} 0)">\n'
+                f'        <circle cx="0" cy="4" r="2.8" fill="{color}" filter="url(#fglow)" '
+                f'style="animation:muzzle{i} {shot_durs}s linear infinite;animation-delay:{sdelay:.2f}s"/>\n'
+                f'        <line x1="0" y1="0" x2="0" y2="20" stroke="{color}" stroke-width="2.4" stroke-linecap="round" '
+                f'filter="url(#fglow)" '
+                f'style="animation:bolt{i} {shot_durs}s linear infinite;animation-delay:{sdelay:.2f}s"/>\n'
+                f'        <circle cx="0" cy="{dy}" r="3.2" fill="{color}" filter="url(#fglow)" '
+                f'style="animation:flash{i} {shot_durs}s linear infinite;animation-delay:{sdelay:.2f}s"/>\n'
+                f'        <circle cx="0" cy="{dy}" r="4.6" fill="none" stroke="{color}" stroke-width="1.8" class="sp" '
+                f'filter="url(#fglow)" '
+                f'style="animation:spark{i} {shot_durs}s linear infinite;animation-delay:{sdelay:.2f}s"/>\n'
+                f'      </g>'
+            )
         inner = []
         if rev:
             inner.append('      <g transform="scale(-1 1)">')
@@ -260,6 +304,7 @@ def build_svg(days):
         inner.append(f'{pad}<line x1="-170" y1="0" x2="-16" y2="0" stroke="url(#trail{i})" stroke-width="1.6" stroke-linecap="round"/>')
         inner.append(f'{pad}<use href="#jet" fill="{color}" transform="scale({sc})"/>')
         inner.append(f'{pad}<circle cx="-14" cy="0" r="1.3" fill="#ffffff" class="blink"/>')
+        inner.extend(shots)
         if rev:
             inner.append('      </g>')
         plane_svg.append(
@@ -302,6 +347,7 @@ def build_svg(days):
     @keyframes blink {{ 0%, 60% {{ opacity: 1; }} 61%, 100% {{ opacity: 0.15; }} }}
     .plane {{ animation-name: flyR; animation-timing-function: linear; animation-iteration-count: infinite; }}
     .plane.rev {{ animation-name: flyL; }}
+    .spark, .sp {{ transform-box: fill-box; transform-origin: center; }}
     @keyframes flyR {{
       0%   {{ transform: translate(-180px, 4px); }}
       25%  {{ transform: translate(160px, -4px); }}
@@ -316,8 +362,13 @@ def build_svg(days):
       75%  {{ transform: translate(160px, -4px); }}
       100% {{ transform: translate(-180px, 4px); }}
     }}
+{chr(10).join(gun_css)}
     </style>
 {trails}
+    <filter id="fglow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
     <g id="jet"><path d="{JET_PATH}"/></g>
   </defs>
 
