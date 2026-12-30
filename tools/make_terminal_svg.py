@@ -144,11 +144,11 @@ def build(out_path=OUT):
     .cmd {{ fill: #e8e8e8; }}
     .front {{ fill: url(#g1); font-weight: 700; }}
     .shadow {{ fill: #4a4a4a; }}
-    .shine {{ animation: shine {BLING_T}s cubic-bezier(.45,.05,.55,.95) infinite; transform: translateX(-300px); }}
+    .shine {{ animation: shine {BLING_T}s cubic-bezier(.45,.05,.55,.95) infinite; transform: translateX(-340px); }}
     @keyframes shine {{
-      0% {{ transform: translateX(-300px); }}
-      55% {{ transform: translateX({art_w + 180:.0f}px); }}
-      100% {{ transform: translateX({art_w + 180:.0f}px); }}
+      0% {{ transform: translateX(-340px); }}
+      55% {{ transform: translateX({art_w + 200:.0f}px); }}
+      100% {{ transform: translateX({art_w + 200:.0f}px); }}
     }}
     .spark {{ opacity: 0; transform-box: fill-box; transform-origin: center; animation: twinkle {BLING_T}s ease-in-out infinite; }}
     @keyframes twinkle {{
@@ -168,23 +168,31 @@ def build(out_path=OUT):
   <title>{USER} — ./wordmark.sh --name</title>
   <defs>
     <linearGradient id="g1" x1="0" y1="0" x2="{art_w:.0f}" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#f2f2f2"/>
-      <stop offset="0.16" stop-color="#b0b0b0"/>
-      <stop offset="0.30" stop-color="#fafafa"/>
-      <stop offset="0.48" stop-color="#7e7e7e"/>
-      <stop offset="0.66" stop-color="#f4f4f4"/>
-      <stop offset="0.83" stop-color="#9a9a9a"/>
-      <stop offset="1" stop-color="#eeeeee"/>
+      <stop offset="0" stop-color="#e6e6e6"/>
+      <stop offset="0.16" stop-color="#9a9a9a"/>
+      <stop offset="0.30" stop-color="#ffffff"/>
+      <stop offset="0.48" stop-color="#6c6c6c"/>
+      <stop offset="0.66" stop-color="#f0f0f0"/>
+      <stop offset="0.83" stop-color="#7e7e7e"/>
+      <stop offset="1" stop-color="#dedede"/>
     </linearGradient>
     <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="0.30" stop-color="#ffffff" stop-opacity="0.18"/>
-      <stop offset="0.44" stop-color="#ffffff" stop-opacity="0.62"/>
-      <stop offset="0.5" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="0.56" stop-color="#ffffff" stop-opacity="0.62"/>
-      <stop offset="0.70" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="0.26" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="0.40" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="0.47" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.53" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.60" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="0.74" stop-color="#ffffff" stop-opacity="0.10"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
+    <filter id="sheenglow" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="3.4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
     <mask id="sheenmask">
       <g fill="#fff" font-weight="700">
         {''.join(l.replace('class="front"', '') for l in art_lines if 'class="front"' in l)}
@@ -216,7 +224,7 @@ def build(out_path=OUT):
   <!-- static wordmark -->
   <g>
     {art_join}
-    <g mask="url(#sheenmask)"><rect class="shine" x="{RAND - 130}" y="{art_y - ZH:.1f}" width="260" height="{art_h + 12:.1f}" fill="url(#sheen)"/></g>
+    <g class="shine"><g filter="url(#sheenglow)"><g mask="url(#sheenmask)"><rect x="{RAND - 170}" y="{art_y - ZH:.1f}" width="340" height="{art_h + 12:.1f}" fill="url(#sheen)"/></g><g mask="url(#sheenmask)"><rect x="{RAND - 17}" y="{art_y - ZH:.1f}" width="34" height="{art_h + 12:.1f}" fill="#ffffff" opacity="0.9"/></g></g></g>
     {sparkle_join}
   </g>
 
