@@ -50,18 +50,23 @@ def vertical_ramp(top, bottom, softness=1.4, invert=False):
     return m
 
 
-def build(src_path, out_path=OUT, blur=1.25):
+def build(src_path, out_path=OUT, blur=1.25, heavy=False):
     src = Image.open(src_path).convert("RGB")
     if src.size != (W, H):
         src = src.resize((W, H), Image.LANCZOS)
 
-    # 1. base slight blur, keep the art readable
-    base = src.filter(ImageFilter.GaussianBlur(blur))
+    # 1. base blur ? heavy mode blurs harder so the silhouette stays soft
+    base = src.filter(ImageFilter.GaussianBlur(3.0 if heavy else blur))
 
     # 2. mist masks
-    water = fog_layer(7, 22, (-120, 760, W + 120, 1150), 38, 150)
-    wisp = fog_layer(11, 14, (-150, 300, W + 150, 900), 56, 85)
-    sky = fog_layer(23, 8, (350, -80, W + 150, 420), 62, 60)
+    if heavy:
+        water = fog_layer(7, 34, (-160, 460, W + 160, 1150), 48, 215)
+        wisp = fog_layer(11, 30, (-200, 40, W + 200, 1050), 66, 175)
+        sky = fog_layer(23, 12, (200, -100, W + 150, 520), 66, 110)
+    else:
+        water = fog_layer(7, 22, (-120, 760, W + 120, 1150), 38, 150)
+        wisp = fog_layer(11, 14, (-150, 300, W + 150, 900), 56, 85)
+        sky = fog_layer(23, 8, (350, -80, W + 150, 420), 62, 60)
 
     # 3. vertical bias: dense at the water line / bottom, lighter at the face
     ramp_bottom = vertical_ramp(0, H, 1.25)
@@ -72,8 +77,15 @@ def build(src_path, out_path=OUT, blur=1.25):
 
     # combine masks additively with caps
     mist = ImageChops.add(water, ImageChops.multiply(wisp, vertical_ramp(0, H, 0.8)))
-    sky = sky.point(lambda v: int(v * 0.45))
+    sky = sky.point(lambda v: int(v * (0.7 if heavy else 0.45)))
     mist = ImageChops.add(mist, sky)
+    if heavy:
+        # central frosted veil ? covers the figure with a soft steam sheet
+        veil = Image.new("L", (W, H), 0)
+        vd = ImageDraw.Draw(veil)
+        vd.ellipse([-80, 110, W + 80, H + 60], fill=188)
+        veil = veil.filter(ImageFilter.GaussianBlur(90))
+        mist = ImageChops.add(mist, veil)
 
     # 4. warm-white steam colour + slight cool tint near edges
     steam = Image.new("RGB", (W, H), (238, 244, 250))
@@ -100,6 +112,8 @@ def build(src_path, out_path=OUT, blur=1.25):
         v = int(62 * (t ** 2.0))
         for x in range(W):
             hp[x, y] = v
+    if heavy:
+        halo = halo.point(lambda v: int(v * 1.25))
     halo = halo.filter(ImageFilter.GaussianBlur(28))
     halo_rgb = Image.merge("RGB", [halo, halo, halo])
     final = ImageChops.screen(screened, ImageChops.multiply(
@@ -112,4 +126,5 @@ def build(src_path, out_path=OUT, blur=1.25):
 
 if __name__ == "__main__":
     src = sys.argv[1] if len(sys.argv) > 1 else OUT
-    build(src)
+    heavy = len(sys.argv) > 2 and sys.argv[2] == "heavy"
+    build(src, heavy=heavy)
