@@ -2,8 +2,8 @@
 
 Fetches the public contribution calendar (or reuses the cached JSON), computes
 total / current streak / longest streak / peak day, and renders a single
-animated SVG: four stat tiles, a 53-week contribution heatmap, and small jets
-crossing the sky band with contrails.
+animated SVG: four stat tiles, a 53-week contribution heatmap, and a wyrm
+serpent that slithers across the grid eating the cells it passes over.
 
 Usage:
     python tools/make_contrib_svg.py            # use cache if present
@@ -11,6 +11,7 @@ Usage:
 """
 import datetime
 import json
+import math
 import os
 import random
 import re
@@ -39,6 +40,19 @@ PITCH = 15.5
 
 # heat levels: 0, 1-5, 6-15, 16-30, 31+ — monochrome ramp
 LEVEL_FILLS = ["#161616", "#2a2a2a", "#444444", "#787878", "#d4d4d4"]
+
+# serpent trajectory across the heatmap
+SNAKE_T = 18.0
+SNAKE_STEPS = 72
+SNAKE_CYCLES = 2.25
+SNAKE_PHASE = -0.6
+SNAKE_BASE_Y = GRID_Y + 3 * PITCH + CELL / 2
+SNAKE_AMP = 42.0
+SNAKE_X0 = -170.0
+SNAKE_X1 = W + 190.0
+SNAKE_SEGMENTS = 22
+SEG_DELAY = 0.105
+EAT_FRAC = 0.013  # fraction of the cycle for a cell to vanish once hit
 
 
 def fetch():
@@ -126,17 +140,47 @@ def stats(days):
     }
 
 
-TRAIL_GRAD = """    <linearGradient id="trail{i}" x1="-170" y1="0" x2="-16" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="{c}" stop-opacity="0"/>
-      <stop offset="1" stop-color="{c}" stop-opacity="0.55"/>
-    </linearGradient>"""
+def snake_path(t):
+    """Point on the serpent's trajectory at normalised cycle time t in [0, 1]."""
+    x = SNAKE_X0 + (SNAKE_X1 - SNAKE_X0) * t
+    phase = 2 * math.pi * SNAKE_CYCLES * t + SNAKE_PHASE
+    y = SNAKE_BASE_Y + SNAKE_AMP * math.sin(phase)
+    slope = (SNAKE_AMP * 2 * math.pi * SNAKE_CYCLES * math.cos(phase)
+             / (SNAKE_X1 - SNAKE_X0))
+    angle = math.degrees(math.atan(slope))
+    return x, y, angle
 
-JET_PATH = (
-    "M 22 0 L 12 -2.2 L 2 -2.8 L -7 -12 L -11 -12 L -6 -2.8 "
-    "L -13 -2.3 L -18 -7 L -21 -7 L -17 -1.8 L -21 0 L -17 1.8 "
-    "L -21 7 L -18 7 L -13 2.3 L -6 2.8 L -11 12 L -7 12 "
-    "L 2 2.8 L 12 2.2 Z"
-)
+
+def slither_keyframes():
+    lines = [f"    @keyframes slither {{"]
+    for k in range(SNAKE_STEPS + 1):
+        t = k / SNAKE_STEPS
+        x, y, ang = snake_path(t)
+        pct = t * 100
+        pct_s = ("%.2f" % pct).rstrip("0").rstrip(".")
+        lines.append(
+            f"      {pct_s}% {{ transform: translate({x:.1f}px, {y:.1f}px) rotate({ang:.1f}deg); }}"
+        )
+    lines.append("    }")
+    return "\n".join(lines)
+
+
+HEAD_SVG = """      <g filter="url(#sglow)">
+        <path d="M -6 -11 C -16 -24 -30 -33 -46 -32 C -32 -26 -20 -16 -12 -6 Z" fill="#cfcfcf" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M -8 -6 C -20 -16 -34 -22 -48 -20 C -34 -16 -22 -9 -12 -2 Z" fill="#8f8f8f" stroke="#0a0a0a" stroke-width="1.1" stroke-linejoin="round"/>
+        <path d="M -10 -4 L -27 -9 L -18 -1 L -30 4 L -16 5 L -25 13 L -7 8 Z" fill="#b5b5b5" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M -8 8 L 10 9 L 28 12 L 37 9 L 29 16 L 9 17 L -8 13 Z" fill="#bdbdbd" stroke="#0a0a0a" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M 2 4 L 34 5 L 34 10 L 10 9 Z" fill="#0a0a0a"/>
+        <path d="M -13 -2 L -9 -13 L 4 -15 L 18 -12 L 30 -6 L 39 -1 L 30 2 L 16 4 L 2 5 L -12 5 Z" fill="#f0f0f0" stroke="#0a0a0a" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M 2 -12 L 15 -8 L 13 -5 L 1 -9 Z" fill="#3a3a3a"/>
+        <path d="M 18 4 L 20 9 L 22 4 Z M 26 4 L 28 8 L 30 4 Z M 10 10 L 12 5 L 14 10 Z M 20 11 L 22 6 L 24 11 Z" fill="#ffffff"/>
+        <path d="M 33 -2 L 36 -1" stroke="#0a0a0a" stroke-width="1"/>
+        <circle cx="11" cy="-5" r="3" fill="#ffffff" filter="url(#eglow)"/>
+        <rect x="10.2" y="-8" width="1.6" height="6" rx="0.8" fill="#0a0a0a" transform="rotate(8 11 -5)"/>
+        <g class="tongue">
+          <path d="M 30 7 L 44 7 M 44 7 L 56 2 M 44 7 L 56 12" fill="none" stroke="#efefef" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>"""
 
 
 def build_svg(days):
@@ -168,9 +212,10 @@ def build_svg(days):
             f'  </g>'
         )
 
-    # --- heatmap cells ---
+    # --- heatmap cells (cells in the serpent's path get eaten as it arrives) ---
     cells = []
     hot = []
+    eaten_count = 0
     for d, v in zip(dates, vals):
         delta = (d - start).days
         col, row = divmod(delta, 7)
@@ -180,9 +225,23 @@ def build_svg(days):
         if lv == 4:
             hot.append((x, y))
         title = f"{long_date(d)} — {v} contribution" + ("" if v == 1 else "s")
+
+        cx, cy = x + CELL / 2, y + CELL / 2
+        tc = (cx - SNAKE_X0) / (SNAKE_X1 - SNAKE_X0)
+        phase = 2 * math.pi * SNAKE_CYCLES * tc + SNAKE_PHASE
+        y_serpent = SNAKE_BASE_Y + SNAKE_AMP * math.sin(phase)
+        bite = abs(cy - y_serpent) <= 9.0
+        cls = ""
+        style = ""
+        if bite:
+            eaten_count += 1
+            eat_at = tc * SNAKE_T
+            delay = eat_at - EAT_FRAC * SNAKE_T
+            cls = ' class="bite"'
+            style = f' style="animation-delay:{delay:.2f}s"'
         cells.append(
             f'  <rect x="{x:.1f}" y="{y:.1f}" width="{CELL}" height="{CELL}" rx="2.5" '
-            f'fill="{LEVEL_FILLS[lv]}"><title>{title}</title></rect>'
+            f'fill="{LEVEL_FILLS[lv]}"{cls}{style}><title>{title}</title></rect>'
         )
 
     # --- month + weekday labels ---
@@ -209,10 +268,7 @@ def build_svg(days):
         )
 
     # --- legend ---
-    leg_x = W - MARGIN_X - 6 * 14 + 3  # 5 squares + MORE text baked below
     legend = []
-    sx = W - MARGIN_X - 5 * 14 + 3 - 66
-    # simpler explicit layout anchored to right edge
     more_w = 30
     sq_total = 5 * 14 - 4
     sq_x = W - MARGIN_X - more_w - 10 - sq_total
@@ -227,12 +283,12 @@ def build_svg(days):
         f'  <text x="{sq_x + sq_total + 10:.1f}" y="342" class="leg">MORE</text>'
     )
 
-    # --- stars (deterministic) ---
+    # --- stars (deterministic, faint sky specks) ---
     rnd = random.Random(7)
     stars = []
     for i in range(16):
         sx_ = rnd.uniform(30, W - 30)
-        sy_ = rnd.uniform(130, 190)
+        sy_ = rnd.uniform(132, 192)
         r = rnd.choice([0.7, 0.8, 1.0])
         dur = rnd.uniform(2.8, 5.2)
         delay = rnd.uniform(-5, 0)
@@ -241,83 +297,35 @@ def build_svg(days):
             f'class="star" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s"/>'
         )
 
-    # --- planes ---
-    planes = [
-        # y, color, dur, delay, scale, reverse, gun base delay
-        (146, "#f0f0f0", 26, -6, 1.0, False, -0.05),
-        (163, "#8a8a8a", 33, -21, 0.9, True, -0.55),
-        (176, "#c9c9c9", 30, -17, 0.72, False, -1.05),
-    ]
-    plane_svg = []
-    gun_css = []
-    shot_durs = 2.2
-    for i, (py, color, dur, delay, sc, rev, base) in enumerate(planes, 1):
-        cls = "rev" if rev else "fwd"
-        dy = GRID_Y + 6 - py
-        gun_css.append(
-            f'    @keyframes bolt{i} {{\n'
-            f'      0% {{ transform: translateY(4px); opacity: 0; }}\n'
-            f'      1% {{ opacity: 1; }}\n'
-            f'      20% {{ transform: translateY({dy - 20}px); opacity: 1; }}\n'
-            f'      22%, 100% {{ transform: translateY({dy - 20}px); opacity: 0; }}\n'
-            f'    }}\n'
-            f'    @keyframes spark{i} {{\n'
-            f'      0%, 18% {{ opacity: 0; transform: scale(0.2); }}\n'
-            f'      22% {{ opacity: 1; transform: scale(1.05); }}\n'
-            f'      36% {{ opacity: 0; transform: scale(2.4); }}\n'
-            f'      100% {{ opacity: 0; transform: scale(2.4); }}\n'
-            f'    }}\n'
-            f'    @keyframes flash{i} {{\n'
-            f'      0%, 19% {{ opacity: 0; }}\n'
-            f'      22% {{ opacity: 0.95; }}\n'
-            f'      40%, 100% {{ opacity: 0; }}\n'
-            f'    }}\n'
-            f'    @keyframes muzzle{i} {{\n'
-            f'      0% {{ opacity: 0; }}\n'
-            f'      1.5% {{ opacity: 1; }}\n'
-            f'      5%, 100% {{ opacity: 0; }}\n'
-            f'    }}'
-        )
-        shots = []
-        for j, dx in enumerate([0, 5, -4, 7, -7]):
-            sdelay = base - j * 0.13
-            shots.append(
-                f'      <g transform="translate({dx} 0)">\n'
-                f'        <circle cx="0" cy="4" r="2.8" fill="{color}" filter="url(#fglow)" '
-                f'style="animation:muzzle{i} {shot_durs}s linear infinite;animation-delay:{sdelay:.2f}s"/>\n'
-                f'        <line x1="0" y1="0" x2="0" y2="20" stroke="{color}" stroke-width="2.4" stroke-linecap="round" '
-                f'filter="url(#fglow)" '
-                f'style="animation:bolt{i} {shot_durs}s linear infinite;animation-delay:{sdelay:.2f}s"/>\n'
-                f'        <circle cx="0" cy="{dy}" r="3.2" fill="{color}" filter="url(#fglow)" '
-                f'style="animation:flash{i} {shot_durs}s linear infinite;animation-delay:{sdelay:.2f}s"/>\n'
-                f'        <circle cx="0" cy="{dy}" r="4.6" fill="none" stroke="{color}" stroke-width="1.8" class="sp" '
-                f'filter="url(#fglow)" '
-                f'style="animation:spark{i} {shot_durs}s linear infinite;animation-delay:{sdelay:.2f}s"/>\n'
-                f'      </g>'
+    # --- wyrm serpent: tapered body segments following the path, head drawn last (on top) ---
+    snake_svg = []
+    for i in range(1, SNAKE_SEGMENTS + 1):
+        f = (1.0 - i / (SNAKE_SEGMENTS + 1)) ** 0.8
+        shade = int(round(235 - (i - 1) / max(1, SNAKE_SEGMENTS - 1) * 150))
+        shade = max(70, min(235, shade))
+        col = f"#{shade:02x}{shade:02x}{shade:02x}"
+        parts = [
+            f'      <ellipse cx="0" cy="0" rx="9.0" ry="7.6" fill="{col}" stroke="#0a0a0a" stroke-width="1.5"/>',
+            f'      <path d="M -3.6 0 L 0 -3.6 L 3.6 0 L 0 3.6 Z" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.6"/>',
+        ]
+        if i % 2 == 0:
+            parts.append(
+                '      <path d="M -3.4 -7.6 L 0 -15.5 L 3.4 -7.6 Z" fill="#d8d8d8" stroke="#0a0a0a" stroke-width="1" stroke-linejoin="round"/>'
             )
-        inner = []
-        if rev:
-            inner.append('      <g transform="scale(-1 1)">')
-            pad = "        "
-        else:
-            pad = "      "
-        inner.append(f'{pad}<line x1="-170" y1="0" x2="-16" y2="0" stroke="url(#trail{i})" stroke-width="1.6" stroke-linecap="round"/>')
-        inner.append(f'{pad}<use href="#jet" fill="{color}" transform="scale({sc})"/>')
-        inner.append(f'{pad}<circle cx="-14" cy="0" r="1.3" fill="#ffffff" class="blink"/>')
-        inner.extend(shots)
-        if rev:
-            inner.append('      </g>')
-        plane_svg.append(
-            f'  <g transform="translate(0 {py})">\n'
-            f'    <g class="plane {cls}" style="animation-duration:{dur}s;animation-delay:{delay}s">\n'
-            + "\n".join(inner) + "\n"
+        delay = i * SEG_DELAY
+        snake_svg.append(
+            f'  <g class="snake" style="animation-delay:{delay:.3f}s">\n'
+            f'    <g transform="scale({f:.2f})">\n'
+            + "\n".join(parts) + "\n"
             f'    </g>\n'
             f'  </g>'
         )
-
-    trails = "\n".join(
-        TRAIL_GRAD.format(i=i, c=c)
-        for i, (_, c, *_rest) in enumerate(planes, 1)
+    snake_svg.append(
+        f'  <g class="snake" style="animation-delay:0s">\n'
+        f'    <g transform="scale(1.1)">\n'
+        f"{HEAD_SVG}\n"
+        f'    </g>\n'
+        f'  </g>'
     )
 
     foot_left = (
@@ -343,33 +351,31 @@ def build_svg(days):
     @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.55; }} }}
     .star {{ animation: twinkle 3.6s ease-in-out infinite; }}
     @keyframes twinkle {{ 0%, 100% {{ opacity: 0.12; }} 50% {{ opacity: 0.6; }} }}
-    .blink {{ animation: blink 1.4s steps(1, end) infinite; }}
-    @keyframes blink {{ 0%, 60% {{ opacity: 1; }} 61%, 100% {{ opacity: 0.15; }} }}
-    .plane {{ animation-name: flyR; animation-timing-function: linear; animation-iteration-count: infinite; }}
-    .plane.rev {{ animation-name: flyL; }}
-    .spark, .sp {{ transform-box: fill-box; transform-origin: center; }}
-    @keyframes flyR {{
-      0%   {{ transform: translate(-180px, 4px); }}
-      25%  {{ transform: translate(160px, -4px); }}
-      50%  {{ transform: translate(500px, 3px); }}
-      75%  {{ transform: translate(840px, -3px); }}
-      100% {{ transform: translate(1180px, 3px); }}
+    .snake {{ animation: slither {SNAKE_T}s linear infinite; animation-fill-mode: backwards; transform-box: view-box; transform-origin: 0 0; }}
+    .bite {{ animation: devour {SNAKE_T}s linear infinite; }}
+    @keyframes devour {{
+      0% {{ opacity: 1; fill: #ffffff; }}
+      0.6% {{ opacity: 1; fill: #ffffff; }}
+      1.2% {{ opacity: 0; }}
+      96% {{ opacity: 0; }}
+      100% {{ opacity: 1; }}
     }}
-    @keyframes flyL {{
-      0%   {{ transform: translate(1180px, 3px); }}
-      25%  {{ transform: translate(840px, -3px); }}
-      50%  {{ transform: translate(500px, 3px); }}
-      75%  {{ transform: translate(160px, -4px); }}
-      100% {{ transform: translate(-180px, 4px); }}
+    .tongue {{ animation: flick 1.5s steps(1, end) infinite; }}
+    @keyframes flick {{
+      0%, 55% {{ opacity: 0; transform: translateX(-10px); }}
+      56%, 72% {{ opacity: 1; transform: translateX(4px); }}
+      73%, 100% {{ opacity: 0; transform: translateX(-10px); }}
     }}
-{chr(10).join(gun_css)}
+{slither_keyframes()}
     </style>
-{trails}
-    <filter id="fglow" x="-80%" y="-80%" width="260%" height="260%">
-      <feGaussianBlur stdDeviation="2.2" result="b"/>
+    <filter id="sglow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.4" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <g id="jet"><path d="{JET_PATH}"/></g>
+    <filter id="eglow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="1.4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
 
   <!-- window frame -->
@@ -384,15 +390,17 @@ def build_svg(days):
   <!-- stat tiles -->
 {chr(10).join(tile_svg)}
 
-  <!-- sky band: stars + planes -->
+  <!-- sky band: stars -->
 {chr(10).join(stars)}
-{chr(10).join(plane_svg)}
 
   <!-- heatmap -->
 {chr(10).join(month_labels)}
 {chr(10).join(weekday_labels)}
 {chr(10).join(cells)}
 {('  <rect x="%.1f" y="%.1f" width="%d" height="%d" rx="2.5" fill="#fafafa" class="hot"><title>%s — %d contributions</title></rect>' % (hot[-1][0], hot[-1][1], CELL, CELL, long_date(st['peak_date']), st['peak'])) if hot else ''}
+
+  <!-- wyrm serpent -->
+{chr(10).join(snake_svg)}
 
   <!-- legend + footer -->
 {chr(10).join(legend)}
