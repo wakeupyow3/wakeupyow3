@@ -169,7 +169,7 @@ wakeupyow@github:~$ neofetch --profile
 
 <img src="assets/yamato-dot.png" width="520" alt="yamato dot matrix"/>
 
-<sub><code>yamato.dot</code> — onsen, spelled in light. 96×96 grid, duotone steel.</sub>
+<sub><code>yamato.dot</code> — onsen, spelled in light. 96×96 grid, duotone steel, steam veil.</sub>
 
 <details>
 <summary><b>18+ · open the onsen plate</b></summary>
