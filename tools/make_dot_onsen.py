@@ -25,8 +25,8 @@ FRAME = (64, 64, 960, 960)
 RADIUS = 46
 
 # strength knobs — keep these a touch below the photo's heavy pass
-FOG_K = 0.55
-VEIL = 82
+FOG_K = 0.9
+VEIL = 125
 GRID = 96
 GAMMA = 1.5
 

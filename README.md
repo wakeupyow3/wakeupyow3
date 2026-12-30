@@ -163,23 +163,26 @@ wakeupyow@github:~$ neofetch --profile
 
 ## `$ ls ~/yamato`
 
-> 夜 — yamato. dot-matrix archive + onsen plate. **18+**.
+> 夜 — yamato. adult archive, fogged and dot-abstracted. **18+ only.**
+
+<details>
+<summary><b>18+ · open yamato archive</b></summary>
+<br/>
 
 <div align="center">
 
-<img src="assets/yamato-dot.png" width="520" alt="yamato dot matrix"/>
+<img src="assets/yamato-dot.png" width="520" alt="yamato dot matrix — 18+"/>
 
-<sub><code>yamato.dot</code> — onsen, spelled in light. 96×96 grid, duotone steel, steam veil.</sub>
+<sub><code>yamato.dot</code> — onsen, spelled in light. 96×96 grid, duotone steel, heavy steam veil.</sub>
 
-<details>
-<summary><b>18+ · open the onsen plate</b></summary>
-<br/>
+<br/><br/>
+
 <img src="assets/yamato-onsen.jpg" width="620" alt="yamato onsen — 18+"/>
-<br/>
-<sub><code>yamato.onsen</code> — night steam, Yamato. <b>NSFW</b>.</sub>
-</details>
+
+<sub><code>yamato.onsen</code> — night steam, Yamato. <b>NSFW · 18+</b>.</sub>
 
 </div>
+</details>
 
 ---
 
