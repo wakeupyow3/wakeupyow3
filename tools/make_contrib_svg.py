@@ -37,8 +37,8 @@ GRID_Y = 212
 CELL = 12
 PITCH = 15.5
 
-# heat levels: 0, 1-5, 6-15, 16-30, 31+
-LEVEL_FILLS = ["#161b22", "#0d3331", "#115e59", "#1a8f86", "#5eead4"]
+# heat levels: 0, 1-5, 6-15, 16-30, 31+ — monochrome ramp
+LEVEL_FILLS = ["#161616", "#2a2a2a", "#444444", "#787878", "#d4d4d4"]
 
 
 def fetch():
@@ -147,12 +147,12 @@ def build_svg(days):
     # --- stat tiles ---
     tile_w = (W - 2 * MARGIN_X - 3 * TILE_GAP) / 4
     tiles = [
-        ("TOTAL CONTRIBUTIONS", f"{st['total']:,}", "last 365 days", "#2dd4bf"),
+        ("TOTAL CONTRIBUTIONS", f"{st['total']:,}", "last 365 days", "#f0f0f0"),
         ("CURRENT STREAK", f"{st['cur']}d",
          f"since {long_date(st['cur_start'])}" if st["cur_start"] else "no active streak",
-         "#7ee787"),
-        ("LONGEST STREAK", f"{st['best']}d", "all-time in window", "#79c0ff"),
-        ("PEAK DAY", f"{st['peak']}", long_date(st["peak_date"]), "#fbbf24"),
+         "#c8c8c8"),
+        ("LONGEST STREAK", f"{st['best']}d", "all-time in window", "#a8a8a8"),
+        ("PEAK DAY", f"{st['peak']}", long_date(st["peak_date"]), "#e6e6e6"),
     ]
     tile_svg = []
     for i, (tag, val, sub, color) in enumerate(tiles):
@@ -160,7 +160,7 @@ def build_svg(days):
         tile_svg.append(
             f'  <g>\n'
             f'    <rect x="{tx:.1f}" y="{TILE_Y}" width="{tile_w:.1f}" height="{TILE_H}" rx="10" '
-            f'fill="#111826" stroke="#1f2a3a"/>\n'
+            f'fill="#111111" stroke="#262626"/>\n'
             f'    <rect x="{tx + 12:.1f}" y="{TILE_Y + 16}" width="3" height="{TILE_H - 32}" rx="1.5" fill="{color}"/>\n'
             f'    <text x="{tx + 24:.1f}" y="{TILE_Y + 24}" class="tag">{tag}</text>\n'
             f'    <text x="{tx + 24:.1f}" y="{TILE_Y + 55}" class="val" fill="{color}">{val}</text>\n'
@@ -237,16 +237,16 @@ def build_svg(days):
         dur = rnd.uniform(2.8, 5.2)
         delay = rnd.uniform(-5, 0)
         stars.append(
-            f'  <circle cx="{sx_:.1f}" cy="{sy_:.1f}" r="{r}" fill="#79c0ff" opacity="0.25" '
+            f'  <circle cx="{sx_:.1f}" cy="{sy_:.1f}" r="{r}" fill="#d4d4d4" opacity="0.25" '
             f'class="star" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s"/>'
         )
 
     # --- planes ---
     planes = [
         # y, color, dur, delay, scale, reverse, gun base delay
-        (146, "#5eead4", 26, -6, 1.0, False, -0.05),
-        (163, "#79c0ff", 33, -21, 0.9, True, -0.55),
-        (176, "#fbbf24", 30, -17, 0.72, False, -1.05),
+        (146, "#f0f0f0", 26, -6, 1.0, False, -0.05),
+        (163, "#8a8a8a", 33, -21, 0.9, True, -0.55),
+        (176, "#c9c9c9", 30, -17, 0.72, False, -1.05),
     ]
     plane_svg = []
     gun_css = []
@@ -331,14 +331,14 @@ def build_svg(days):
   <defs>
     <style>
     text {{ font-family: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
-    .ttl {{ fill: #7d8590; font-size: 11.5px; }}
-    .tag {{ fill: #8b949e; font-size: 9px; letter-spacing: 1.4px; }}
+    .ttl {{ fill: #8a8a8a; font-size: 11.5px; }}
+    .tag {{ fill: #9a9a9a; font-size: 9px; letter-spacing: 1.4px; }}
     .val {{ font-size: 25px; font-weight: 700; }}
-    .sub {{ fill: #6e7681; font-size: 9.5px; }}
-    .mon {{ fill: #6e7681; font-size: 9.5px; }}
-    .wd {{ fill: #57606a; font-size: 9.5px; }}
-    .leg {{ fill: #6e7681; font-size: 8.5px; letter-spacing: 1px; }}
-    .foot {{ fill: #57606a; font-size: 9.5px; }}
+    .sub {{ fill: #6e6e6e; font-size: 9.5px; }}
+    .mon {{ fill: #6e6e6e; font-size: 9.5px; }}
+    .wd {{ fill: #5c5c5c; font-size: 9.5px; }}
+    .leg {{ fill: #6e6e6e; font-size: 8.5px; letter-spacing: 1px; }}
+    .foot {{ fill: #5c5c5c; font-size: 9.5px; }}
     .hot {{ animation: pulse 2.6s ease-in-out infinite; }}
     @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.55; }} }}
     .star {{ animation: twinkle 3.6s ease-in-out infinite; }}
@@ -373,12 +373,12 @@ def build_svg(days):
   </defs>
 
   <!-- window frame -->
-  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="#0d1117" stroke="#30363d"/>
-  <path d="M0.5 12.5a12 12 0 0 1 12-12h{W - 25}a12 12 0 0 1 12 12v17.5h-{W - 1}z" fill="#161b22"/>
-  <line x1="0.5" y1="29.5" x2="{W - 0.5}" y2="29.5" stroke="#30363d"/>
-  <circle cx="20" cy="15" r="5" fill="#ff5f57"/>
-  <circle cx="38" cy="15" r="5" fill="#febc2e"/>
-  <circle cx="56" cy="15" r="5" fill="#28c840"/>
+  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="#0a0a0a" stroke="#2e2e2e"/>
+  <path d="M0.5 12.5a12 12 0 0 1 12-12h{W - 25}a12 12 0 0 1 12 12v17.5h-{W - 1}z" fill="#141414"/>
+  <line x1="0.5" y1="29.5" x2="{W - 0.5}" y2="29.5" stroke="#2e2e2e"/>
+  <circle cx="20" cy="15" r="5" fill="#e8e8e8"/>
+  <circle cx="38" cy="15" r="5" fill="#8a8a8a"/>
+  <circle cx="56" cy="15" r="5" fill="#4a4a4a"/>
   <text x="500" y="19.5" text-anchor="middle" class="ttl">wakeupyow@github: ~/contributions.log — last 365 days</text>
 
   <!-- stat tiles -->
@@ -392,7 +392,7 @@ def build_svg(days):
 {chr(10).join(month_labels)}
 {chr(10).join(weekday_labels)}
 {chr(10).join(cells)}
-{('  <rect x="%.1f" y="%.1f" width="%d" height="%d" rx="2.5" fill="#5eead4" class="hot"><title>%s — %d contributions</title></rect>' % (hot[-1][0], hot[-1][1], CELL, CELL, long_date(st['peak_date']), st['peak'])) if hot else ''}
+{('  <rect x="%.1f" y="%.1f" width="%d" height="%d" rx="2.5" fill="#fafafa" class="hot"><title>%s — %d contributions</title></rect>' % (hot[-1][0], hot[-1][1], CELL, CELL, long_date(st['peak_date']), st['peak'])) if hot else ''}
 
   <!-- legend + footer -->
 {chr(10).join(legend)}
