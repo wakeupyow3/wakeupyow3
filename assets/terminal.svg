@@ -2,27 +2,33 @@
   <title>wakeupyow — ./wordmark.sh --name</title>
   <defs>
     <linearGradient id="g1" x1="0" y1="0" x2="783" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#f0f0f0"/>
-      <stop offset="0.45" stop-color="#8a8a8a"/>
-      <stop offset="0.75" stop-color="#f0f0f0"/>
-      <stop offset="1" stop-color="#e8e8e8"/>
+      <stop offset="0" stop-color="#f2f2f2"/>
+      <stop offset="0.16" stop-color="#b0b0b0"/>
+      <stop offset="0.30" stop-color="#fafafa"/>
+      <stop offset="0.48" stop-color="#7e7e7e"/>
+      <stop offset="0.66" stop-color="#f4f4f4"/>
+      <stop offset="0.83" stop-color="#9a9a9a"/>
+      <stop offset="1" stop-color="#eeeeee"/>
     </linearGradient>
     <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.6"/>
+      <stop offset="0.42" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="0.58" stop-color="#ffffff" stop-opacity="0.35"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="cmdclip">
-      <rect class="type" x="210.0" y="44" width="176.0" height="24"/>
-    </clipPath>
-    <clipPath id="artclip">
-      <rect class="scan" x="34" y="76.5" width="783.2" height="136.0"/>
-    </clipPath>
     <mask id="sheenmask">
-      <g fill="#fff">
+      <g fill="#fff" font-weight="700">
         <text x="34" y="92.0"  textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$    $$   $$$$$$   $$    $$  $$$$$$$$  $$    $$  $$$$$$$   $$    $$   $$$$$$   $$    $$ </text><text x="34" y="107.5"  textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$    $$  $$    $$  $$   $$   $$        $$    $$  $$    $$  $$    $$  $$    $$  $$    $$ </text><text x="34" y="123.0"  textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$    $$  $$    $$  $$  $$    $$        $$    $$  $$    $$   $$  $$   $$    $$  $$    $$ </text><text x="34" y="138.5"  textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$ $$ $$  $$$$$$$$  $$$$$     $$$$$$    $$    $$  $$$$$$$     $$$$    $$    $$  $$ $$ $$ </text><text x="34" y="154.0"  textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$ $$ $$  $$    $$  $$  $$    $$        $$    $$  $$           $$     $$    $$  $$ $$ $$ </text><text x="34" y="169.5"  textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$$  $$$  $$    $$  $$   $$   $$        $$    $$  $$           $$     $$    $$  $$$  $$$ </text><text x="34" y="185.0"  textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$    $$  $$    $$  $$    $$  $$$$$$$$   $$$$$$   $$           $$      $$$$$$   $$    $$ </text>
       </g>
     </mask>
+    <filter id="sparkglow" x="-160%" y="-160%" width="420%" height="420%">
+      <feGaussianBlur stdDeviation="1.9" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
     <style>
     text { font-family: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
     .title { fill: #8a8a8a; font-size: 12px; }
@@ -31,21 +37,23 @@
     .cmd { fill: #e8e8e8; }
     .front { fill: url(#g1); font-weight: 700; }
     .shadow { fill: #4a4a4a; }
-    .type { transform-box: fill-box; transform-origin: left; transform: scaleX(0);
-      animation: type 10s steps(20) infinite; }
-    .scan { transform-box: fill-box; transform-origin: top; transform: scaleY(0);
-      animation: scan 10s steps(8) infinite; }
-    .cur1 { animation: cur1 10s step-end infinite; }
-    .cur2 { opacity: 0; animation: cur2 10s step-end infinite, blink 1s step-end infinite; }
-    .line2 { opacity: 0; animation: line2 10s step-end infinite; }
-    .shine { animation: shine 10s ease-in-out infinite; transform: translateX(-220px); }
-    @keyframes type { 0%, 4% { transform: scaleX(0); } 14%, 100% { transform: scaleX(1); } }
-    @keyframes scan { 0%, 18% { transform: scaleY(0); } 40%, 100% { transform: scaleY(1); } }
-    @keyframes cur1 { 0%, 15% { opacity: 1; } 16%, 100% { opacity: 0; } }
-    @keyframes line2 { 0%, 40% { opacity: 0; } 41%, 100% { opacity: 1; } }
-    @keyframes cur2 { 0%, 40% { opacity: 0; } 41%, 100% { opacity: 1; } }
-    @keyframes blink { 50% { opacity: 0; } }
-    @keyframes shine { 0%, 44% { transform: translateX(-220px); } 62%, 100% { transform: translateX(1003px); } }
+    .shine { animation: shine 2.0s cubic-bezier(.25,.1,.25,1) infinite; transform: translateX(-260px); }
+    @keyframes shine {
+      0% { transform: translateX(-260px); }
+      40% { transform: translateX(983px); }
+      100% { transform: translateX(983px); }
+    }
+    .spark { opacity: 0; transform-box: fill-box; transform-origin: center; animation: twinkle 2.0s ease-in-out infinite; }
+    @keyframes twinkle {
+      0%, 8% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+      12% { opacity: 1; transform: scale(1.18) rotate(18deg); }
+      16% { opacity: 0.9; transform: scale(0.92) rotate(36deg); }
+      21%, 100% { opacity: 0; transform: scale(0.2) rotate(48deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shine, .spark { animation: none; }
+      .spark { opacity: 0; }
+    }
     </style>
   </defs>
 
@@ -58,15 +66,12 @@
   <circle cx="60" cy="16.5" r="6" fill="#4a4a4a"/>
   <text x="425.5" y="21" text-anchor="middle" class="title">wakeupyow@github: ~/wordmark.sh --name</text>
 
-  <!-- prompt + typed command -->
+  <!-- prompt + command -->
   <text x="34" y="62" textLength="176.0" lengthAdjust="spacing" xml:space="preserve"><tspan class="prompt">wakeupyow@github</tspan><tspan class="cmd">:</tspan><tspan class="path">~</tspan><tspan class="cmd">$ </tspan></text>
-  <g clip-path="url(#cmdclip)">
-    <text x="210.0" y="62" class="cmd" textLength="176.0" lengthAdjust="spacing" xml:space="preserve">./wordmark.sh --name</text>
-  </g>
-  <rect class="cur1" x="389.0" y="50" width="8" height="15" fill="#e8e8e8"/>
+  <text x="210.0" y="62" class="cmd" textLength="176.0" lengthAdjust="spacing" xml:space="preserve">./wordmark.sh --name</text>
 
-  <!-- scanline print -->
-  <g clip-path="url(#artclip)">
+  <!-- static wordmark -->
+  <g>
     <text x="34" y="92.0" class="front" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$    $$   $$$$$$   $$    $$  $$$$$$$$  $$    $$  $$$$$$$   $$    $$   $$$$$$   $$    $$ </text>
     <text x="34" y="107.5" class="shadow" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">  +     +   ++++      +    +-   ++++++-   +     +   ++++      +     +   ++++      +     +</text>
     <text x="34" y="107.5" class="front" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$    $$  $$    $$  $$   $$   $$        $$    $$  $$    $$  $$    $$  $$    $$  $$    $$ </text>
@@ -81,10 +86,14 @@
     <text x="34" y="185.0" class="shadow" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">  +-    +   +     +   +                        +-   +            +           +-   +-    +</text>
     <text x="34" y="185.0" class="front" textLength="783.2" lengthAdjust="spacing" xml:space="preserve">$$    $$  $$    $$  $$    $$  $$$$$$$$   $$$$$$   $$           $$      $$$$$$   $$    $$ </text>
     <text x="34" y="200.5" class="shadow" textLength="783.2" lengthAdjust="spacing" xml:space="preserve"> +-    +-  +-    +-  +-    +-  +++++++-   +++++-   +-           +-      +++++-   +-    +-</text>
-    <g mask="url(#sheenmask)"><rect class="shine" x="-46" y="76.5" width="160" height="136.0" fill="url(#sheen)"/></g>
+    <g mask="url(#sheenmask)"><rect class="shine" x="-36" y="76.5" width="150" height="136.0" fill="url(#sheen)"/></g>
+    <g transform="translate(124.1 82.0)"><g class="spark" style="animation-delay:-0.16s" filter="url(#sparkglow)"><path d="M 0 -7.20 L 1.44 -1.44 L 7.20 0 L 1.44 1.44 L 0 7.20 L -1.44 1.44 L -7.20 0 L -1.44 -1.44 Z" fill="#ffffff"/></g></g>
+    <g transform="translate(296.4 190.0)"><g class="spark" style="animation-delay:0.00s" filter="url(#sparkglow)"><path d="M 0 -6.20 L 1.24 -1.24 L 6.20 0 L 1.24 1.24 L 0 6.20 L -1.24 1.24 L -6.20 0 L -1.24 -1.24 Z" fill="#ffffff"/></g></g>
+    <g transform="translate(547.0 80.0)"><g class="spark" style="animation-delay:-1.82s" filter="url(#sparkglow)"><path d="M 0 -8.00 L 1.60 -1.60 L 8.00 0 L 1.60 1.60 L 0 8.00 L -1.60 1.60 L -8.00 0 L -1.60 -1.60 Z" fill="#ffffff"/></g></g>
+    <g transform="translate(735.0 118.0)"><g class="spark" style="animation-delay:-1.66s" filter="url(#sparkglow)"><path d="M 0 -6.60 L 1.32 -1.32 L 6.60 0 L 1.32 1.32 L 0 6.60 L -1.32 1.32 L -6.60 0 L -1.32 -1.32 Z" fill="#ffffff"/></g></g>
   </g>
 
   <!-- idle prompt -->
-  <text x="34" y="246.0" class="line2" textLength="176.0" lengthAdjust="spacing" xml:space="preserve"><tspan class="prompt">wakeupyow@github</tspan><tspan class="cmd">:</tspan><tspan class="path">~</tspan><tspan class="cmd">$ </tspan></text>
-  <rect class="cur2" x="212.0" y="234.0" width="8" height="15" fill="#e8e8e8"/>
+  <text x="34" y="246.0" textLength="176.0" lengthAdjust="spacing" xml:space="preserve"><tspan class="prompt">wakeupyow@github</tspan><tspan class="cmd">:</tspan><tspan class="path">~</tspan><tspan class="cmd">$ </tspan></text>
+  <rect x="212.0" y="234.0" width="8" height="15" fill="#e8e8e8"/>
 </svg>

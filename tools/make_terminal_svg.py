@@ -1,9 +1,9 @@
-"""Animated terminal-window wordmark for the wakeupyow profile README.
+"""Monochrome terminal-window wordmark for the wakeupyow profile README.
 
-Reference style: dark terminal title bar with three traffic lights, a shell
-prompt that types `./wordmark.sh --name`, then a 7-row ASCII wordmark built
-from `$` fill + `-`/`+` drop shadow, revealed with a scanline and a shine
-sweep.  Pure SVG + CSS, so it animates inside a GitHub <img>.
+Static 7-row ASCII wordmark built from `$` fill + `-`/`+` drop shadow.
+The wordmark never moves; every 2 seconds a chrome sheen sweeps across the
+glyphs and a handful of four-point sparkles bling out along its path.
+Pure SVG + CSS, so it animates inside a GitHub <img>.
 """
 import os
 from xml.sax.saxutils import escape
@@ -15,6 +15,7 @@ OUT = os.path.join(ROOT, "assets", "terminal.svg")
 NAME = "WAKEUPYOW"
 USER = "wakeupyow"
 CMD = "./wordmark.sh --name"
+BLING_T = 2.0  # seconds per bling cycle
 
 # 7-row block font, 8 columns per glyph
 FONT = {
@@ -110,29 +111,56 @@ def build(out_path=OUT):
                 f'<text x="{RAND}" y="{y:.1f}" class="front" textLength="{art_w:.1f}" '
                 f'lengthAdjust="spacing" xml:space="preserve">{esc(v)}</text>')
 
+    # sparkle positions: (art-fraction x, y, radius, peak offset in seconds)
+    sparkle_specs = [
+        (0.115, 82.0, 7.2, 0.06),
+        (0.335, 190.0, 6.2, 0.22),
+        (0.655, 80.0, 8.0, 0.40),
+        (0.895, 118.0, 6.6, 0.56),
+    ]
+    sparkles = []
+    for fx, sy, rad, peak in sparkle_specs:
+        sx = RAND + fx * art_w
+        r = rad
+        q = rad * 0.20
+        path = (f"M 0 {-r:.2f} L {q:.2f} {-q:.2f} L {r:.2f} 0 L {q:.2f} {q:.2f} "
+                f"L 0 {r:.2f} L {-q:.2f} {q:.2f} L {-r:.2f} 0 L {-q:.2f} {-q:.2f} Z")
+        # twinkle peaks at ~0.22s into its own cycle; negative delay aligns it
+        # with the sheen passing that point along the wordmark.
+        delay = (peak - 0.22) % BLING_T
+        if delay > 0:
+            delay -= BLING_T
+        sparkles.append(
+            f'<g transform="translate({sx:.1f} {sy:.1f})">'
+            f'<g class="spark" style="animation-delay:{delay:.2f}s" filter="url(#sparkglow)">'
+            f'<path d="{path}" fill="#ffffff"/></g></g>')
+    sparkle_join = "\n    ".join(sparkles)
+
     style = f"""
     text {{ font-family: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }}
-    .title {{ fill: #7d8590; font-size: 12px; }}
-    .prompt {{ fill: #7ee787; }}
-    .path {{ fill: #79c0ff; }}
-    .cmd {{ fill: #e6edf3; }}
+    .title {{ fill: #8a8a8a; font-size: 12px; }}
+    .prompt {{ fill: #e8e8e8; }}
+    .path {{ fill: #9a9a9a; }}
+    .cmd {{ fill: #e8e8e8; }}
     .front {{ fill: url(#g1); font-weight: 700; }}
-    .shadow {{ fill: #26324d; }}
-    .type {{ transform-box: fill-box; transform-origin: left; transform: scaleX(0);
-      animation: type 10s steps({len(CMD)}) infinite; }}
-    .scan {{ transform-box: fill-box; transform-origin: top; transform: scaleY(0);
-      animation: scan 10s steps({len(front)}) infinite; }}
-    .cur1 {{ animation: cur1 10s step-end infinite; }}
-    .cur2 {{ opacity: 0; animation: cur2 10s step-end infinite, blink 1s step-end infinite; }}
-    .line2 {{ opacity: 0; animation: line2 10s step-end infinite; }}
-    .shine {{ animation: shine 10s ease-in-out infinite; transform: translateX(-220px); }}
-    @keyframes type {{ 0%, 4% {{ transform: scaleX(0); }} 14%, 100% {{ transform: scaleX(1); }} }}
-    @keyframes scan {{ 0%, 18% {{ transform: scaleY(0); }} 40%, 100% {{ transform: scaleY(1); }} }}
-    @keyframes cur1 {{ 0%, 15% {{ opacity: 1; }} 16%, 100% {{ opacity: 0; }} }}
-    @keyframes line2 {{ 0%, 40% {{ opacity: 0; }} 41%, 100% {{ opacity: 1; }} }}
-    @keyframes cur2 {{ 0%, 40% {{ opacity: 0; }} 41%, 100% {{ opacity: 1; }} }}
-    @keyframes blink {{ 50% {{ opacity: 0; }} }}
-    @keyframes shine {{ 0%, 44% {{ transform: translateX(-220px); }} 62%, 100% {{ transform: translateX({art_w + 220:.0f}px); }} }}
+    .shadow {{ fill: #4a4a4a; }}
+    .shine {{ animation: shine {BLING_T}s cubic-bezier(.25,.1,.25,1) infinite; transform: translateX(-260px); }}
+    @keyframes shine {{
+      0% {{ transform: translateX(-260px); }}
+      40% {{ transform: translateX({art_w + 200:.0f}px); }}
+      100% {{ transform: translateX({art_w + 200:.0f}px); }}
+    }}
+    .spark {{ opacity: 0; transform-box: fill-box; transform-origin: center; animation: twinkle {BLING_T}s ease-in-out infinite; }}
+    @keyframes twinkle {{
+      0%, 8% {{ opacity: 0; transform: scale(0.2) rotate(0deg); }}
+      12% {{ opacity: 1; transform: scale(1.18) rotate(18deg); }}
+      16% {{ opacity: 0.9; transform: scale(0.92) rotate(36deg); }}
+      21%, 100% {{ opacity: 0; transform: scale(0.2) rotate(48deg); }}
+    }}
+    @media (prefers-reduced-motion: reduce) {{
+      .shine, .spark {{ animation: none; }}
+      .spark {{ opacity: 0; }}
+    }}
     """
 
     art_join = "\n    ".join(art_lines)
@@ -140,55 +168,59 @@ def build(out_path=OUT):
   <title>{USER} — ./wordmark.sh --name</title>
   <defs>
     <linearGradient id="g1" x1="0" y1="0" x2="{art_w:.0f}" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#f0f6fc"/>
-      <stop offset="0.45" stop-color="#b9e6df"/>
-      <stop offset="0.75" stop-color="#f0f6fc"/>
-      <stop offset="1" stop-color="#e6edf3"/>
+      <stop offset="0" stop-color="#f2f2f2"/>
+      <stop offset="0.16" stop-color="#b0b0b0"/>
+      <stop offset="0.30" stop-color="#fafafa"/>
+      <stop offset="0.48" stop-color="#7e7e7e"/>
+      <stop offset="0.66" stop-color="#f4f4f4"/>
+      <stop offset="0.83" stop-color="#9a9a9a"/>
+      <stop offset="1" stop-color="#eeeeee"/>
     </linearGradient>
     <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.6"/>
+      <stop offset="0.42" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="0.58" stop-color="#ffffff" stop-opacity="0.35"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="cmdclip">
-      <rect class="type" x="{cmd_x:.1f}" y="44" width="{cmd_w:.1f}" height="24"/>
-    </clipPath>
-    <clipPath id="artclip">
-      <rect class="scan" x="{RAND}" y="{art_y - ZH:.1f}" width="{art_w:.1f}" height="{art_h + 12:.1f}"/>
-    </clipPath>
     <mask id="sheenmask">
-      <g fill="#fff">
+      <g fill="#fff" font-weight="700">
         {''.join(l.replace('class="front"', '') for l in art_lines if 'class="front"' in l)}
       </g>
     </mask>
+    <filter id="sparkglow" x="-160%" y="-160%" width="420%" height="420%">
+      <feGaussianBlur stdDeviation="1.9" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
     <style>{style}</style>
   </defs>
 
   <!-- window -->
-  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="12" fill="#0d1117" stroke="#30363d"/>
-  <path d="M0.5 12.5a12 12 0 0 1 12-12h{width - 25}a12 12 0 0 1 12 12v19.5h-{width - 1}z" fill="#161b22"/>
-  <line x1="0.5" y1="32.5" x2="{width - 0.5}" y2="32.5" stroke="#30363d"/>
-  <circle cx="20" cy="16.5" r="6" fill="#ff5f57"/>
-  <circle cx="40" cy="16.5" r="6" fill="#febc2e"/>
-  <circle cx="60" cy="16.5" r="6" fill="#28c840"/>
+  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="12" fill="#0a0a0a" stroke="#2e2e2e"/>
+  <path d="M0.5 12.5a12 12 0 0 1 12-12h{width - 25}a12 12 0 0 1 12 12v19.5h-{width - 1}z" fill="#141414"/>
+  <line x1="0.5" y1="32.5" x2="{width - 0.5}" y2="32.5" stroke="#2e2e2e"/>
+  <circle cx="20" cy="16.5" r="6" fill="#e8e8e8"/>
+  <circle cx="40" cy="16.5" r="6" fill="#8a8a8a"/>
+  <circle cx="60" cy="16.5" r="6" fill="#4a4a4a"/>
   <text x="{width / 2:.1f}" y="21" text-anchor="middle" class="title">{USER}@github: ~/wordmark.sh --name</text>
 
-  <!-- prompt + typed command -->
+  <!-- prompt + command -->
   <text x="{RAND}" y="{line1_y}" textLength="{prompt_w:.1f}" lengthAdjust="spacing" xml:space="preserve"><tspan class="prompt">{USER}@github</tspan><tspan class="cmd">:</tspan><tspan class="path">~</tspan><tspan class="cmd">$ </tspan></text>
-  <g clip-path="url(#cmdclip)">
-    <text x="{cmd_x:.1f}" y="{line1_y}" class="cmd" textLength="{cmd_w:.1f}" lengthAdjust="spacing" xml:space="preserve">{esc(CMD)}</text>
-  </g>
-  <rect class="cur1" x="{cmd_x + cmd_w + 3:.1f}" y="{line1_y - 12}" width="8" height="15" fill="#e6edf3"/>
+  <text x="{cmd_x:.1f}" y="{line1_y}" class="cmd" textLength="{cmd_w:.1f}" lengthAdjust="spacing" xml:space="preserve">{esc(CMD)}</text>
 
-  <!-- scanline print -->
-  <g clip-path="url(#artclip)">
+  <!-- static wordmark -->
+  <g>
     {art_join}
-    <g mask="url(#sheenmask)"><rect class="shine" x="{RAND - 80}" y="{art_y - ZH:.1f}" width="160" height="{art_h + 12:.1f}" fill="url(#sheen)"/></g>
+    <g mask="url(#sheenmask)"><rect class="shine" x="{RAND - 70}" y="{art_y - ZH:.1f}" width="150" height="{art_h + 12:.1f}" fill="url(#sheen)"/></g>
+    {sparkle_join}
   </g>
 
   <!-- idle prompt -->
-  <text x="{RAND}" y="{line2_y}" class="line2" textLength="{prompt_w:.1f}" lengthAdjust="spacing" xml:space="preserve"><tspan class="prompt">{USER}@github</tspan><tspan class="cmd">:</tspan><tspan class="path">~</tspan><tspan class="cmd">$ </tspan></text>
-  <rect class="cur2" x="{RAND + prompt_w + 2:.1f}" y="{line2_y - 12}" width="8" height="15" fill="#e6edf3"/>
+  <text x="{RAND}" y="{line2_y}" textLength="{prompt_w:.1f}" lengthAdjust="spacing" xml:space="preserve"><tspan class="prompt">{USER}@github</tspan><tspan class="cmd">:</tspan><tspan class="path">~</tspan><tspan class="cmd">$ </tspan></text>
+  <rect x="{RAND + prompt_w + 2:.1f}" y="{line2_y - 12}" width="8" height="15" fill="#e8e8e8"/>
 </svg>
 '''
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
